@@ -2,7 +2,11 @@ import { links } from '../shared'
 import type { WorkContent } from '../types'
 
 const work: WorkContent = {
-  meta: { title: 'Trabalho' },
+  meta: {
+    title: 'Trabalho',
+    description:
+      'Experiência, contribuições open source, projetos e ferramentas de Rafael Fernandes, da automação de TI a sistemas em produção.',
+  },
   experience: {
     label: 'experiência',
     title: 'Produtos reais. Problemas reais.',
@@ -39,6 +43,45 @@ const work: WorkContent = {
           'CI/CD',
         ],
         note: ['confiabilidade', 'não é opcional.'],
+      },
+      {
+        id: 'independent',
+        period: '2022 — 2024',
+        role: 'Desenvolvedor full-stack',
+        company: 'Independente',
+        context: 'Estudo e projetos por conta própria',
+        summary: [
+          'Uma imersão full-stack em Node.js e React.',
+          'Depois, projetos independentes com Next.js, SQL e NoSQL, AWS e serverless.',
+        ],
+        stack: [
+          'Node.js',
+          'React',
+          'Next.js',
+          'SQL',
+          'NoSQL',
+          'AWS',
+          'Serverless',
+        ],
+        links: [
+          {
+            id: 'archive',
+            label: 'Arquivo de projetos',
+            href: links.profile.archive,
+          },
+        ],
+      },
+      {
+        id: 'automation',
+        period: '2019 — 2020',
+        role: 'TI & automação',
+        company: 'Parceira Claro',
+        context: 'Revenda de telefonia empresarial',
+        summary: [
+          'Automação com VBA, Python e planilhas.',
+          'Fiz o site da empresa, treinei o time e descobri a programação.',
+        ],
+        stack: ['VBA', 'Python'],
       },
     ],
   },

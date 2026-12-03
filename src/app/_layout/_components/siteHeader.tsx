@@ -1,5 +1,6 @@
 import { getContent } from '@/config/content'
 import { Locale, paths } from '@/config/i18n'
+import { withBlog } from '@/lib/blog'
 import { Container } from '@/components/Container'
 
 import { Brand } from './brand'
@@ -33,7 +34,7 @@ const SiteHeader = ({ locale }: { locale: Locale }) => {
       <div className="supports-[backdrop-filter]:bg-paper-card/85 border-b border-line bg-paper-card/95 backdrop-blur">
         <Container className="flex h-12 items-center gap-5">
           <Navigation
-            items={ui.nav}
+            items={withBlog(ui.nav)}
             label={ui.primaryNav}
             className="min-w-0 flex-1"
           />

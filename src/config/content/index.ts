@@ -11,6 +11,8 @@ const getContent = (locale: Locale) => content[locale]
 export { getContent }
 export type {
   AboutContent,
+  BlogContent,
+  Chapter,
   Contribution,
   Experience,
   Footer,
@@ -18,7 +20,6 @@ export type {
   Hero,
   HomeContent,
   Interest,
-  JourneyStep,
   LinkItem,
   Mockup,
   OpenSource,

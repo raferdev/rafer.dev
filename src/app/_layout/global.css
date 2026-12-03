@@ -167,3 +167,65 @@
     content: counter(step);
   }
 }
+
+@layer components {
+  .notebook-prose {
+    @apply max-w-[70ch] font-sans text-lg leading-8 text-ink-soft;
+  }
+
+  .notebook-prose > * + * {
+    @apply mt-5;
+  }
+
+  .notebook-prose h2 {
+    @apply mt-14 w-fit -rotate-[0.5deg] font-hand text-[2.25rem] font-bold leading-tight text-ink;
+  }
+
+  .notebook-prose h3 {
+    @apply mt-10 font-hand text-[1.75rem] font-bold leading-tight text-ink;
+  }
+
+  .notebook-prose a {
+    @apply font-medium text-pen underline decoration-ink-subtle underline-offset-4 hover:text-ink hover:decoration-ink;
+  }
+
+  .notebook-prose strong {
+    @apply font-bold text-ink;
+  }
+
+  .notebook-prose ul {
+    @apply list-disc space-y-2 pl-6 marker:text-ink-subtle;
+  }
+
+  .notebook-prose ol {
+    @apply list-decimal space-y-2 pl-6 marker:font-mono marker:text-sm marker:text-ink-subtle;
+  }
+
+  .notebook-prose blockquote {
+    @apply border-l-2 border-pen pl-5 font-hand text-2xl leading-snug text-ink-soft;
+  }
+
+  .notebook-prose hr {
+    @apply my-12 border-dashed border-line;
+  }
+
+  .notebook-prose :not(pre) > code {
+    @apply rounded border border-line bg-paper-card px-1.5 py-0.5 font-mono text-[0.875em] text-ink;
+  }
+
+  .notebook-prose pre {
+    @apply overflow-x-auto rounded-lg border border-line bg-paper p-5 font-mono text-[0.9375rem] leading-7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen;
+  }
+
+  .notebook-prose pre code {
+    @apply font-mono;
+  }
+}
+
+.shiki span {
+  color: var(--shiki-light);
+}
+
+:root[data-theme='dark'] .shiki span {
+  color: var(--shiki-dark);
+}

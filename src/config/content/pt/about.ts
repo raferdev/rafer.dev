@@ -1,8 +1,14 @@
+import { pageAnchor } from '@/config/i18n'
+
 import { links } from '../shared'
 import type { AboutContent } from '../types'
 
 const about: AboutContent = {
-  meta: { title: 'Sobre' },
+  meta: {
+    title: 'Sobre',
+    description:
+      'Como Rafael Fernandes trabalha e chegou até aqui: engenharia de produto de ponta a ponta, uma trajetória que começou pela física e a vida fora do código.',
+  },
   engineering: {
     label: 'engenharia',
     title: 'Engenharia de produto de ponta a ponta.',
@@ -17,38 +23,28 @@ const about: AboutContent = {
     title: 'Como cheguei aqui.',
     story:
       'Comecei pela física. Ela me ensinou a entender um sistema antes de tentar mudá-lo — um hábito que levei para o software.',
-    steps: [
+    chapters: [
       {
-        id: 'automation',
-        period: '2019 — 2020',
-        title: 'TI & automação',
-        text: 'VBA, Python e planilhas numa revenda de telefonia empresarial (parceira Claro). Fiz o site da empresa, treinei o time e descobri a programação.',
+        period: '2019',
+        text: 'Automatizando uma revenda de telefonia empresarial com VBA, Python e planilhas, descobri a programação.',
       },
       {
-        id: 'physics',
-        period: '2020 — 2021',
-        title: 'Física + programação',
-        text: 'Estudei física enquanto aprendia a programar por conta própria.',
+        period: '2020',
+        text: 'Depois veio a física, enquanto eu aprendia a programar por conta própria.',
       },
       {
-        id: 'full-stack',
-        period: '2022 — 2024',
-        title: 'Full-stack',
-        text: 'Uma imersão full-stack em Node.js e React, depois projetos independentes com Next.js, SQL e NoSQL, AWS e serverless.',
+        period: '2022',
+        text: 'Uma imersão full-stack em Node.js e React virou projetos independentes com Next.js, SQL e NoSQL, AWS e serverless.',
       },
       {
-        id: 'production',
-        period: '2024 — 2026',
-        title: 'Produção',
-        text: 'APIs e microsserviços em sistemas financeiros na PagaLeve.',
-      },
-      {
-        id: 'senior',
-        period: 'Out 2026 →',
-        title: 'Engenharia de sistemas sênior',
-        text: 'Consultor sênior na NTT DATA, com Java e React.',
+        period: '2024',
+        text: 'Desde então, produção: sistemas financeiros na PagaLeve e, agora, sistemas corporativos na NTT DATA.',
       },
     ],
+    timeline: {
+      label: 'Linha do tempo completa',
+      href: pageAnchor('pt', 'work', 'work'),
+    },
     facts: [
       {
         id: 'wakatime',

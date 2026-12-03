@@ -38,6 +38,14 @@ test.describe('Section - Hero', () => {
     await expect(page.locator('#work')).toBeVisible()
   })
 
+  test('Expected - The current role to be shown', async ({ page }) => {
+    await expect(
+      page
+        .locator('#top')
+        .getByText('Senior Systems Engineering Consultant at NTT DATA')
+    ).toBeVisible()
+  })
+
   test('Expected - Signature to be visible', async ({ page }) => {
     await expect(page.locator('#top').getByText(NAME)).toBeVisible()
   })

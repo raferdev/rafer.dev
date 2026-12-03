@@ -1,0 +1,52 @@
+---
+title: Uma página de exemplo do caderno
+description: Um rascunho usado para construir e testar o blog. Títulos, listas, links, citações e código, para cada parte do layout de leitura ter o que mostrar.
+date: 2026-12-03
+tags: [meta, escrita]
+draft: true
+---
+
+Este post é um rascunho. Ele nunca vai para produção: existe para o blog ter o que mostrar enquanto é construído e testado.
+
+## Por que um exemplo
+
+Cada parte do layout de leitura precisa de um exemplo. Parágrafos, [links para outros sites](https://nextjs.org/docs), `código inline`, listas e blocos de código aparecem aqui.
+
+> Entenda o sistema antes de tentar mudá-lo.
+
+### Uma lista
+
+- Escrever o post em inglês e em português.
+- Manter o mesmo slug nos dois idiomas.
+- Marcar `draft: false` quando estiver pronto.
+
+### Passos
+
+1. Criar `content/blog/<slug>/en.mdx` e `pt.mdx`.
+2. Preencher o frontmatter.
+3. Rodar o build.
+
+## Um pouco de código
+
+```ts
+type Post = {
+  slug: string
+  locale: 'en' | 'pt'
+  date: string
+  draft: boolean
+}
+
+const published = (posts: Post[]) =>
+  posts
+    .filter((post) => !post.draft)
+    .sort((a, b) => b.date.localeCompare(a.date))
+```
+
+```bash
+pnpm build
+pnpm test.playwright
+```
+
+---
+
+É isso. Os posts de verdade vêm depois.

@@ -15,6 +15,7 @@ type Experience = {
   summary: string[]
   stack: string[]
   note?: string[]
+  links?: LinkItem[]
 }
 
 type Project = {
@@ -45,10 +46,8 @@ type Stat = {
   href: string
 }
 
-type JourneyStep = {
-  id: string
+type Chapter = {
   period: string
-  title: string
   text: string
 }
 
@@ -80,6 +79,7 @@ type SectionIntro = {
 
 type PageMeta = {
   title: string
+  description: string
 }
 
 type Ui = {
@@ -116,8 +116,23 @@ type Hero = {
   portrait: string
 }
 
+type HomePage = 'work' | 'about' | 'blog'
+
 type HomeContent = {
+  meta: Pick<PageMeta, 'description'>
   hero: Hero
+  now: {
+    label: string
+    at: string
+  }
+  pages: {
+    label: string
+    title: string
+    items: { id: HomePage; text: string }[]
+  }
+  latest: {
+    title: string
+  }
 }
 
 type OpenSource = SectionIntro & {
@@ -153,11 +168,26 @@ type AboutContent = {
     label: string
     title: string
     story: string
-    steps: JourneyStep[]
+    chapters: Chapter[]
+    timeline: { label: string; href: string }
     facts: Stat[]
   }
   outside: { label: string; title: string; items: Interest[] }
   contact: { title: string; cta: string }
+}
+
+type BlogContent = {
+  meta: PageMeta
+  label: string
+  labels: {
+    readingTime: string
+    published: string
+    updated: string
+    draft: string
+    empty: string
+    all: string
+    feed: string
+  }
 }
 
 type Footer = {
@@ -179,10 +209,13 @@ type SiteContent = {
   home: HomeContent
   work: WorkContent
   about: AboutContent
+  blog: BlogContent
 }
 
 export type {
   AboutContent,
+  BlogContent,
+  Chapter,
   Contribution,
   Experience,
   Footer,
@@ -190,7 +223,6 @@ export type {
   Hero,
   HomeContent,
   Interest,
-  JourneyStep,
   LinkItem,
   Mockup,
   OpenSource,

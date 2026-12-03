@@ -38,6 +38,7 @@ const footer: Footer = {
       href: pageAnchor('pt', 'work', 'projects'),
     },
     { id: 'about', label: 'Sobre', href: paths.pt.about },
+    { id: 'blog', label: 'Blog', href: paths.pt.blog },
     { id: 'docs', label: 'Docs', href: links.storybook, external: true },
     {
       id: 'source',

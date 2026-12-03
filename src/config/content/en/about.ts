@@ -1,8 +1,14 @@
+import { pageAnchor } from '@/config/i18n'
+
 import { links } from '../shared'
 import type { AboutContent } from '../types'
 
 const about: AboutContent = {
-  meta: { title: 'About' },
+  meta: {
+    title: 'About',
+    description:
+      'How Rafael Fernandes works and got here: end-to-end product engineering, a path that started with physics, and life outside the code.',
+  },
   engineering: {
     label: 'engineering',
     title: 'End-to-end product engineering.',
@@ -20,38 +26,28 @@ const about: AboutContent = {
     title: 'How I got here.',
     story:
       'I started with physics. It taught me to understand a system before trying to change it — a habit I carried into software.',
-    steps: [
+    chapters: [
       {
-        id: 'automation',
-        period: '2019 — 2020',
-        title: 'IT & automation',
-        text: 'VBA, Python and spreadsheets at a business telecom reseller (Claro partner). Built the company website, trained the team, and found programming.',
+        period: '2019',
+        text: 'Automating a business telecom reseller with VBA, Python and spreadsheets is where I found programming.',
       },
       {
-        id: 'physics',
-        period: '2020 — 2021',
-        title: 'Physics + programming',
-        text: 'Studied physics while teaching myself to program.',
+        period: '2020',
+        text: 'Then physics, while I taught myself to program on the side.',
       },
       {
-        id: 'full-stack',
-        period: '2022 — 2024',
-        title: 'Full-stack',
-        text: 'A full-stack immersion in Node.js and React, then independent projects with Next.js, SQL and NoSQL, AWS and serverless.',
+        period: '2022',
+        text: 'A full-stack immersion in Node.js and React turned into independent projects with Next.js, SQL and NoSQL, AWS and serverless.',
       },
       {
-        id: 'production',
-        period: '2024 — 2026',
-        title: 'Production',
-        text: 'APIs and microservices in financial systems at PagaLeve.',
-      },
-      {
-        id: 'senior',
-        period: 'Oct 2026 →',
-        title: 'Senior systems engineering',
-        text: 'Senior consultant at NTT DATA, on Java and React.',
+        period: '2024',
+        text: 'Since then, production: financial systems at PagaLeve, and now enterprise systems at NTT DATA.',
       },
     ],
+    timeline: {
+      label: 'Full timeline',
+      href: pageAnchor('en', 'work', 'work'),
+    },
     facts: [
       {
         id: 'wakatime',

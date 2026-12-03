@@ -23,7 +23,12 @@ const WorkSection = ({ locale }: { locale: Locale }) => {
         <div className="mt-6 pl-12 sm:pl-14">
           <ol>
             {experience.items.map((item) => (
-              <ExperienceRow key={item.id} item={item} stackLabel={ui.stack} />
+              <ExperienceRow
+                key={item.id}
+                item={item}
+                stackLabel={ui.stack}
+                newTab={ui.newTab}
+              />
             ))}
           </ol>
         </div>
