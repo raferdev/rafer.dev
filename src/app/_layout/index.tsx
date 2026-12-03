@@ -53,6 +53,6 @@ const RootLayout = ({ locale, children }: RootLayoutProps) => {
   )
 }
 
-export { buildMetadata, viewport } from './metadata'
+export { buildMetadata, pageMetadata, viewport } from './metadata'
 
 export { RootLayout }

@@ -28,6 +28,24 @@ test.describe('Section - Hero', () => {
     ).toBeVisible()
   })
 
+  test('Expected - Call to action to open the work page', async ({ page }) => {
+    await page
+      .locator('#top')
+      .getByRole('link', { name: 'Explore my work' })
+      .click()
+
+    await expect(page).toHaveURL(/\/work$/)
+    await expect(page.locator('#work')).toBeVisible()
+  })
+
+  test('Expected - The current role to be shown', async ({ page }) => {
+    await expect(
+      page
+        .locator('#top')
+        .getByText('Senior Systems Engineering Consultant at NTT DATA')
+    ).toBeVisible()
+  })
+
   test('Expected - Signature to be visible', async ({ page }) => {
     await expect(page.locator('#top').getByText(NAME)).toBeVisible()
   })

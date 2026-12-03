@@ -15,6 +15,7 @@ type Experience = {
   summary: string[]
   stack: string[]
   note?: string[]
+  links?: LinkItem[]
 }
 
 type Project = {
@@ -45,10 +46,8 @@ type Stat = {
   href: string
 }
 
-type JourneyStep = {
-  id: string
+type Chapter = {
   period: string
-  title: string
   text: string
 }
 
@@ -78,18 +77,20 @@ type SectionIntro = {
   intro: string[]
 }
 
-// Interface text that isn't page copy: navigation, labels, the consent banner.
+type PageMeta = {
+  title: string
+  description: string
+}
+
 type Ui = {
   skipToContent: string
   brand: { label: string; note: string }
   primaryNav: string
-  onThisPage: string
   nav: LinkItem[]
   language: string
   theme: { label: string; system: string; light: string; dark: string }
   newTab: string
   stack: string
-  toolbox: string
   merged: string
   prClosed: string
   columns: { contact: string; social: string; site: string }
@@ -103,77 +104,133 @@ type Ui = {
   }
 }
 
-// Everything a language has to provide. Both locales implement this type, so
-// a missing translation fails the type check.
-type SiteContent = {
-  ui: Ui
-  hero: {
+type Hero = {
+  label: string
+  lines: [string, string]
+  highlight: string
+  summary: string
+  focus: string[]
+  aside: string[]
+  name: string
+  cta: string
+  portrait: string
+}
+
+type HomePage = 'work' | 'about' | 'blog'
+
+type HomeContent = {
+  meta: Pick<PageMeta, 'description'>
+  hero: Hero
+  now: {
     label: string
-    lines: [string, string]
-    highlight: string
+    at: string
+  }
+  pages: {
+    label: string
+    title: string
+    items: { id: HomePage; text: string }[]
+  }
+  latest: {
+    title: string
+  }
+}
+
+type OpenSource = SectionIntro & {
+  contributions: Contribution[]
+  answers: {
+    label: string
     summary: string
-    focus: string[]
-    aside: string[]
-    name: string
-    cta: string
-    portrait: string
+    profile: string
+    items: LinkItem[]
   }
-  work: SectionIntro
-  experience: Experience[]
-  openSource: SectionIntro & {
-    contributions: Contribution[]
-    answers: {
-      label: string
-      summary: string
-      profile: string
-      items: LinkItem[]
-    }
-  }
-  personal: SectionIntro & {
+}
+
+type WorkContent = {
+  meta: PageMeta
+  experience: SectionIntro & { items: Experience[] }
+  openSource: OpenSource
+  projects: SectionIntro & {
     archive: { text: string; label: string; href: string }
+    items: Project[]
   }
-  projects: Project[]
+  toolbox: { label: string; title: string; groups: Tool[] }
+}
+
+type AboutContent = {
+  meta: PageMeta
   engineering: {
     label: string
     title: string
     summary: string[]
     principle: string[]
   }
-  toolbox: Tool[]
   journey: {
     label: string
     title: string
     story: string
-    steps: JourneyStep[]
+    chapters: Chapter[]
+    timeline: { label: string; href: string }
     facts: Stat[]
   }
-  outside: { label: string; title: string }
-  interests: Interest[]
-  footer: {
-    title: string
-    tagline: string
-    location: string
-    owner: string
-    company: string
-    cnpj: string
-    farewell: string[]
-    contact: FooterLink[]
-    social: FooterLink[]
-    site: FooterLink[]
+  outside: { label: string; title: string; items: Interest[] }
+  contact: { title: string; cta: string }
+}
+
+type BlogContent = {
+  meta: PageMeta
+  label: string
+  labels: {
+    readingTime: string
+    published: string
+    updated: string
+    draft: string
+    empty: string
+    all: string
+    feed: string
   }
 }
 
+type Footer = {
+  title: string
+  tagline: string
+  location: string
+  owner: string
+  company: string
+  cnpj: string
+  farewell: string[]
+  contact: FooterLink[]
+  social: FooterLink[]
+  site: FooterLink[]
+}
+
+type SiteContent = {
+  ui: Ui
+  footer: Footer
+  home: HomeContent
+  work: WorkContent
+  about: AboutContent
+  blog: BlogContent
+}
+
 export type {
+  AboutContent,
+  BlogContent,
+  Chapter,
   Contribution,
   Experience,
+  Footer,
   FooterLink,
+  Hero,
+  HomeContent,
   Interest,
-  JourneyStep,
   LinkItem,
   Mockup,
+  OpenSource,
+  PageMeta,
   Project,
   SiteContent,
   Stat,
   Tool,
   Ui,
+  WorkContent,
 }

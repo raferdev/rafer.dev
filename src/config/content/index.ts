@@ -10,16 +10,24 @@ const getContent = (locale: Locale) => content[locale]
 
 export { getContent }
 export type {
+  AboutContent,
+  BlogContent,
+  Chapter,
   Contribution,
   Experience,
+  Footer,
   FooterLink,
+  Hero,
+  HomeContent,
   Interest,
-  JourneyStep,
   LinkItem,
   Mockup,
+  OpenSource,
+  PageMeta,
   Project,
   SiteContent,
   Stat,
   Tool,
   Ui,
+  WorkContent,
 } from './types'

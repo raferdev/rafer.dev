@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { OptClassName } from '@/@types/components'
 import { cn } from '@/utils/cn'
@@ -11,50 +11,17 @@ import { trackable } from '@/lib/analytics'
 type NavigationProps = OptClassName & {
   items: LinkItem[]
   label: string
-  home: string
 }
 
-const useActiveSection = (ids: string, home: string) => {
-  const pathname = usePathname()
-  const [active, setActive] = useState<string | null>(
-    pathname === home ? 'work' : null
-  )
+const normalize = (path: string) => path.replace(/\/$/, '') || '/'
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id)
-        })
-      },
-      { rootMargin: '-45% 0px -50% 0px' }
-    )
-
-    ids.split(',').forEach((id) => {
-      const section = document.getElementById(id)
-      if (section) observer.observe(section)
-    })
-
-    const onScroll = () => {
-      const { scrollY, innerHeight } = window
-      if (scrollY + innerHeight >= document.body.scrollHeight - 4) {
-        setActive('contact')
-      }
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true })
-
-    return () => {
-      observer.disconnect()
-      window.removeEventListener('scroll', onScroll)
-    }
-  }, [ids])
-
-  return active
+const isActive = (pathname: string, href: string) => {
+  const path = normalize(pathname)
+  return path === href || path.startsWith(`${href}/`)
 }
 
-const Navigation = ({ items, label, home, className }: NavigationProps) => {
-  const active = useActiveSection(items.map(({ id }) => id).join(','), home)
+const Navigation = ({ items, label, className }: NavigationProps) => {
+  const pathname = usePathname() ?? ''
 
   return (
     <nav
@@ -66,23 +33,23 @@ const Navigation = ({ items, label, home, className }: NavigationProps) => {
     >
       <ul className="flex items-center gap-x-3 whitespace-nowrap font-sans text-sm min-[400px]:gap-x-5 min-[400px]:text-base sm:gap-x-[1.875rem] sm:text-lg">
         {items.map(({ id, label, href }) => {
-          const isActive = id === active
+          const active = isActive(pathname, href)
 
           return (
             <li key={id}>
-              <a
+              <Link
                 href={href}
                 data-label={label}
-                aria-current={isActive ? 'location' : undefined}
+                aria-current={active ? 'page' : undefined}
                 {...trackable('nav_click', { section: id })}
                 className={cn(
                   'inline-flex flex-col rounded-sm py-1 leading-[1.625rem] text-pen transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen',
                   'after:invisible after:h-0 after:overflow-hidden after:font-bold after:content-[attr(data-label)]',
-                  isActive && 'font-bold text-ink'
+                  active && 'font-bold text-ink'
                 )}
               >
                 {label}
-              </a>
+              </Link>
             </li>
           )
         })}

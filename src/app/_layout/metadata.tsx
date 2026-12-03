@@ -1,27 +1,22 @@
 import { Metadata, Viewport } from 'next'
 
-import { Locale, ogLocale, paths } from '@/config/i18n'
+import { getContent } from '@/config/content'
+import { feedPath, Locale, paths } from '@/config/i18n'
 import { __site } from '@/config/site'
 import { themeColor } from '@/config/theme'
+import { hasPosts } from '@/lib/blog'
+import { seoMetadata } from '@/lib/seo'
 
 const { metadata: meta } = __site
 
-const description: Record<Locale, string> = {
-  en: meta.description,
-  pt: 'Rafael Fernandes (raferdev), product engineer construindo software de ponta a ponta com Node.js, TypeScript, NestJS, Java e React.',
-}
-
-const homeUrl = (locale: Locale) =>
-  locale === 'en' ? meta.url : `${meta.url}${paths[locale].home}`
 const buildMetadata = (locale: Locale): Metadata => ({
+  metadataBase: new URL(meta.url),
   title: {
     default: meta.name,
-
     template: `%s | ${meta.name}`,
   },
-  description: description[locale],
+  description: getContent(locale).home.meta.description,
   referrer: 'origin-when-cross-origin',
-
   keywords: [
     'Rafael Fernandes',
     'Raferdev',
@@ -41,7 +36,7 @@ const buildMetadata = (locale: Locale): Metadata => ({
   authors: [
     {
       name: 'raferdev',
-      url: 'https://rafer.dev',
+      url: meta.url,
     },
   ],
   formatDetection: {
@@ -50,30 +45,6 @@ const buildMetadata = (locale: Locale): Metadata => ({
     telephone: false,
   },
   creator: '@raferdev',
-  openGraph: {
-    type: 'website',
-    locale: ogLocale[locale],
-    images: [`${meta.url}/opengraph-image.png`],
-    url: homeUrl(locale),
-    title: meta.name,
-    description: description[locale],
-    siteName: meta.name,
-  },
-  alternates: {
-    canonical: homeUrl(locale),
-    languages: {
-      en: homeUrl('en'),
-      'pt-BR': homeUrl('pt'),
-      'x-default': homeUrl('en'),
-    },
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: meta.name,
-    description: description[locale],
-    images: [`${meta.url}/opengraph-image.png`],
-    creator: '@raferdev',
-  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '32x32' },
@@ -88,6 +59,20 @@ const buildMetadata = (locale: Locale): Metadata => ({
   manifest: '/manifest.webmanifest',
 })
 
+type ContentPage = 'home' | 'work' | 'about' | 'blog'
+
+const pageMetadata = (locale: Locale, page: ContentPage): Metadata => {
+  const content = getContent(locale)[page]
+
+  return seoMetadata({
+    locale,
+    paths: { en: paths.en[page], pt: paths.pt[page] },
+    title: 'title' in content.meta ? content.meta.title : undefined,
+    description: content.meta.description,
+    ...(page === 'blog' && { feed: feedPath(locale), noindex: !hasPosts() }),
+  })
+}
+
 const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: themeColor.light },
@@ -95,4 +80,4 @@ const viewport: Viewport = {
   ],
 }
 
-export { buildMetadata, viewport }
+export { buildMetadata, pageMetadata, viewport }
