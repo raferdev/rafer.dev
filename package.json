@@ -19,9 +19,11 @@
     "docker.prod": "docker compose up -f docker-compose.yaml --no-cache --log-level 0",
     "test": "docker compose -f docker-compose.test.yaml up",
     "test.reset": "docker compose -f docker-compose.test.yaml up --build",
-    "test.playwright": "pnpm playwright test",
+    "test.playwright": "pnpm playwright test --grep-invert @drafts",
+    "test.playwright.drafts": "pnpm playwright test --grep @drafts",
     "test.playwright.debug": "pnpm playwright test --debug",
-    "types.check": "tsc --noEmit -p tsconfig.json",
+    "content.build": "content-collections build",
+    "types.check": "content-collections build && tsc --noEmit -p tsconfig.json",
     "check.eslint": "ESLINT_USE_FLAT_CONFIG=true eslint -c eslint.config.mjs --quiet --fix",
     "lint": "ESLINT_USE_FLAT_CONFIG=true eslint -c eslint.config.mjs --quiet src tests"
   },
@@ -86,9 +88,14 @@
     "@axe-core/playwright": "^4.8.1",
     "@changesets/changelog-github": "^0.4.8",
     "@changesets/cli": "^2.26.2",
+    "@content-collections/cli": "0.1.10",
+    "@content-collections/core": "0.15.5",
+    "@content-collections/mdx": "0.2.2",
+    "@content-collections/next": "0.2.12",
     "@ianvs/prettier-plugin-sort-imports": "^4.1.1",
     "@next/eslint-plugin-next": "^15.5.26",
     "@playwright/test": "1.63.0",
+    "@shikijs/rehype": "4.6.0",
     "@storybook/addon-essentials": "^8.6.18",
     "@storybook/addon-interactions": "^8.6.18",
     "@storybook/addon-links": "^8.6.18",
@@ -119,9 +126,10 @@
     "postcss-loader": "^7.3.3",
     "prettier": "^3.0.3",
     "prettier-plugin-tailwindcss": "^0.5.6",
+    "shiki": "4.6.0",
     "storybook": "^8.6.18",
     "style-loader": "^3.3.3",
     "turbo": "^1.10.15",
-    "zod": "^3.22.4"
+    "zod": "^3.25.76"
   }
 }

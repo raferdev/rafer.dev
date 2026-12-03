@@ -1,0 +1,52 @@
+---
+title: A sample page from the notebook
+description: A draft used to build and test the blog. Headings, lists, links, quotes and code, so every piece of the reading layout has something to show.
+date: 2026-12-03
+tags: [meta, writing]
+draft: true
+---
+
+This post is a draft. It never ships to production: it exists so the blog has something to render while it is being built and tested.
+
+## Why a sample
+
+Every piece of the reading layout needs an example. Paragraphs, [links to other sites](https://nextjs.org/docs), `inline code`, lists and code blocks all show up here.
+
+> Understand the system before trying to change it.
+
+### A list
+
+- Write the post in English and in Portuguese.
+- Keep the same slug in both languages.
+- Set `draft: false` when it is ready.
+
+### Steps
+
+1. Add `content/blog/<slug>/en.mdx` and `pt.mdx`.
+2. Fill in the frontmatter.
+3. Run the build.
+
+## Some code
+
+```ts
+type Post = {
+  slug: string
+  locale: 'en' | 'pt'
+  date: string
+  draft: boolean
+}
+
+const published = (posts: Post[]) =>
+  posts
+    .filter((post) => !post.draft)
+    .sort((a, b) => b.date.localeCompare(a.date))
+```
+
+```bash
+pnpm build
+pnpm test.playwright
+```
+
+---
+
+That is all. The real posts come next.

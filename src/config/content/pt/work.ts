@@ -2,7 +2,11 @@ import { links } from '../shared'
 import type { WorkContent } from '../types'
 
 const work: WorkContent = {
-  meta: { title: 'Trabalho' },
+  meta: {
+    title: 'Trabalho',
+    description:
+      'Experiência, contribuições open source, projetos e ferramentas de Rafael Fernandes, da automação de TI a sistemas em produção.',
+  },
   experience: {
     label: 'experiência',
     title: 'Produtos reais. Problemas reais.',

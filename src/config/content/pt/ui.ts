@@ -12,6 +12,7 @@ const ui: Ui = {
   nav: [
     { id: 'work', label: 'Trabalho', href: paths.pt.work },
     { id: 'about', label: 'Sobre', href: paths.pt.about },
+    { id: 'blog', label: 'Blog', href: paths.pt.blog },
   ],
   language: 'Idioma',
   theme: { label: 'Tema', system: 'Sistema', light: 'Claro', dark: 'Escuro' },

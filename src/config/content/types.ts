@@ -79,6 +79,7 @@ type SectionIntro = {
 
 type PageMeta = {
   title: string
+  description: string
 }
 
 type Ui = {
@@ -115,8 +116,23 @@ type Hero = {
   portrait: string
 }
 
+type HomePage = 'work' | 'about' | 'blog'
+
 type HomeContent = {
+  meta: Pick<PageMeta, 'description'>
   hero: Hero
+  now: {
+    label: string
+    at: string
+  }
+  pages: {
+    label: string
+    title: string
+    items: { id: HomePage; text: string }[]
+  }
+  latest: {
+    title: string
+  }
 }
 
 type OpenSource = SectionIntro & {
@@ -160,6 +176,20 @@ type AboutContent = {
   contact: { title: string; cta: string }
 }
 
+type BlogContent = {
+  meta: PageMeta
+  label: string
+  labels: {
+    readingTime: string
+    published: string
+    updated: string
+    draft: string
+    empty: string
+    all: string
+    feed: string
+  }
+}
+
 type Footer = {
   title: string
   tagline: string
@@ -179,10 +209,12 @@ type SiteContent = {
   home: HomeContent
   work: WorkContent
   about: AboutContent
+  blog: BlogContent
 }
 
 export type {
   AboutContent,
+  BlogContent,
   Chapter,
   Contribution,
   Experience,

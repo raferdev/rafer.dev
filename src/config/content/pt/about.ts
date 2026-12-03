@@ -4,7 +4,11 @@ import { links } from '../shared'
 import type { AboutContent } from '../types'
 
 const about: AboutContent = {
-  meta: { title: 'Sobre' },
+  meta: {
+    title: 'Sobre',
+    description:
+      'Como Rafael Fernandes trabalha e chegou até aqui: engenharia de produto de ponta a ponta, uma trajetória que começou pela física e a vida fora do código.',
+  },
   engineering: {
     label: 'engenharia',
     title: 'Engenharia de produto de ponta a ponta.',
