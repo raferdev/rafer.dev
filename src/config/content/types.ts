@@ -78,18 +78,19 @@ type SectionIntro = {
   intro: string[]
 }
 
-// Interface text that isn't page copy: navigation, labels, the consent banner.
+type PageMeta = {
+  title: string
+}
+
 type Ui = {
   skipToContent: string
   brand: { label: string; note: string }
   primaryNav: string
-  onThisPage: string
   nav: LinkItem[]
   language: string
   theme: { label: string; system: string; light: string; dark: string }
   newTab: string
   stack: string
-  toolbox: string
   merged: string
   prClosed: string
   columns: { contact: string; social: string; site: string }
@@ -103,43 +104,51 @@ type Ui = {
   }
 }
 
-// Everything a language has to provide. Both locales implement this type, so
-// a missing translation fails the type check.
-type SiteContent = {
-  ui: Ui
-  hero: {
+type Hero = {
+  label: string
+  lines: [string, string]
+  highlight: string
+  summary: string
+  focus: string[]
+  aside: string[]
+  name: string
+  cta: string
+  portrait: string
+}
+
+type HomeContent = {
+  hero: Hero
+}
+
+type OpenSource = SectionIntro & {
+  contributions: Contribution[]
+  answers: {
     label: string
-    lines: [string, string]
-    highlight: string
     summary: string
-    focus: string[]
-    aside: string[]
-    name: string
-    cta: string
-    portrait: string
+    profile: string
+    items: LinkItem[]
   }
-  work: SectionIntro
-  experience: Experience[]
-  openSource: SectionIntro & {
-    contributions: Contribution[]
-    answers: {
-      label: string
-      summary: string
-      profile: string
-      items: LinkItem[]
-    }
-  }
-  personal: SectionIntro & {
+}
+
+type WorkContent = {
+  meta: PageMeta
+  experience: SectionIntro & { items: Experience[] }
+  openSource: OpenSource
+  projects: SectionIntro & {
     archive: { text: string; label: string; href: string }
+    items: Project[]
   }
-  projects: Project[]
+  toolbox: { label: string; title: string; groups: Tool[] }
+}
+
+type AboutContent = {
+  meta: PageMeta
   engineering: {
     label: string
     title: string
     summary: string[]
     principle: string[]
   }
-  toolbox: Tool[]
   journey: {
     label: string
     title: string
@@ -147,33 +156,49 @@ type SiteContent = {
     steps: JourneyStep[]
     facts: Stat[]
   }
-  outside: { label: string; title: string }
-  interests: Interest[]
-  footer: {
-    title: string
-    tagline: string
-    location: string
-    owner: string
-    company: string
-    cnpj: string
-    farewell: string[]
-    contact: FooterLink[]
-    social: FooterLink[]
-    site: FooterLink[]
-  }
+  outside: { label: string; title: string; items: Interest[] }
+  contact: { title: string; cta: string }
+}
+
+type Footer = {
+  title: string
+  tagline: string
+  location: string
+  owner: string
+  company: string
+  cnpj: string
+  farewell: string[]
+  contact: FooterLink[]
+  social: FooterLink[]
+  site: FooterLink[]
+}
+
+type SiteContent = {
+  ui: Ui
+  footer: Footer
+  home: HomeContent
+  work: WorkContent
+  about: AboutContent
 }
 
 export type {
+  AboutContent,
   Contribution,
   Experience,
+  Footer,
   FooterLink,
+  Hero,
+  HomeContent,
   Interest,
   JourneyStep,
   LinkItem,
   Mockup,
+  OpenSource,
+  PageMeta,
   Project,
   SiteContent,
   Stat,
   Tool,
   Ui,
+  WorkContent,
 }

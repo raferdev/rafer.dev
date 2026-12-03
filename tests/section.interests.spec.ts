@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test'
 
-const HOME = '/'
+const ABOUT = '/about'
 
 test.describe('Section - Outside the code', () => {
   const TITLE = 'A few things I enjoy'
   const INTERESTS = ['Chess', 'Running', 'Guitar', 'Physics']
 
   test.beforeEach(async ({ page }) => {
-    await page.goto(HOME)
+    await page.goto(ABOUT)
   })
 
   test('Expected - Section title to be visible', async ({ page }) => {

@@ -1,5 +1,7 @@
+import Link from 'next/link'
+
 import { getContent } from '@/config/content'
-import { homeAnchor, Locale } from '@/config/i18n'
+import { Locale, paths } from '@/config/i18n'
 import { Annotation } from '@/components/Annotation'
 import { Container } from '@/components/Container'
 import { SectionLabel } from '@/components/SectionLabel'
@@ -26,7 +28,7 @@ const Portrait = ({ alt, aside }: { alt: string; aside: string[] }) => (
 )
 
 const HeroSection = ({ locale }: { locale: Locale }) => {
-  const { hero } = getContent(locale)
+  const { hero } = getContent(locale).home
 
   return (
     <section id="top" aria-labelledby="hero-title" className="overflow-x-clip">
@@ -63,8 +65,8 @@ const HeroSection = ({ locale }: { locale: Locale }) => {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-16 gap-y-4">
-            <a
-              href={homeAnchor(locale, 'work')}
+            <Link
+              href={paths[locale].work}
               className="group relative -ml-5 inline-flex h-[4.875rem] w-[16.75rem] items-center justify-center rounded-full font-sans text-lg font-bold text-pen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen sm:-ml-11"
             >
               <Sketch
@@ -72,7 +74,7 @@ const HeroSection = ({ locale }: { locale: Locale }) => {
                 className="absolute inset-0 h-full w-full transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-[1.03]"
               />
               <span className="relative">{hero.cta}</span>
-            </a>
+            </Link>
             <p className="font-sans text-base text-ink-subtle">
               {hero.focus.join('  /  ')}
             </p>

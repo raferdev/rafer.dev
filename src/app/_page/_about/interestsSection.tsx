@@ -5,7 +5,7 @@ import { Locale } from '@/config/i18n'
 import { trackable } from '@/lib/analytics'
 import { Container } from '@/components/Container'
 
-import { SectionTitle } from './sectionHeader'
+import { SectionTitle } from '../_shared/sectionHeader'
 
 const icons: Record<string, LucideIcon> = {
   chess: Crown,
@@ -15,20 +15,21 @@ const icons: Record<string, LucideIcon> = {
 }
 
 const InterestsSection = ({ locale }: { locale: Locale }) => {
-  const { interests, outside, ui } = getContent(locale)
+  const { about, ui } = getContent(locale)
+  const { outside } = about
 
   return (
     <section aria-labelledby="interests-title" data-ga-section="interests">
       <Container className="pb-8 pt-16">
         <SectionTitle
           id="interests-title"
-          index="07"
+          index="03"
           label={outside.label}
           title={outside.title}
         />
 
         <ul className="mt-8 grid gap-8 sm:grid-cols-2 xl:grid-cols-4 xl:gap-10">
-          {interests.map(({ id, title, description, href }) => {
+          {outside.items.map(({ id, title, description, href }) => {
             const Icon = icons[id]
 
             return (

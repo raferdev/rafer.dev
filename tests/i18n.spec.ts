@@ -12,7 +12,7 @@ test.describe('i18n - Portuguese pages', () => {
     )
     await expect(
       page.getByRole('navigation', { name: 'Principal' }).getByRole('link')
-    ).toHaveText(['Trabalho', 'Open source', 'Sobre', 'Contato'])
+    ).toHaveText(['Trabalho', 'Sobre'])
   })
 
   test('Expected - Portuguese links to stay in Portuguese', async ({
@@ -22,10 +22,21 @@ test.describe('i18n - Portuguese pages', () => {
 
     await expect(
       page.getByRole('banner').getByRole('link', { name: /rafer\.dev/ })
-    ).toHaveAttribute('href', '/pt#top')
+    ).toHaveAttribute('href', '/pt')
     await expect(
       page.getByRole('link', { name: 'Política de privacidade' }).first()
     ).toHaveAttribute('href', '/pt/privacidade')
+
+    const nav = page.getByRole('navigation', { name: 'Principal' })
+
+    await expect(nav.getByRole('link', { name: 'Trabalho' })).toHaveAttribute(
+      'href',
+      '/pt/trabalho'
+    )
+    await expect(nav.getByRole('link', { name: 'Sobre' })).toHaveAttribute(
+      'href',
+      '/pt/sobre'
+    )
   })
 })
 
@@ -33,6 +44,10 @@ test.describe('i18n - Language toggle', () => {
   const PAIRS = [
     { from: '/', to: '/pt', target: /^PT/ },
     { from: '/pt', to: '/', target: /^EN/ },
+    { from: '/work', to: '/pt/trabalho', target: /^PT/ },
+    { from: '/pt/trabalho', to: '/work', target: /^EN/ },
+    { from: '/about', to: '/pt/sobre', target: /^PT/ },
+    { from: '/pt/sobre', to: '/about', target: /^EN/ },
     { from: '/privacy', to: '/pt/privacidade', target: /^PT/ },
     { from: '/pt/privacidade', to: '/privacy', target: /^EN/ },
   ]
@@ -89,6 +104,10 @@ test.describe('i18n - Browser language (pt-BR)', () => {
     await page.goto('/privacy')
 
     await expect(page).toHaveURL(/\/privacy$/)
+
+    await page.goto('/work')
+
+    await expect(page).toHaveURL(/\/work$/)
   })
 })
 

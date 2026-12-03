@@ -40,8 +40,9 @@ The site is also a working example of the rest of the delivery chain: a static b
 
 ## What's inside
 
+- **A few pages, not one.** Home, Work (experience, open source, projects and toolbox) and About (engineering, journey and interests), with the contact details in the footer of every page. The menu links pages and marks the current one.
 - **Bilingual, statically.** English at `/` and Brazilian Portuguese at `/pt`, each with its own root layout and correct `<html lang>`. First-time visitors are sent to their browser's language by a tiny inline script. After that, the language toggle's choice wins.
-- **Content as data.** All copy lives in typed modules under `src/config/content`, one per locale, behind a single `SiteContent` type. A missing translation is a type error.
+- **Content as data.** All copy lives in typed modules under `src/config/content`, one folder per locale with a file per page, behind a single `SiteContent` type. A missing translation is a type error.
 - **Privacy minded.** Google Analytics runs by default with ads features off, behind a notice where visitors can opt out at any time. Opting out stops tracking at once and deletes its cookies, and Global Privacy Control or Do Not Track signals keep it off. Click tracking is declarative through `data-*` attributes. Bilingual privacy policy (LGPD) at `/privacy` and `/pt/privacidade`.
 - **Accessible.** axe-core runs on every page, in both languages, on desktop and mobile.
 - **Documented components.** Storybook for the UI building blocks, published at [storybook.rafer.dev](https://storybook.rafer.dev).
@@ -130,10 +131,10 @@ src/
   app/
     (en)/ (pt)/        root layouts and pages per locale
     _layout/           shell: header, footer, consent banner, analytics, metadata
-    _page/             home page sections
+    _page/             page sections, one folder per page (_home, _work, _about) plus _shared
   components/          shared UI (annotations, scribbles, mockups, policy)
   config/
-    content/           typed copy per locale
+    content/           typed copy, one folder per locale, one file per page
     i18n.ts            locales, routes and the language redirect
     site.ts            links and site metadata
   lib/                 analytics, consent, fonts

@@ -6,10 +6,11 @@ import { trackable } from '@/lib/analytics'
 import { Container } from '@/components/Container'
 import { Sketch } from '@/components/Sketch'
 
-import { SectionTitle } from './sectionHeader'
+import { SectionTitle } from '../_shared/sectionHeader'
 
 const JourneySection = ({ locale }: { locale: Locale }) => {
-  const { journey, ui } = getContent(locale)
+  const { about, ui } = getContent(locale)
+  const { journey } = about
 
   return (
     <section
@@ -21,7 +22,7 @@ const JourneySection = ({ locale }: { locale: Locale }) => {
         <div>
           <SectionTitle
             id="journey-title"
-            index="06"
+            index="02"
             label={journey.label}
             title={journey.title}
           />

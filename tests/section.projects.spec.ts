@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test'
 
-const HOME = '/'
+const WORK = '/work'
 
 test.describe('Section - Projects', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(HOME)
+    await page.goto(WORK)
   })
 
   test('Expected - MyWorldx to be the featured project', async ({ page }) => {

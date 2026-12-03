@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const HOME = '/'
+const ABOUT = '/about'
 
 test.describe('Section - Journey', () => {
   const STEPS = [
@@ -12,7 +12,7 @@ test.describe('Section - Journey', () => {
   ]
 
   test.beforeEach(async ({ page }) => {
-    await page.goto(HOME)
+    await page.goto(ABOUT)
   })
 
   test('Expected - Steps to be told in order', async ({ page }) => {

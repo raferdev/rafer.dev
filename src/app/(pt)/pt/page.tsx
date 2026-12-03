@@ -1,4 +1,4 @@
-import HomePage from '../../_page'
+import { HomePage } from '../../_page/_home'
 
 const Page = () => <HomePage locale="pt" />
 

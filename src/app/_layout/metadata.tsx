@@ -1,5 +1,6 @@
 import { Metadata, Viewport } from 'next'
 
+import { getContent } from '@/config/content'
 import { Locale, ogLocale, paths } from '@/config/i18n'
 import { __site } from '@/config/site'
 import { themeColor } from '@/config/theme'
@@ -88,6 +89,12 @@ const buildMetadata = (locale: Locale): Metadata => ({
   manifest: '/manifest.webmanifest',
 })
 
+type ContentPage = 'work' | 'about'
+
+const pageMetadata = (locale: Locale, page: ContentPage): Metadata => ({
+  title: getContent(locale)[page].meta.title,
+})
+
 const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: themeColor.light },
@@ -95,4 +102,4 @@ const viewport: Viewport = {
   ],
 }
 
-export { buildMetadata, viewport }
+export { buildMetadata, pageMetadata, viewport }

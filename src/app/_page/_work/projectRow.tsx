@@ -6,7 +6,7 @@ import { Mockup } from '@/components/Mockups'
 import { SectionLabel } from '@/components/SectionLabel'
 import { Sketch } from '@/components/Sketch'
 
-import { StackColumn } from './stackColumn'
+import { StackColumn } from '../_shared/stackColumn'
 
 type ProjectRowProps = {
   project: Project

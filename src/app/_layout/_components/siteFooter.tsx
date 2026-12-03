@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import {
   ArrowUpRight,
   Clock,
@@ -60,10 +61,11 @@ const FooterLinks = ({
   <ul className="mt-3 space-y-2 font-sans text-lg leading-[1.625rem] text-ink-soft">
     {links.map(({ id, label, href, external }) => {
       const Icon = icons[id]
+      const Anchor = href.startsWith('/') ? Link : 'a'
 
       return (
         <li key={id}>
-          <a
+          <Anchor
             href={href}
             {...(external && { target: '_blank', rel: 'noreferrer' })}
             {...tracking(column, id)}
@@ -87,7 +89,7 @@ const FooterLinks = ({
               />
             )}
             {external && <span className="sr-only"> {newTab}</span>}
-          </a>
+          </Anchor>
         </li>
       )
     })}
@@ -113,7 +115,7 @@ const SiteFooter = ({ locale }: { locale: Locale }) => {
       <Container>
         <div className="grid gap-12 pb-10 pt-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
           <div>
-            <SectionLabel index="08" className="lowercase">
+            <SectionLabel className="lowercase">
               {ui.columns.contact}
             </SectionLabel>
             <h2

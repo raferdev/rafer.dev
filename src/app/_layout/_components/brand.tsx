@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { OptClassName } from '@/@types/components'
 import { cn } from '@/utils/cn'
 
@@ -10,7 +11,7 @@ type BrandProps = OptClassName & {
 }
 
 const Brand = ({ href, label, note, className }: BrandProps) => (
-  <a
+  <Link
     href={href}
     aria-label={label}
     className={cn(
@@ -28,7 +29,7 @@ const Brand = ({ href, label, note, className }: BrandProps) => (
       name="graphite-swash"
       className="absolute -left-0.5 bottom-0 h-3 w-[7.5rem] sm:h-4 sm:w-[9.4rem]"
     />
-  </a>
+  </Link>
 )
 
 export { Brand }

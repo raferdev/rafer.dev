@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const HOME = '/'
+const WORK = '/work'
 
 test.describe('Section - Experience', () => {
   const TITLE = 'Real products. Real problems.'
@@ -8,7 +8,7 @@ test.describe('Section - Experience', () => {
   const COMPANIES = ['NTT DATA', 'PagaLeve']
 
   test.beforeEach(async ({ page }) => {
-    await page.goto(HOME)
+    await page.goto(WORK)
   })
 
   test('Expected - Section title to be visible', async ({ page }) => {

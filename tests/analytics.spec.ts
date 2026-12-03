@@ -1,6 +1,8 @@
 import { expect, Page, test } from '@playwright/test'
 
 const HOME = '/'
+const WORK = '/work'
+const ABOUT = '/about'
 const CONSENT_KEY = 'rafer.consent'
 
 const dataLayer = (page: Page) =>
@@ -39,7 +41,7 @@ test.describe('Analytics - Consent and tracking', () => {
   test('Expected - OK keeps tracking and hides the notice', async ({
     page,
   }) => {
-    await page.goto(HOME)
+    await page.goto(WORK)
     await page.getByRole('button', { name: 'OK', exact: true }).click()
 
     await expect(
@@ -64,7 +66,7 @@ test.describe('Analytics - Consent and tracking', () => {
   test('Expected - No thanks stops tracking at once, without a reload', async ({
     page,
   }) => {
-    await page.goto(HOME)
+    await page.goto(WORK)
     await page.evaluate(() => {
       ;(window as unknown as { marker: boolean }).marker = true
       document.cookie = '_ga=GA1.1.test; path=/'
@@ -136,7 +138,7 @@ test.describe('Analytics - Consent and tracking', () => {
   }
 
   test('Expected - Opting back in resumes tracking', async ({ page }) => {
-    await page.goto(HOME)
+    await page.goto(WORK)
     await page.getByRole('button', { name: 'No thanks' }).click()
     await page.getByRole('button', { name: 'Privacy choices' }).click()
     await page.getByRole('button', { name: 'OK', exact: true }).click()
@@ -185,15 +187,47 @@ test.describe('Analytics - Consent and tracking', () => {
       (key) => localStorage.setItem(key, 'granted'),
       CONSENT_KEY
     )
-    await page.goto(HOME)
+    await page.goto(ABOUT)
 
     await page.evaluate(
-      () => document.getElementById('about')?.scrollIntoView({ block: 'start' })
+      () =>
+        document.getElementById('journey')?.scrollIntoView({ block: 'start' })
     )
 
     await expect
       .poll(async () => events(page))
-      .toContainEqual(['event', 'section_view', { section: 'about' }])
+      .toContainEqual(['event', 'section_view', { section: 'journey' }])
+  })
+
+  test('Expected - Menu navigation reports the click and the new sections', async ({
+    page,
+  }) => {
+    await page.addInitScript(
+      (key) => localStorage.setItem(key, 'granted'),
+      CONSENT_KEY
+    )
+    await page.goto(HOME)
+    await expect
+      .poll(async () => (await dataLayer(page)).map(([command]) => command))
+      .toContain('config')
+
+    await page
+      .getByRole('navigation', { name: 'Primary' })
+      .getByRole('link', { name: 'Work' })
+      .click()
+    await expect(page).toHaveURL(/\/work$/)
+
+    await expect
+      .poll(async () => events(page))
+      .toContainEqual(['event', 'section_view', { section: 'work' }])
+    expect(await events(page)).toContainEqual([
+      'event',
+      'nav_click',
+      { section: 'work' },
+    ])
+    expect(
+      (await events(page)).filter(([, name]) => name === 'page_view')
+    ).toEqual([])
   })
 
   test('Expected - A remembered answer hides the banner', async ({ page }) => {
@@ -302,9 +336,9 @@ test.describe('Analytics - Insights', () => {
   test('Expected - ?internal=1 tags this browser until ?internal=0', async ({
     page,
   }) => {
-    await page.goto('/?internal=1#work')
+    await page.goto('/?internal=1#top')
 
-    await expect(page).toHaveURL(/\/#work$/)
+    await expect(page).toHaveURL(/\/#top$/)
     await expect
       .poll(async () => (await config(page))?.[2])
       .toEqual({ traffic_type: 'internal' })

@@ -1,7 +1,7 @@
 import type { Experience } from '@/config/content'
 import { Sketch } from '@/components/Sketch'
 
-import { StackColumn } from './stackColumn'
+import { StackColumn } from '../_shared/stackColumn'
 
 type ExperienceRowProps = {
   item: Experience

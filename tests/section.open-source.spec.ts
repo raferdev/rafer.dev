@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const HOME = '/'
+const WORK = '/work'
 
 test.describe('Section - Open source', () => {
   const CONTRIBUTIONS = [
@@ -17,7 +17,7 @@ test.describe('Section - Open source', () => {
   ]
 
   test.beforeEach(async ({ page }) => {
-    await page.goto(HOME)
+    await page.goto(WORK)
   })
 
   test('Expected - Section title to be visible', async ({ page }) => {

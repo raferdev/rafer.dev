@@ -2,26 +2,27 @@ import { getContent } from '@/config/content'
 import { Locale } from '@/config/i18n'
 import { Container } from '@/components/Container'
 
+import { SectionHeader } from '../_shared/sectionHeader'
 import { ExperienceRow } from './experienceRow'
-import { SectionHeader } from './sectionHeader'
 
 const WorkSection = ({ locale }: { locale: Locale }) => {
-  const { experience, work, ui } = getContent(locale)
+  const { work, ui } = getContent(locale)
+  const { experience } = work
 
   return (
     <section id="work" aria-labelledby="work-title" data-ga-section="work">
       <Container>
         <SectionHeader
           id="work-title"
-          index="02"
-          label={work.label}
-          title={work.title}
-          intro={work.intro}
+          index="01"
+          label={experience.label}
+          title={experience.title}
+          intro={experience.intro}
         />
 
         <div className="mt-6 pl-12 sm:pl-14">
           <ol>
-            {experience.map((item) => (
+            {experience.items.map((item) => (
               <ExperienceRow key={item.id} item={item} stackLabel={ui.stack} />
             ))}
           </ol>

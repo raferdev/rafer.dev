@@ -12,7 +12,7 @@ import { trackable } from '@/lib/analytics'
 import { Container } from '@/components/Container'
 import { Sketch } from '@/components/Sketch'
 
-import { SectionHeader } from './sectionHeader'
+import { SectionHeader } from '../_shared/sectionHeader'
 
 const external = { target: '_blank', rel: 'noreferrer' }
 
@@ -87,7 +87,8 @@ const ContributionItem = ({ item, ui }: ContributionItemProps) => (
 )
 
 const OpenSourceSection = ({ locale }: { locale: Locale }) => {
-  const { openSource, ui } = getContent(locale)
+  const { work, ui } = getContent(locale)
+  const { openSource } = work
 
   return (
     <section
@@ -98,7 +99,7 @@ const OpenSourceSection = ({ locale }: { locale: Locale }) => {
       <Container>
         <SectionHeader
           id="open-source-title"
-          index="03"
+          index="02"
           label={openSource.label}
           title={openSource.title}
           intro={openSource.intro}
