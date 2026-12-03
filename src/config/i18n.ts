@@ -6,11 +6,18 @@ const htmlLang: Record<Locale, string> = { en: 'en', pt: 'pt-BR' }
 const ogLocale: Record<Locale, string> = { en: 'en_US', pt: 'pt_BR' }
 
 const paths = {
-  en: { home: '/', work: '/work', about: '/about', privacy: '/privacy' },
+  en: {
+    home: '/',
+    work: '/work',
+    about: '/about',
+    blog: '/blog',
+    privacy: '/privacy',
+  },
   pt: {
     home: '/pt',
     work: '/pt/trabalho',
     about: '/pt/sobre',
+    blog: '/pt/blog',
     privacy: '/pt/privacidade',
   },
 } satisfies Record<Locale, Record<string, string>>
@@ -33,9 +40,31 @@ const pageOf = (pathname: string) => {
   return null
 }
 
+const postPath = (locale: Locale, slug: string) =>
+  `${paths[locale].blog}/${slug}`
+
+const feedPath = (locale: Locale) => `${paths[locale].blog}/feed.xml`
+
+const postOf = (pathname: string) => {
+  const path = pathname.replace(/\/$/, '')
+
+  for (const locale of locales) {
+    const prefix = `${paths[locale].blog}/`
+    const slug = path.startsWith(prefix) ? path.slice(prefix.length) : ''
+    if (slug && !slug.includes('/')) return { locale, slug }
+  }
+
+  return null
+}
+
 const counterpart = (pathname: string, target: Locale) => {
-  const match = pageOf(pathname)
-  return paths[target][match ? match.page : 'home']
+  const page = pageOf(pathname)
+  if (page) return paths[target][page.page]
+
+  const post = postOf(pathname)
+  if (post) return postPath(target, post.slug)
+
+  return paths[target].home
 }
 
 const LANGUAGE_KEY = 'rafer.lang'
@@ -59,6 +88,7 @@ const languageRedirect = `(function () {
 
 export {
   counterpart,
+  feedPath,
   htmlLang,
   LANGUAGE_KEY,
   languageRedirect,
@@ -68,5 +98,7 @@ export {
   pageOf,
   pages,
   paths,
+  postOf,
+  postPath,
 }
 export type { Locale, Page }

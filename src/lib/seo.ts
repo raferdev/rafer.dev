@@ -1,8 +1,16 @@
 import type { Metadata } from 'next'
+import type { Post } from 'content-collections'
 
 import { getContent } from '@/config/content'
 import { social } from '@/config/content/shared'
-import { htmlLang, Locale, locales, ogLocale } from '@/config/i18n'
+import {
+  htmlLang,
+  Locale,
+  locales,
+  ogLocale,
+  paths,
+  postPath,
+} from '@/config/i18n'
 import { __site } from '@/config/site'
 
 const { metadata: meta, links } = __site
@@ -20,6 +28,7 @@ type SeoInput = {
     tags?: string[]
   }
   noindex?: boolean
+  feed?: string
 }
 
 const absoluteUrl = (path: string) =>
@@ -39,6 +48,7 @@ const seoMetadata = ({
   description,
   article,
   noindex,
+  feed,
 }: SeoInput): Metadata => {
   const url = absoluteUrl(paths[locale])
   const fullTitle = title ? `${title} | ${meta.name}` : meta.name
@@ -61,6 +71,9 @@ const seoMetadata = ({
     alternates: {
       canonical: url,
       languages: languageAlternates(paths),
+      ...(feed && {
+        types: { 'application/rss+xml': absoluteUrl(feed) },
+      }),
     },
     openGraph: article
       ? {
@@ -119,8 +132,33 @@ const websiteLd = (locale: Locale) => ({
   sameAs: [links.self.repository],
 })
 
+const blogPostingLd = (post: Post) => {
+  const url = absoluteUrl(postPath(post.locale, post.slug))
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.updated ?? post.date,
+    inLanguage: htmlLang[post.locale],
+    url,
+    mainEntityOfPage: url,
+    image: meta.ogImage,
+    keywords: post.tags,
+    author: { '@type': 'Person', '@id': personId, name: 'Rafael Fernandes' },
+    publisher: { '@id': personId },
+    isPartOf: {
+      '@type': 'Blog',
+      url: absoluteUrl(paths[post.locale].blog),
+    },
+  }
+}
+
 export {
   absoluteUrl,
+  blogPostingLd,
   languageAlternates,
   personId,
   personLd,

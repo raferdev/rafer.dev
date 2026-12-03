@@ -162,6 +162,20 @@ type AboutContent = {
   contact: { title: string; cta: string }
 }
 
+type BlogContent = {
+  meta: PageMeta
+  label: string
+  labels: {
+    readingTime: string
+    published: string
+    updated: string
+    draft: string
+    empty: string
+    all: string
+    feed: string
+  }
+}
+
 type Footer = {
   title: string
   tagline: string
@@ -181,10 +195,12 @@ type SiteContent = {
   home: HomeContent
   work: WorkContent
   about: AboutContent
+  blog: BlogContent
 }
 
 export type {
   AboutContent,
+  BlogContent,
   Chapter,
   Contribution,
   Experience,

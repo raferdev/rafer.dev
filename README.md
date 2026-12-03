@@ -42,8 +42,9 @@ The site is also a working example of the rest of the delivery chain: a static b
 
 - **A few pages, not one.** Home, Work (experience, open source, projects and toolbox) and About (engineering, journey and interests), with the contact details in the footer of every page. The menu links pages and marks the current one.
 - **Bilingual, statically.** English at `/` and Brazilian Portuguese at `/pt`, each with its own root layout and correct `<html lang>`. First-time visitors are sent to their browser's language by a tiny inline script. After that, the language toggle's choice wins.
+- **A blog in MDX.** Posts live in the repo as `content/blog/<slug>/en.mdx` and `pt.mdx`, with frontmatter validated by zod through [content-collections](https://www.content-collections.dev). Everything renders at build time: code is highlighted by Shiki in light and dark, and no JavaScript ships to render a post. Each language has an RSS feed at `/blog/feed.xml` and `/pt/blog/feed.xml`. The blog stays out of the menu and the footer until a post is published.
 - **Content as data.** All copy lives in typed modules under `src/config/content`, one folder per locale with a file per page, behind a single `SiteContent` type. A missing translation is a type error.
-- **Findable.** Every page sets its own title, description, canonical URL, Open Graph and Twitter tags and `hreflang` alternates. The sitemap lists every page with its language alternates, and Home and About carry `Person` and `WebSite` structured data.
+- **Findable.** Every page sets its own title, description, canonical URL, Open Graph and Twitter tags and `hreflang` alternates. The sitemap lists every page with its language alternates, Home and About carry `Person` and `WebSite` structured data, and posts carry `BlogPosting`.
 - **Privacy minded.** Google Analytics runs by default with ads features off, behind a notice where visitors can opt out at any time. Opting out stops tracking at once and deletes its cookies, and Global Privacy Control or Do Not Track signals keep it off. Click tracking is declarative through `data-*` attributes. Bilingual privacy policy (LGPD) at `/privacy` and `/pt/privacidade`.
 - **Accessible.** axe-core runs on every page, in both languages, on desktop and mobile.
 - **Documented components.** Storybook for the UI building blocks, published at [storybook.rafer.dev](https://storybook.rafer.dev).
@@ -111,15 +112,46 @@ pnpm build
 pnpm test.playwright
 ```
 
+## Writing a post
+
+Create `content/blog/<slug>/en.mdx` and `pt.mdx`. The slug is the folder name and is the same in both languages. The build fails if a language is missing, if the frontmatter is invalid, or if the two files disagree on `draft`.
+
+```mdx
+---
+title: The post title
+description: One or two sentences for the index, the feed and search results.
+date: 2026-12-03
+updated: 2026-12-10
+tags: [backend, production]
+draft: true
+---
+```
+
+`updated` is optional. Drafts show up in `pnpm dev` and in builds made with `BLOG_DRAFTS=1`, marked as drafts and kept out of search engines. A production build leaves them out entirely. The blog specs run against a drafts build:
+
+```bash
+BLOG_DRAFTS=1 pnpm build
+```
+
+```bash
+pnpm test.reset
+```
+
+```bash
+pnpm test.playwright.drafts
+```
+
+`blog.empty.spec.ts` checks the site before the first post, so it changes when the first post is published.
+
 ## Quality gates
 
 Every pull request to `main` runs the **Checks** workflow, and the same workflow runs again before every deploy.
 
-| Job       | What it runs                                                                                                                                  |
-| --------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Lint      | ESLint (flat config) and `tsc --noEmit`                                                                                                       |
-| Storybook | A full Storybook build                                                                                                                        |
-| Test      | Playwright on desktop and mobile Chrome: sections, i18n, links, analytics consent, privacy pages, axe accessibility and full-page screenshots |
+| Job       | What it runs                                                                                                                                                                                            |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lint      | ESLint (flat config) and `tsc --noEmit`                                                                                                                                                                 |
+| Storybook | A full Storybook build                                                                                                                                                                                  |
+| Test      | Playwright on desktop and mobile Chrome: sections, i18n, links, analytics consent, privacy pages, SEO, axe accessibility and full-page screenshots. A second build with blog drafts runs the blog specs |
 
 Lint, Storybook and Test are required status checks on `main`, alongside CodeQL. Screenshot baselines are generated on CI so the rendering environment always matches. After an intentional visual change, run the Checks workflow manually with `update_snapshots` and commit the uploaded baselines.
 
@@ -132,14 +164,16 @@ src/
   app/
     (en)/ (pt)/        root layouts and pages per locale
     _layout/           shell: header, footer, consent banner, analytics, metadata
-    _page/             page sections, one folder per page (_home, _work, _about) plus _shared
+    _page/             page sections, one folder per page (_home, _work, _about, _blog) plus _shared
   components/          shared UI (annotations, scribbles, mockups, policy)
   config/
     content/           typed copy, one folder per locale, one file per page
     i18n.ts            locales, routes and the language redirect
     site.ts            links and site metadata
-  lib/                 analytics, consent, fonts
+  lib/                 analytics, consent, fonts, blog, feed, seo
   stories/             Storybook stories
+content/blog/          blog posts, one folder per slug with en.mdx and pt.mdx
+content-collections.ts post schema, reading time and MDX compilation
 tests/                 Playwright specs and screenshot baselines
 nginx/                 production and test nginx images
 scripts/deploy.sh      the deploy step run on the server
