@@ -1,25 +1,20 @@
 import { Metadata } from 'next'
 
 import { legal } from '@/config/content/shared'
+import { paths } from '@/config/i18n'
 import type { Policy } from '@/config/privacy'
-import { __site } from '@/config/site'
+import { seoMetadata } from '@/lib/seo'
 import { Container } from '@/components/Container'
 import { PrivacyChoices } from '@/components/PrivacyChoices'
 import { SectionLabel } from '@/components/SectionLabel'
 
-const { url } = __site.metadata
-
-const policyMetadata = (policy: Policy): Metadata => ({
-  title: policy.title,
-  description: policy.description,
-  alternates: {
-    canonical: `${url}${policy.path}`,
-    languages: {
-      [policy.lang]: `${url}${policy.path}`,
-      [policy.alternate.lang]: `${url}${policy.alternate.href}`,
-    },
-  },
-})
+const policyMetadata = (policy: Policy): Metadata =>
+  seoMetadata({
+    locale: policy.lang === 'en' ? 'en' : 'pt',
+    paths: { en: paths.en.privacy, pt: paths.pt.privacy },
+    title: policy.title,
+    description: policy.description,
+  })
 
 const text = 'font-sans text-lg leading-8 text-ink-soft'
 

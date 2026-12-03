@@ -1,14 +1,19 @@
 import { expect, test } from '@playwright/test'
 
-const HOME = '/'
+const WORK = '/work'
 
 test.describe('Section - Experience', () => {
   const TITLE = 'Real products. Real problems.'
-  const ROLES = ['Senior Systems Engineering Consultant', 'Software Developer']
-  const COMPANIES = ['NTT DATA', 'PagaLeve']
+  const ROLES = [
+    'Senior Systems Engineering Consultant',
+    'Software Developer',
+    'Full-stack developer',
+    'IT & automation',
+  ]
+  const COMPANIES = ['NTT DATA', 'PagaLeve', 'Independent', 'Claro partner']
 
   test.beforeEach(async ({ page }) => {
-    await page.goto(HOME)
+    await page.goto(WORK)
   })
 
   test('Expected - Section title to be visible', async ({ page }) => {
@@ -38,5 +43,15 @@ test.describe('Section - Experience', () => {
         row.getByRole('heading', { name: 'Stack', exact: true })
       ).toBeVisible()
     }
+  })
+
+  test('Expected - Independent years to link to the project archive', async ({
+    page,
+  }) => {
+    const row = page.locator('#work ol > li').nth(2)
+
+    await expect(
+      row.getByRole('link', { name: /Project archive/ })
+    ).toHaveAttribute('href', /type=archived/)
   })
 })

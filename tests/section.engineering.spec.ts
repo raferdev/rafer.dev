@@ -1,33 +1,23 @@
 import { expect, test } from '@playwright/test'
 
-const HOME = '/'
+const ABOUT = '/about'
 
 test.describe('Section - Engineering', () => {
   const TITLE = 'End-to-end product engineering.'
-  const TOOLBOX = [
-    'Backend',
-    'Frontend',
-    'Data',
-    'Architecture',
-    'Cloud',
-    'Delivery',
-    'Quality',
-    'AI & next',
-  ]
 
   test.beforeEach(async ({ page }) => {
-    await page.goto(HOME)
+    await page.goto(ABOUT)
   })
 
   test('Expected - Section title to be visible', async ({ page }) => {
-    const section = page.locator('#about')
+    const section = page.locator('#engineering')
 
     await expect(section.getByRole('heading', { name: TITLE })).toBeVisible()
   })
 
-  test('Expected - Toolbox categories to be visible', async ({ page }) => {
-    const categories = page.locator('#about').getByRole('heading', { level: 4 })
-
-    await expect(categories).toHaveText(TOOLBOX)
+  test('Expected - Principle note to be visible', async ({ page }) => {
+    await expect(
+      page.locator('#engineering').getByText('The specific tools change.')
+    ).toBeVisible()
   })
 })

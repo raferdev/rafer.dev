@@ -53,6 +53,34 @@ test.describe('Section - Footer', () => {
     ).toBeVisible()
   })
 
+  test('Expected - Site links to point at the pages', async ({ page }) => {
+    const site = page.getByRole('navigation', { name: 'Site' })
+    const LINKS = [
+      { name: 'Work', href: '/work' },
+      { name: 'Open source', href: '/work#open-source' },
+      { name: 'Projects', href: '/work#projects' },
+      { name: 'About', href: '/about' },
+      { name: 'Privacy policy', href: '/privacy' },
+    ]
+
+    for (const { name, href } of LINKS) {
+      await expect(
+        site.getByRole('link', { name, exact: true })
+      ).toHaveAttribute('href', href)
+    }
+  })
+
+  test('Expected - Footer to be on every page', async ({ page }) => {
+    for (const path of ['/work', '/about', '/privacy']) {
+      await page.goto(path)
+      await expect(
+        page.getByRole('contentinfo').getByRole('link', {
+          name: 'contact@rafer.dev',
+        })
+      ).toBeVisible()
+    }
+  })
+
   test('Expected - Location to be visible', async ({ page }) => {
     await expect(
       page.getByRole('contentinfo').getByText('Remote · Brazil (UTC−3)')

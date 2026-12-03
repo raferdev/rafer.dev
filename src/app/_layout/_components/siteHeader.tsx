@@ -1,5 +1,6 @@
 import { getContent } from '@/config/content'
-import { homeAnchor, Locale, paths } from '@/config/i18n'
+import { Locale, paths } from '@/config/i18n'
+import { withBlog } from '@/lib/blog'
 import { Container } from '@/components/Container'
 
 import { Brand } from './brand'
@@ -20,7 +21,7 @@ const SiteHeader = ({ locale }: { locale: Locale }) => {
       </a>
       <Container className="flex h-[5.5rem] items-center justify-between gap-6">
         <Brand
-          href={homeAnchor(locale, 'top')}
+          href={paths[locale].home}
           label={ui.brand.label}
           note={ui.brand.note}
         />
@@ -32,20 +33,9 @@ const SiteHeader = ({ locale }: { locale: Locale }) => {
 
       <div className="supports-[backdrop-filter]:bg-paper-card/85 border-b border-line bg-paper-card/95 backdrop-blur">
         <Container className="flex h-12 items-center gap-5">
-          <p
-            aria-hidden="true"
-            className="hidden shrink-0 font-sans text-[1.0625rem] font-bold text-pen sm:block"
-          >
-            {ui.onThisPage}
-          </p>
-          <span
-            aria-hidden="true"
-            className="hidden h-[1.125rem] w-px shrink-0 bg-line sm:block"
-          />
           <Navigation
-            items={ui.nav}
+            items={withBlog(ui.nav)}
             label={ui.primaryNav}
-            home={paths[locale].home}
             className="min-w-0 flex-1"
           />
         </Container>

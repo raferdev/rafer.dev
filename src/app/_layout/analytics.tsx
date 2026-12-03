@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 
 import { DARK_QUERY, THEME_EVENT } from '@/config/theme'
 import {
@@ -55,7 +56,7 @@ const useClickTracking = () => {
   }, [])
 }
 
-const useSectionViews = () => {
+const useSectionViews = (pathname: string | null) => {
   useEffect(() => {
     const seen = new Set<string>()
 
@@ -79,7 +80,7 @@ const useSectionViews = () => {
       .forEach((section) => observer.observe(section))
 
     return () => observer.disconnect()
-  }, [])
+  }, [pathname])
 }
 
 const useThemeProperty = () => {
@@ -97,10 +98,12 @@ const useThemeProperty = () => {
 }
 
 const Analytics = () => {
+  const pathname = usePathname()
+
   useConsentedTags()
   useThemeProperty()
   useClickTracking()
-  useSectionViews()
+  useSectionViews(pathname)
 
   return null
 }

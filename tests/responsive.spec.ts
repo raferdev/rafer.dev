@@ -1,6 +1,15 @@
 import { expect, test } from '@playwright/test'
 
-const PAGES = ['/', '/privacy', '/pt', '/pt/privacidade']
+const PAGES = [
+  '/',
+  '/work',
+  '/about',
+  '/privacy',
+  '/pt',
+  '/pt/trabalho',
+  '/pt/sobre',
+  '/pt/privacidade',
+]
 const WIDTHS = [320, 360, 414, 768, 1024]
 
 test.describe('Responsive layout', () => {

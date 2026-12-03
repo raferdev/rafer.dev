@@ -88,6 +88,13 @@ jobs:
         run: pnpm run build
       - name: Run Playwright tests
         run: pnpm run test.playwright
+      - name: Build with blog drafts
+        run: |
+          docker compose -f docker-compose.test.yaml down
+          BLOG_DRAFTS=1 pnpm run build
+          docker compose -f docker-compose.test.yaml up --build -d
+      - name: Run Playwright blog tests
+        run: pnpm run test.playwright.drafts
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -133,7 +140,16 @@ jobs:
         run: pnpm run build
 
       - name: Regenerate baselines
-        run: pnpm exec playwright test --update-snapshots
+        run: pnpm exec playwright test --update-snapshots --grep-invert @drafts
+
+      - name: Build with blog drafts
+        run: |
+          docker compose -f docker-compose.test.yaml down
+          BLOG_DRAFTS=1 pnpm run build
+          docker compose -f docker-compose.test.yaml up --build -d
+
+      - name: Regenerate blog baselines
+        run: pnpm exec playwright test --update-snapshots --grep @drafts
 
       - name: Show what changed
         run: |

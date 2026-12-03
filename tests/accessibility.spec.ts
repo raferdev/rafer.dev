@@ -1,7 +1,16 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const PAGES = ['/', '/privacy', '/pt', '/pt/privacidade']
+const PAGES = [
+  '/',
+  '/work',
+  '/about',
+  '/privacy',
+  '/pt',
+  '/pt/trabalho',
+  '/pt/sobre',
+  '/pt/privacidade',
+]
 const SCHEMES = ['light', 'dark'] as const
 
 test.describe('Accessibility', () => {
