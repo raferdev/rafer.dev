@@ -116,9 +116,23 @@ type Hero = {
   portrait: string
 }
 
+type HomePage = 'work' | 'about' | 'blog'
+
 type HomeContent = {
   meta: Pick<PageMeta, 'description'>
   hero: Hero
+  now: {
+    label: string
+    at: string
+  }
+  pages: {
+    label: string
+    title: string
+    items: { id: HomePage; text: string }[]
+  }
+  latest: {
+    title: string
+  }
 }
 
 type OpenSource = SectionIntro & {

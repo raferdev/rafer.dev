@@ -21,6 +21,17 @@ test.describe('Blog - Before the first post', () => {
     }
   })
 
+  test('Expected - Home to have no Blog card and no latest posts', async ({
+    page,
+  }) => {
+    await page.goto('/')
+
+    await expect(
+      page.locator('#pages').getByRole('link', { name: /^Blog/ })
+    ).toHaveCount(0)
+    await expect(page.locator('#latest-posts')).toHaveCount(0)
+  })
+
   test('Expected - The index to say there are no posts and stay unindexed', async ({
     page,
   }) => {
