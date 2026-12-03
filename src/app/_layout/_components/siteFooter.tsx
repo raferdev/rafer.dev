@@ -18,6 +18,7 @@ import {
 import { FooterLink, getContent } from '@/config/content'
 import { Locale } from '@/config/i18n'
 import { trackable } from '@/lib/analytics'
+import { withBlog } from '@/lib/blog'
 import { Annotation } from '@/components/Annotation'
 import { Container } from '@/components/Container'
 import { PrivacyChoices } from '@/components/PrivacyChoices'
@@ -158,7 +159,11 @@ const SiteFooter = ({ locale }: { locale: Locale }) => {
 
             <nav aria-labelledby="footer-site">
               <ColumnTitle id="footer-site">{ui.columns.site}</ColumnTitle>
-              <FooterLinks column="site" links={footer.site} newTab={ui.newTab}>
+              <FooterLinks
+                column="site"
+                links={withBlog(footer.site)}
+                newTab={ui.newTab}
+              >
                 <PrivacyChoices label={ui.privacyChoices} />
               </FooterLinks>
             </nav>

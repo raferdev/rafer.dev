@@ -1,9 +1,10 @@
 import { Metadata, Viewport } from 'next'
 
 import { getContent } from '@/config/content'
-import { Locale, paths } from '@/config/i18n'
+import { feedPath, Locale, paths } from '@/config/i18n'
 import { __site } from '@/config/site'
 import { themeColor } from '@/config/theme'
+import { hasPosts } from '@/lib/blog'
 import { seoMetadata } from '@/lib/seo'
 
 const { metadata: meta } = __site
@@ -58,7 +59,7 @@ const buildMetadata = (locale: Locale): Metadata => ({
   manifest: '/manifest.webmanifest',
 })
 
-type ContentPage = 'home' | 'work' | 'about'
+type ContentPage = 'home' | 'work' | 'about' | 'blog'
 
 const pageMetadata = (locale: Locale, page: ContentPage): Metadata => {
   const content = getContent(locale)[page]
@@ -68,6 +69,7 @@ const pageMetadata = (locale: Locale, page: ContentPage): Metadata => {
     paths: { en: paths.en[page], pt: paths.pt[page] },
     title: 'title' in content.meta ? content.meta.title : undefined,
     description: content.meta.description,
+    ...(page === 'blog' && { feed: feedPath(locale), noindex: !hasPosts() }),
   })
 }
 

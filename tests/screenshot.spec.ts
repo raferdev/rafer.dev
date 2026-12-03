@@ -23,3 +23,18 @@ test.describe('Screenshot', () => {
     }
   }
 })
+
+test.describe('Screenshot - Blog post', { tag: '@drafts' }, () => {
+  for (const scheme of SCHEMES) {
+    test(`Post page (${scheme})`, async ({ page }) => {
+      await page.addInitScript(() =>
+        localStorage.setItem('rafer.consent', 'denied')
+      )
+      await page.emulateMedia({ colorScheme: scheme })
+      await page.goto('/blog/notebook-sample')
+      await page.evaluate(() => document.fonts.ready)
+
+      await expect(page).toHaveScreenshot({ fullPage: true, timeout: 10000 })
+    })
+  }
+})

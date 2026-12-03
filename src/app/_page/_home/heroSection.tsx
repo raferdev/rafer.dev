@@ -7,6 +7,8 @@ import { Container } from '@/components/Container'
 import { SectionLabel } from '@/components/SectionLabel'
 import { Sketch } from '@/components/Sketch'
 
+import { NowLine } from './nowLine'
+
 const Portrait = ({ alt, aside }: { alt: string; aside: string[] }) => (
   <figure className="relative mx-auto w-full max-w-[19rem] sm:max-w-[23.3rem] lg:mx-0 lg:-mt-6 lg:justify-self-end">
     <img
@@ -79,6 +81,8 @@ const HeroSection = ({ locale }: { locale: Locale }) => {
               {hero.focus.join('  /  ')}
             </p>
           </div>
+
+          <NowLine locale={locale} />
         </div>
 
         <Portrait alt={hero.portrait} aside={hero.aside} />

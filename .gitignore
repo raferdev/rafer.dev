@@ -13,6 +13,9 @@
 .next/
 out/
 
+# content collections
+.content-collections/
+
 # production
 /build
 storybook-static
