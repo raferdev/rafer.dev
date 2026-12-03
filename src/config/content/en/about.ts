@@ -4,7 +4,11 @@ import { links } from '../shared'
 import type { AboutContent } from '../types'
 
 const about: AboutContent = {
-  meta: { title: 'About' },
+  meta: {
+    title: 'About',
+    description:
+      'How Rafael Fernandes works and got here: end-to-end product engineering, a path that started with physics, and life outside the code.',
+  },
   engineering: {
     label: 'engineering',
     title: 'End-to-end product engineering.',

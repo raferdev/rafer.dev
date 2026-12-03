@@ -2,6 +2,10 @@ import { legal } from '../shared'
 import type { HomeContent } from '../types'
 
 const home: HomeContent = {
+  meta: {
+    description:
+      'Rafael Fernandes (raferdev), product engineer construindo software de ponta a ponta com Node.js, TypeScript, NestJS, Java e React.',
+  },
   hero: {
     label: 'product engineer',
     lines: ['Resolvo problemas.', 'Construo'],

@@ -79,6 +79,7 @@ type SectionIntro = {
 
 type PageMeta = {
   title: string
+  description: string
 }
 
 type Ui = {
@@ -116,6 +117,7 @@ type Hero = {
 }
 
 type HomeContent = {
+  meta: Pick<PageMeta, 'description'>
   hero: Hero
 }
 

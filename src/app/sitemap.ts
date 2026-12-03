@@ -1,9 +1,7 @@
 import { MetadataRoute } from 'next'
 
 import { locales, Page, pages, paths } from '@/config/i18n'
-import { __site } from '@/config/site'
-
-const { url } = __site.metadata
+import { absoluteUrl, languageAlternates } from '@/lib/seo'
 
 const dynamic = 'force-static'
 
@@ -15,14 +13,16 @@ const priority: Record<Page, number> = {
 }
 
 const sitemap = (): MetadataRoute.Sitemap =>
-  locales.flatMap((locale) =>
-    pages.map((page) => ({
-      url: `${url}${paths[locale][page] === '/' ? '' : paths[locale][page]}`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly' as const,
+  pages.flatMap((page) => {
+    const pagePaths = { en: paths.en[page], pt: paths.pt[page] }
+
+    return locales.map((locale) => ({
+      url: absoluteUrl(pagePaths[locale]),
+      changeFrequency: 'monthly' as const,
       priority: priority[page],
+      alternates: { languages: languageAlternates(pagePaths) },
     }))
-  )
+  })
 
 export { dynamic }
 

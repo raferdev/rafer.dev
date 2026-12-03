@@ -1,13 +1,11 @@
 const __site = {
   metadata: {
     name: 'Product Engineer | Raferdev',
-    description:
-      'Rafael Fernandes (raferdev), product engineer building software end to end with Node.js, TypeScript, NestJS, Java and React.',
     url: 'https://rafer.dev',
-    ogImage: 'https://rafer.dev/og.jpg',
+    ogImage: 'https://rafer.dev/opengraph-image.png',
     links: {
       twitter: 'https://twitter.com/raferdev',
-      github: 'https://github.com/raferdev/landing-page',
+      github: 'https://github.com/raferdev/rafer.dev',
     },
   },
   links: {
