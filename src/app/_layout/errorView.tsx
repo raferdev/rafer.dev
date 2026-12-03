@@ -23,13 +23,13 @@ const ErrorView = ({
   return (
     <main id="main">
       <Container className="py-24">
-        <h1 className="font-sans text-3xl font-semibold tracking-tight text-ink">
+        <h1 className="font-hand text-5xl font-bold text-ink">
           {copy[locale].title}
         </h1>
         <button
           type="button"
           onClick={() => reset()}
-          className="mt-6 font-mono text-sm text-pen underline underline-offset-4 hover:text-ink"
+          className="mt-6 font-sans text-base text-pen underline underline-offset-4 hover:text-ink"
         >
           {copy[locale].retry}
         </button>

@@ -60,11 +60,11 @@ const Navigation = ({ items, label, home, className }: NavigationProps) => {
     <nav
       aria-label={label}
       className={cn(
-        'overflow-x-auto [scrollbar-width:none] md:overflow-visible [&::-webkit-scrollbar]:hidden',
+        'overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
         className
       )}
     >
-      <ul className="flex items-center gap-x-4 whitespace-nowrap font-mono text-xs min-[360px]:gap-x-5 min-[360px]:text-sm sm:gap-x-8 md:gap-x-5 lg:gap-x-8">
+      <ul className="flex items-center gap-x-3 whitespace-nowrap font-sans text-sm min-[400px]:gap-x-5 min-[400px]:text-base sm:gap-x-[1.875rem] sm:text-lg">
         {items.map(({ id, label, href }) => {
           const isActive = id === active
 
@@ -72,12 +72,13 @@ const Navigation = ({ items, label, home, className }: NavigationProps) => {
             <li key={id}>
               <a
                 href={href}
+                data-label={label}
                 aria-current={isActive ? 'location' : undefined}
                 {...trackable('nav_click', { section: id })}
                 className={cn(
-                  'relative block rounded-sm pb-3 pt-1 text-ink-soft transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-pen md:py-1',
-                  'after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-pen after:opacity-0 after:transition-opacity md:after:-bottom-[1.1rem]',
-                  isActive && 'text-ink after:opacity-100'
+                  'inline-flex flex-col rounded-sm py-1 leading-[1.625rem] text-pen transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen',
+                  'after:invisible after:h-0 after:overflow-hidden after:font-bold after:content-[attr(data-label)]',
+                  isActive && 'font-bold text-ink'
                 )}
               >
                 {label}

@@ -11,26 +11,45 @@ const SiteHeader = ({ locale }: { locale: Locale }) => {
   const { ui } = getContent(locale)
 
   return (
-    <header className="border-b border-line bg-paper/90 backdrop-blur md:sticky md:top-0 md:z-40">
+    <header className="sticky -top-[5.5rem] z-40 bg-paper">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:font-mono focus:text-sm focus:text-paper"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:font-sans focus:text-sm focus:text-paper"
       >
         {ui.skipToContent}
       </a>
-      <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-4 md:h-16 md:flex-nowrap md:py-0">
-        <Brand href={homeAnchor(locale, 'top')} />
-        <div className="flex items-center gap-4 md:order-last">
+      <Container className="flex h-[5.5rem] items-center justify-between gap-6">
+        <Brand
+          href={homeAnchor(locale, 'top')}
+          label={ui.brand.label}
+          note={ui.brand.note}
+        />
+        <div className="flex items-center gap-4">
           <LanguageToggle locale={locale} label={ui.language} />
           <ThemeToggle labels={ui.theme} />
         </div>
-        <Navigation
-          items={ui.nav}
-          label={ui.primaryNav}
-          home={paths[locale].home}
-          className="order-last w-full md:order-none md:ml-auto md:w-auto"
-        />
       </Container>
+
+      <div className="supports-[backdrop-filter]:bg-paper-card/85 border-b border-line bg-paper-card/95 backdrop-blur">
+        <Container className="flex h-12 items-center gap-5">
+          <p
+            aria-hidden="true"
+            className="hidden shrink-0 font-sans text-[1.0625rem] font-bold text-pen sm:block"
+          >
+            {ui.onThisPage}
+          </p>
+          <span
+            aria-hidden="true"
+            className="hidden h-[1.125rem] w-px shrink-0 bg-line sm:block"
+          />
+          <Navigation
+            items={ui.nav}
+            label={ui.primaryNav}
+            home={paths[locale].home}
+            className="min-w-0 flex-1"
+          />
+        </Container>
+      </div>
     </header>
   )
 }

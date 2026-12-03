@@ -10,6 +10,7 @@ import { Contribution, getContent, Ui } from '@/config/content'
 import { Locale } from '@/config/i18n'
 import { trackable } from '@/lib/analytics'
 import { Container } from '@/components/Container'
+import { Sketch } from '@/components/Sketch'
 
 import { SectionHeader } from './sectionHeader'
 
@@ -30,11 +31,11 @@ const Status = ({ status, labels }: StatusProps) => {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[11px]',
-        merged ? 'border-pen/40 text-pen' : 'border-line text-ink-subtle'
+        'inline-flex items-center gap-1 font-sans text-base',
+        merged ? 'text-ink-soft' : 'text-ink-subtle line-through'
       )}
     >
-      <Icon aria-hidden="true" size={11} strokeWidth={2} />
+      <Icon aria-hidden="true" size={15} strokeWidth={1.5} />
       {merged ? labels.merged : labels.prClosed}
     </span>
   )
@@ -46,18 +47,24 @@ type ContributionItemProps = {
 }
 
 const ContributionItem = ({ item, ui }: ContributionItemProps) => (
-  <li className="border-b border-line py-6 first:pt-0 last:border-b-0">
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-      <h3 className="font-sans text-lg font-semibold text-ink">
+  <li className="py-5 pl-8 first:pt-0">
+    <div className="relative flex flex-wrap items-baseline gap-x-4 gap-y-1">
+      <Sketch
+        name="list-marks"
+        className="absolute -left-8 top-3 h-4 w-[1.375rem] object-cover object-top"
+      />
+      <h3 className="font-hand text-[2.0625rem] font-bold leading-[2.375rem] text-ink-soft">
         {item.project}
       </h3>
-      <span className="font-mono text-xs text-ink-subtle">{item.org}</span>
+      <span className="font-hand text-[1.625rem] leading-none text-ink-subtle">
+        {item.org}
+      </span>
       <Status status={item.status} labels={ui} />
     </div>
-    <p className="mt-2 font-mono text-[13px] leading-6 text-ink-soft">
+    <p className="mt-1 max-w-xl font-sans text-lg leading-[1.6] text-ink-soft sm:text-[1.3125rem]">
       {item.summary}
     </p>
-    <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs">
+    <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 font-sans text-lg font-bold">
       {item.links.map((link) => (
         <li key={link.id}>
           <a
@@ -67,10 +74,10 @@ const ContributionItem = ({ item, ui }: ContributionItemProps) => (
               content_type: 'contribution',
               content_id: link.id,
             })}
-            className="inline-flex items-center gap-1 text-pen underline underline-offset-4 hover:text-ink"
+            className="inline-flex items-center gap-1 text-pen decoration-ink-subtle decoration-1 underline-offset-[6px] hover:underline"
           >
             {link.label}
-            <ArrowUpRight aria-hidden="true" size={12} strokeWidth={1.75} />
+            <ArrowUpRight aria-hidden="true" size={16} strokeWidth={1.75} />
             <NewTab text={ui.newTab} />
           </a>
         </li>
@@ -91,21 +98,26 @@ const OpenSourceSection = ({ locale }: { locale: Locale }) => {
       <Container>
         <SectionHeader
           id="open-source-title"
+          index="03"
           label={openSource.label}
           title={openSource.title}
           intro={openSource.intro}
         />
 
-        <div className="grid gap-12 border-b border-line py-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-0">
-          <ul className="lg:pr-12">
+        <div className="relative grid gap-12 py-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16">
+          <Sketch
+            name="crumbs"
+            className="absolute bottom-0 left-1/3 hidden lg:block"
+          />
+          <ul>
             {openSource.contributions.map((item) => (
               <ContributionItem key={item.id} item={item} ui={ui} />
             ))}
           </ul>
 
-          <div className="lg:border-l lg:border-line lg:pl-10">
+          <div className="lg:pt-2">
             <div>
-              <h3 className="font-mono text-sm font-medium text-pen">
+              <h3 className="font-sans text-lg font-bold text-pen">
                 <a
                   href={openSource.answers.profile}
                   {...external}
@@ -117,17 +129,17 @@ const OpenSourceSection = ({ locale }: { locale: Locale }) => {
                 >
                   <MessagesSquare
                     aria-hidden="true"
-                    size={15}
-                    strokeWidth={1.75}
+                    size={18}
+                    strokeWidth={1.5}
                   />
                   {openSource.answers.label}
                   <NewTab text={ui.newTab} />
                 </a>
               </h3>
-              <p className="mt-2 font-mono text-xs text-ink-subtle">
+              <p className="mt-1 font-hand text-[1.625rem] leading-tight text-ink-subtle">
                 {openSource.answers.summary}
               </p>
-              <ul className="mt-4 space-y-3 font-mono text-[13px] leading-6">
+              <ul className="mt-5 space-y-3 font-sans text-lg leading-[1.5]">
                 {openSource.answers.items.map((answer) => (
                   <li key={answer.id}>
                     <a
@@ -142,7 +154,7 @@ const OpenSourceSection = ({ locale }: { locale: Locale }) => {
                       {answer.label}
                       <ArrowUpRight
                         aria-hidden="true"
-                        size={12}
+                        size={15}
                         strokeWidth={1.75}
                         className="ml-1 inline-block text-ink-subtle"
                       />

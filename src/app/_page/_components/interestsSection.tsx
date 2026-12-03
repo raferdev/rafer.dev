@@ -4,7 +4,8 @@ import { getContent } from '@/config/content'
 import { Locale } from '@/config/i18n'
 import { trackable } from '@/lib/analytics'
 import { Container } from '@/components/Container'
-import { SectionLabel } from '@/components/SectionLabel'
+
+import { SectionTitle } from './sectionHeader'
 
 const icons: Record<string, LucideIcon> = {
   chess: Crown,
@@ -17,43 +18,35 @@ const InterestsSection = ({ locale }: { locale: Locale }) => {
   const { interests, outside, ui } = getContent(locale)
 
   return (
-    <section
-      aria-labelledby="interests-title"
-      data-ga-section="interests"
-      className="border-t border-line"
-    >
-      <Container className="py-12">
-        <SectionLabel>{outside.label}</SectionLabel>
-        <h2
+    <section aria-labelledby="interests-title" data-ga-section="interests">
+      <Container className="pb-8 pt-16">
+        <SectionTitle
           id="interests-title"
-          className="mt-3 font-sans text-2xl font-semibold tracking-tight text-ink md:text-[1.75rem]"
-        >
-          {outside.title}
-        </h2>
+          index="07"
+          label={outside.label}
+          title={outside.title}
+        />
 
-        <ul className="mt-8 grid gap-8 sm:grid-cols-2 xl:grid-cols-4 xl:gap-0">
+        <ul className="mt-8 grid gap-8 sm:grid-cols-2 xl:grid-cols-4 xl:gap-10">
           {interests.map(({ id, title, description, href }) => {
             const Icon = icons[id]
 
             return (
-              <li
-                key={id}
-                className="flex gap-4 xl:border-l xl:border-line xl:px-6 xl:first:border-l-0 xl:first:pl-0"
-              >
+              <li key={id} className="flex gap-4">
                 <Icon
                   aria-hidden="true"
-                  size={28}
+                  size={26}
                   strokeWidth={1.25}
-                  className="shrink-0 text-pen"
+                  className="mt-1 shrink-0 text-ink-subtle"
                 />
                 <div>
-                  <h3 className="font-sans text-base font-semibold text-ink">
+                  <h3 className="font-hand text-[1.75rem] font-bold leading-tight text-ink-soft">
                     {href ? (
                       <a
                         href={href}
                         target="_blank"
                         rel="noreferrer"
-                        className="transition-colors hover:text-pen"
+                        className="underline decoration-ink-subtle decoration-1 underline-offset-[6px] transition-colors hover:text-ink"
                         {...trackable('select_content', {
                           content_type: 'interest',
                           content_id: id,
@@ -66,7 +59,7 @@ const InterestsSection = ({ locale }: { locale: Locale }) => {
                       title
                     )}
                   </h3>
-                  <p className="mt-2 font-mono text-xs leading-5 text-ink-soft">
+                  <p className="mt-1 font-sans text-base leading-6 text-ink-subtle">
                     {description}
                   </p>
                 </div>

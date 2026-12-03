@@ -8,15 +8,15 @@ type WindowProps = OptChildClassNameProps & {
 const Window = ({ children, className, chrome = true }: WindowProps) => (
   <div
     className={cn(
-      'rounded-md border border-line bg-paper-card p-4 text-[11px] text-ink shadow-[0_1px_2px_hsl(var(--shadow)/0.04)]',
+      'rounded-[3px_6px_4px_5px] border-[1.5px] border-ink-subtle/50 bg-paper-card p-4 font-mono text-[11px] text-ink-soft',
       className
     )}
   >
     {chrome && (
       <div className="mb-3 flex gap-1.5">
-        <span className="h-2 w-2 rounded-full bg-[#ec6a5e]" />
-        <span className="h-2 w-2 rounded-full bg-[#f4bf4f]" />
-        <span className="h-2 w-2 rounded-full bg-[#61c554]" />
+        <span className="h-2 w-2 rounded-full border border-ink-subtle/70" />
+        <span className="h-2 w-2 rounded-full border border-ink-subtle/70" />
+        <span className="h-2 w-2 rounded-full border border-ink-subtle/70" />
       </div>
     )}
     {children}

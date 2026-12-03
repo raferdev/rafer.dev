@@ -1,8 +1,8 @@
 import { expect, Page, test } from '@playwright/test'
 
 const THEME_KEY = 'rafer.theme'
-const DARK_PAPER = 'rgb(22, 21, 19)'
-const LIGHT_PAPER = 'rgb(247, 246, 243)'
+const DARK_PAPER = 'rgb(24, 23, 22)'
+const LIGHT_PAPER = 'rgb(255, 255, 255)'
 
 const toggle = (page: Page, name: string) =>
   page
@@ -117,6 +117,6 @@ test.describe('Theme', () => {
         metas.map((meta) => (meta as HTMLMetaElement).content)
       )
     expect(colors.length).toBeGreaterThan(0)
-    expect(new Set(colors)).toEqual(new Set(['#161513']))
+    expect(new Set(colors)).toEqual(new Set(['#181715']))
   })
 })

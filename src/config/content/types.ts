@@ -81,7 +81,9 @@ type SectionIntro = {
 // Interface text that isn't page copy: navigation, labels, the consent banner.
 type Ui = {
   skipToContent: string
+  brand: { label: string; note: string }
   primaryNav: string
+  onThisPage: string
   nav: LinkItem[]
   language: string
   theme: { label: string; system: string; light: string; dark: string }
@@ -113,6 +115,8 @@ type SiteContent = {
     focus: string[]
     aside: string[]
     name: string
+    cta: string
+    portrait: string
   }
   work: SectionIntro
   experience: Experience[]
@@ -146,6 +150,7 @@ type SiteContent = {
   outside: { label: string; title: string }
   interests: Interest[]
   footer: {
+    title: string
     tagline: string
     location: string
     owner: string

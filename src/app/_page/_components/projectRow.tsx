@@ -3,6 +3,8 @@ import { ArrowUpRight } from 'lucide-react'
 import type { Project, Ui } from '@/config/content'
 import { trackable } from '@/lib/analytics'
 import { Mockup } from '@/components/Mockups'
+import { SectionLabel } from '@/components/SectionLabel'
+import { Sketch } from '@/components/Sketch'
 
 import { StackColumn } from './stackColumn'
 
@@ -15,32 +17,34 @@ const ProjectRow = ({ project, ui }: ProjectRowProps) => {
   const { index, title, subtitle, status, links, details } = project
 
   return (
-    <li className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4 gap-y-6 border-b border-line py-10 lg:grid-cols-[2.5rem_minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,0.7fr)] lg:gap-x-8">
-      <p aria-hidden="true" className="pt-1 font-mono text-lg text-pen">
-        {index}
-      </p>
-
+    <li className="grid gap-x-12 gap-y-8 py-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
       <div>
-        <h3 className="font-sans text-2xl font-semibold tracking-tight text-ink">
+        <SectionLabel index={index}>{subtitle}</SectionLabel>
+        <h3 className="mt-2 font-hand text-[2.0625rem] font-bold leading-[2.375rem] text-ink-soft">
           {title}
         </h3>
-        <p className="mt-1 font-mono text-sm text-ink-soft">{subtitle}</p>
         {status && (
-          <p className="mt-2 font-mono text-xs text-ink-subtle">{status}</p>
+          <p className="font-hand text-[1.375rem] leading-tight text-ink-subtle">
+            {status}
+          </p>
         )}
 
-        <dl className="mt-5 space-y-4 font-mono text-[13px] leading-6 text-ink-soft">
+        <dl className="mt-4 max-w-xl space-y-3 font-sans text-lg leading-[1.6] text-ink-soft sm:text-[1.3125rem]">
           {details.map(({ label, text }) => (
             <div key={label}>
-              <dt className="inline font-bold text-pen">{label}:</dt>{' '}
+              <dt className="inline font-bold">{label}:</dt>{' '}
               <dd className="inline">{text}</dd>
             </div>
           ))}
         </dl>
 
-        <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs">
-          {links.map((link) => (
-            <li key={link.id}>
+        <div className="mt-4">
+          <StackColumn label={ui.stack} stack={project.stack} />
+        </div>
+
+        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-sans text-lg font-bold">
+          {links.map((link, position) => (
+            <li key={link.id} className="relative pb-2">
               <a
                 href={link.href}
                 target="_blank"
@@ -49,25 +53,30 @@ const ProjectRow = ({ project, ui }: ProjectRowProps) => {
                   content_type: 'project',
                   content_id: link.id,
                 })}
-                className="inline-flex items-center gap-1 text-pen underline underline-offset-4 hover:text-ink"
+                className="inline-flex items-center gap-1 text-pen hover:text-ink"
               >
                 {link.label}
-                <ArrowUpRight aria-hidden="true" size={12} strokeWidth={1.75} />
+                <ArrowUpRight aria-hidden="true" size={16} strokeWidth={1.75} />
                 <span className="sr-only">
                   {' '}
                   {title} {ui.newTab}
                 </span>
               </a>
+              {position === 0 && (
+                <Sketch
+                  name="pencil-dash"
+                  className="absolute bottom-0 left-0 h-[0.8rem] w-full"
+                />
+              )}
             </li>
           ))}
         </ul>
       </div>
 
-      <Mockup type={project.mockup} className="col-start-2 lg:col-start-auto" />
-
-      <div className="col-start-2 lg:col-start-auto">
-        <StackColumn label={ui.stack} stack={project.stack} />
-      </div>
+      <Mockup
+        type={project.mockup}
+        className="max-w-sm -rotate-1 self-center lg:justify-self-end"
+      />
     </li>
   )
 }

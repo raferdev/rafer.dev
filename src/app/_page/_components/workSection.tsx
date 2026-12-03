@@ -13,16 +13,19 @@ const WorkSection = ({ locale }: { locale: Locale }) => {
       <Container>
         <SectionHeader
           id="work-title"
+          index="02"
           label={work.label}
           title={work.title}
           intro={work.intro}
         />
 
-        <ol>
-          {experience.map((item) => (
-            <ExperienceRow key={item.id} item={item} stackLabel={ui.stack} />
-          ))}
-        </ol>
+        <div className="mt-6 pl-12 sm:pl-14">
+          <ol>
+            {experience.map((item) => (
+              <ExperienceRow key={item.id} item={item} stackLabel={ui.stack} />
+            ))}
+          </ol>
+        </div>
       </Container>
     </section>
   )

@@ -1,11 +1,19 @@
 import { OptChildClassNameProps } from '@/@types/components'
 import { cn } from '@/utils/cn'
 
-const SectionLabel = ({ children, className }: OptChildClassNameProps) => (
-  <p className={cn('font-mono text-xs text-pen', className)}>
-    <span aria-hidden="true">&lt; </span>
+type SectionLabelProps = OptChildClassNameProps & {
+  index?: string
+}
+
+const SectionLabel = ({ index, children, className }: SectionLabelProps) => (
+  <p
+    className={cn(
+      'font-sans text-[1.0625rem] font-bold leading-6 text-ink-subtle',
+      className
+    )}
+  >
+    {index && <span aria-hidden="true">{index} / </span>}
     {children}
-    <span aria-hidden="true"> /&gt;</span>
   </p>
 )
 

@@ -10,7 +10,9 @@ test.describe('Section - Header', () => {
   })
 
   test('Expected - Brand to link back to the top', async ({ page }) => {
-    const brand = page.getByRole('banner').getByRole('link', { name: /RAFAEL/ })
+    const brand = page
+      .getByRole('banner')
+      .getByRole('link', { name: /rafer\.dev/ })
 
     await expect(brand).toBeVisible()
     await expect(brand).toHaveAttribute('href', '/#top')
