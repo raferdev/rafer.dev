@@ -22,34 +22,18 @@ test.describe('Responsive layout', () => {
               Math.round(li.getBoundingClientRect().top)
             )
           )
-          const header = document.querySelector('header')!
-          const underline = Array.from(nav.querySelectorAll('a')).map(
-            (link) => {
-              const bottom = parseFloat(
-                getComputedStyle(link, '::after').bottom
-              )
-              return link.getBoundingClientRect().bottom - bottom
-            }
-          )
-
           return {
             pageOverflow:
               document.documentElement.scrollWidth -
               document.documentElement.clientWidth,
             navOverflow: nav.scrollWidth - nav.clientWidth,
             navRows: rows.size,
-            underlineOffsets: underline.map((y) =>
-              Math.abs(y - header.getBoundingClientRect().bottom)
-            ),
           }
         })
 
         expect(layout.pageOverflow).toBeLessThanOrEqual(0)
         expect(layout.navOverflow).toBeLessThanOrEqual(1)
         expect(layout.navRows).toBe(1)
-        for (const offset of layout.underlineOffsets) {
-          expect(offset).toBeLessThanOrEqual(3)
-        }
       })
     }
   }

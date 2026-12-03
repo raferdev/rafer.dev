@@ -8,8 +8,8 @@ const THEME_EVENT = 'rafer:theme'
 const DARK_QUERY = '(prefers-color-scheme: dark)'
 
 const themeColor: Record<Scheme, string> = {
-  light: '#f7f6f3',
-  dark: '#161513',
+  light: '#ffffff',
+  dark: '#181715',
 }
 
 const isTheme = (value: unknown): value is Theme =>

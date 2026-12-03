@@ -1,19 +1,19 @@
-import { Caveat, Inter, JetBrains_Mono } from 'next/font/google'
+import { Caveat, JetBrains_Mono, Kalam } from 'next/font/google'
 
-const fontSans = Inter({
+const fontSans = Kalam({
   subsets: ['latin'],
   display: 'swap',
-  fallback: ['ui-sans-serif', 'system-ui', '-apple-system'],
+  fallback: ['Comic Neue', 'ui-rounded', 'system-ui', 'sans-serif'],
   preload: true,
   variable: '--font-sans',
-  weight: ['400', '500', '600', '700'],
+  weight: ['300', '400', '700'],
 })
 
 const fontMono = JetBrains_Mono({
   subsets: ['latin'],
   display: 'swap',
   fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
-  preload: true,
+  preload: false,
   variable: '--font-mono',
   weight: ['400', '500', '700'],
 })

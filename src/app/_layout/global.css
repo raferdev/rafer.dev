@@ -6,15 +6,15 @@
   :root {
     --radius: 0.5rem;
 
-    --paper: 45 22% 96%;
-    --paper-card: 45 30% 98.5%;
-    --ink: 220 13% 10%;
-    --ink-soft: 220 9% 25%;
-    --ink-subtle: 220 7% 40%;
-    --line: 43 12% 83%;
-    --pen: 224 69% 46%;
+    --paper: 0 0% 100%;
+    --paper-card: 40 27% 98%;
+    --ink: 0 0% 17%;
+    --ink-soft: 0 0% 26%;
+    --ink-subtle: 0 0% 34%;
+    --line: 40 16% 85%;
+    --pen: 48 4% 23%;
     --signal: 146 64% 38%;
-    --shadow: 220 13% 10%;
+    --shadow: 0 0% 17%;
 
     --background: var(--paper);
     --foreground: var(--ink);
@@ -68,13 +68,13 @@
   :root[data-theme='dark'] {
     color-scheme: dark;
 
-    --paper: 40 6% 8%;
-    --paper-card: 40 6% 10.5%;
-    --ink: 42 24% 91%;
-    --ink-soft: 40 9% 76%;
-    --ink-subtle: 40 5% 61%;
-    --line: 40 5% 20%;
-    --pen: 222 88% 73%;
+    --paper: 40 6% 9%;
+    --paper-card: 45 7% 12%;
+    --ink: 38 22% 90%;
+    --ink-soft: 39 13% 80%;
+    --ink-subtle: 39 7% 63%;
+    --line: 43 7% 20%;
+    --pen: 39 19% 87%;
     --signal: 146 50% 55%;
     --shadow: 0 0% 0%;
 
@@ -98,7 +98,7 @@
   }
 
   ::selection {
-    background: hsl(var(--pen) / 0.18);
+    background: hsl(var(--pen) / 0.14);
   }
 
   body {
@@ -129,6 +129,14 @@
 }
 
 @layer components {
+  .sketch {
+    @apply pointer-events-none max-w-none select-none dark:invert;
+  }
+
+  .charcoal {
+    @apply pointer-events-none select-none mix-blend-multiply dark:mix-blend-screen dark:invert;
+  }
+
   .custom-scroll {
     scrollbar-width: thin;
     scrollbar-color: var(--cyclamen-300) var(--cyclamen-300);

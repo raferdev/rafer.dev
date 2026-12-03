@@ -21,24 +21,24 @@ const policyMetadata = (policy: Policy): Metadata => ({
   },
 })
 
-const text = 'font-mono text-[13px] leading-7 text-ink-soft'
+const text = 'font-sans text-lg leading-8 text-ink-soft'
 
 const PolicyPage = ({ policy }: { policy: Policy }) => (
   <main id="main">
     <Container className="py-14 md:py-20">
       <article className="max-w-2xl">
         <SectionLabel>{policy.label}</SectionLabel>
-        <h1 className="mt-3 font-sans text-4xl font-semibold tracking-tight text-ink">
+        <h1 className="mt-3 font-hand text-5xl font-bold text-ink">
           {policy.title}
         </h1>
-        <p className="mt-3 font-mono text-xs text-ink-subtle">
+        <p className="mt-3 font-sans text-sm text-ink-subtle">
           {policy.updated}
         </p>
         <a
           href={policy.alternate.href}
           hrefLang={policy.alternate.lang}
           lang={policy.alternate.lang}
-          className="mt-4 inline-block font-mono text-xs text-pen underline underline-offset-4 hover:text-ink"
+          className="mt-4 inline-block font-sans text-sm text-pen underline underline-offset-4 hover:text-ink"
         >
           {policy.alternate.label}
         </a>
@@ -55,7 +55,7 @@ const PolicyPage = ({ policy }: { policy: Policy }) => (
           <section key={id} aria-labelledby={`policy-${id}`} className="mt-10">
             <h2
               id={`policy-${id}`}
-              className="font-sans text-xl font-semibold tracking-tight text-ink"
+              className="font-hand text-3xl font-bold text-ink"
             >
               {title}
             </h2>
@@ -87,7 +87,7 @@ const PolicyPage = ({ policy }: { policy: Policy }) => (
         >
           <h2
             id="policy-controller"
-            className="font-mono text-sm font-medium text-pen"
+            className="font-sans text-lg font-bold text-pen"
           >
             {policy.controller.title}
           </h2>

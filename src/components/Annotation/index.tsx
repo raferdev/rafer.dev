@@ -1,7 +1,7 @@
 import { OptClassName } from '@/@types/components'
 import { cn } from '@/utils/cn'
 
-import { Scribble } from '@/components/Scribble'
+import { Sketch } from '@/components/Sketch'
 
 type AnnotationProps = OptClassName & {
   lines: string[]
@@ -15,8 +15,8 @@ const Annotation = ({
 }: AnnotationProps) => (
   <p
     className={cn(
-      'relative inline-block font-hand text-2xl leading-[1.05] text-pen',
-      underline && 'pb-3',
+      'relative inline-block font-hand text-[1.625rem] leading-none text-ink-subtle',
+      underline && 'pb-4',
       className
     )}
   >
@@ -26,7 +26,10 @@ const Annotation = ({
       </span>
     ))}
     {underline && (
-      <Scribble.Underline className="absolute bottom-0 left-0 h-2.5 w-full" />
+      <Sketch
+        name="graphite-swash"
+        className="absolute bottom-0 left-0 h-3 w-full"
+      />
     )}
   </p>
 )

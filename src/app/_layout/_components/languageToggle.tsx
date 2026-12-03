@@ -40,7 +40,7 @@ const LanguageToggle = ({ locale, label, className }: LanguageToggleProps) => {
 
   return (
     <nav aria-label={label} className={className}>
-      <ul className="flex items-center gap-1 font-mono text-xs">
+      <ul className="flex items-center gap-1 font-sans text-sm">
         {locales.map((target, index) => {
           const current = target === locale
 

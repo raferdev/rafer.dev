@@ -21,7 +21,7 @@ test.describe('i18n - Portuguese pages', () => {
     await page.goto('/pt')
 
     await expect(
-      page.getByRole('banner').getByRole('link', { name: /RAFAEL/ })
+      page.getByRole('banner').getByRole('link', { name: /rafer\.dev/ })
     ).toHaveAttribute('href', '/pt#top')
     await expect(
       page.getByRole('link', { name: 'Política de privacidade' }).first()

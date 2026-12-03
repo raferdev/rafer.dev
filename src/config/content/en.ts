@@ -6,7 +6,12 @@ import type { SiteContent } from './types'
 const en: SiteContent = {
   ui: {
     skipToContent: 'Skip to content',
+    brand: {
+      label: 'rafer.dev, Rafael Fernandes’s portfolio',
+      note: '(portfolio)',
+    },
     primaryNav: 'Primary',
+    onThisPage: 'On this page',
     nav: [
       { id: 'work', label: 'Work', href: homeAnchor('en', 'work') },
       {
@@ -44,6 +49,9 @@ const en: SiteContent = {
     focus: ['Backend', 'System design', 'Product'],
     aside: ['code is just a', 'consequence.'],
     name: legal.owner,
+    cta: 'Explore my work',
+    portrait:
+      'Charcoal drawing of a head in profile, with the brain showing through: the rafer.dev logo',
   },
 
   work: {
@@ -334,6 +342,7 @@ const en: SiteContent = {
   ],
 
   footer: {
+    title: 'Let’s talk.',
     tagline:
       'Product engineer building software end to end, from API to production.',
     location: 'Remote · Brazil (UTC−3)',
