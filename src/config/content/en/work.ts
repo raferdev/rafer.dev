@@ -40,6 +40,45 @@ const work: WorkContent = {
         ],
         note: ['reliability', 'isn’t optional.'],
       },
+      {
+        id: 'independent',
+        period: '2022 — 2024',
+        role: 'Full-stack developer',
+        company: 'Independent',
+        context: 'Self-directed study and projects',
+        summary: [
+          'A full-stack immersion in Node.js and React.',
+          'Then independent projects with Next.js, SQL and NoSQL, AWS and serverless.',
+        ],
+        stack: [
+          'Node.js',
+          'React',
+          'Next.js',
+          'SQL',
+          'NoSQL',
+          'AWS',
+          'Serverless',
+        ],
+        links: [
+          {
+            id: 'archive',
+            label: 'Project archive',
+            href: links.profile.archive,
+          },
+        ],
+      },
+      {
+        id: 'automation',
+        period: '2019 — 2020',
+        role: 'IT & automation',
+        company: 'Claro partner',
+        context: 'Business telecom reseller',
+        summary: [
+          'Automation with VBA, Python and spreadsheets.',
+          'Built the company website, trained the team, and found programming.',
+        ],
+        stack: ['VBA', 'Python'],
+      },
     ],
   },
   openSource: {

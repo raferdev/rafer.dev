@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { cn } from '@/utils/cn'
 
 import { getContent } from '@/config/content'
@@ -65,41 +66,33 @@ const JourneySection = ({ locale }: { locale: Locale }) => {
           </ul>
         </div>
 
-        <ol className="pl-12 lg:pt-12">
-          {journey.steps.map((step, index) => {
-            const current = index === journey.steps.length - 1
-
-            return (
-              <li
-                key={step.id}
-                className="relative grid grid-cols-[6.75rem_minmax(0,1fr)] gap-3 py-3 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-4"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-12 -top-1 h-[5.5rem] w-[35px] overflow-hidden"
-                >
-                  <Sketch name="timeline" className="h-[211px] w-[35px]" />
-                </span>
-                <p
-                  className={cn(
-                    'whitespace-nowrap pt-1.5 font-sans text-[0.95rem] font-bold leading-6 sm:text-base',
-                    current ? 'text-ink' : 'text-ink-subtle'
-                  )}
-                >
-                  {step.period}
-                </p>
-                <div>
-                  <h3 className="font-hand text-[1.75rem] font-bold leading-tight text-ink-soft">
-                    {step.title}
-                  </h3>
-                  <p className="mt-0.5 font-sans text-base leading-6 text-ink-subtle">
-                    {step.text}
-                  </p>
-                </div>
-              </li>
-            )
-          })}
-        </ol>
+        <div className="space-y-5 lg:pt-12">
+          {journey.chapters.map(({ period, text }) => (
+            <p
+              key={period}
+              className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-4 sm:grid-cols-[5.5rem_minmax(0,1fr)]"
+            >
+              <span className="inline-block w-fit -rotate-3 font-hand text-[1.75rem] font-bold leading-none text-ink-subtle sm:text-[2rem]">
+                {period}
+              </span>
+              <span className="font-sans text-lg leading-[1.6] text-ink-soft sm:text-[1.3125rem]">
+                {text}
+              </span>
+            </p>
+          ))}
+          <p className="pl-[5.5rem] sm:pl-[6.5rem]">
+            <Link
+              href={journey.timeline.href}
+              className="relative inline-block pb-2 font-sans text-lg font-bold text-pen hover:text-ink"
+            >
+              {journey.timeline.label} <span aria-hidden="true">→</span>
+              <Sketch
+                name="pencil-dash"
+                className="absolute bottom-0 left-0 h-[0.8rem] w-full"
+              />
+            </Link>
+          </p>
+        </div>
       </Container>
     </section>
   )

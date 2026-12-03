@@ -15,6 +15,7 @@ type Experience = {
   summary: string[]
   stack: string[]
   note?: string[]
+  links?: LinkItem[]
 }
 
 type Project = {
@@ -45,10 +46,8 @@ type Stat = {
   href: string
 }
 
-type JourneyStep = {
-  id: string
+type Chapter = {
   period: string
-  title: string
   text: string
 }
 
@@ -153,7 +152,8 @@ type AboutContent = {
     label: string
     title: string
     story: string
-    steps: JourneyStep[]
+    chapters: Chapter[]
+    timeline: { label: string; href: string }
     facts: Stat[]
   }
   outside: { label: string; title: string; items: Interest[] }
@@ -183,6 +183,7 @@ type SiteContent = {
 
 export type {
   AboutContent,
+  Chapter,
   Contribution,
   Experience,
   Footer,
@@ -190,7 +191,6 @@ export type {
   Hero,
   HomeContent,
   Interest,
-  JourneyStep,
   LinkItem,
   Mockup,
   OpenSource,
