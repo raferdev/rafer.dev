@@ -40,7 +40,7 @@ The site is also a working example of the rest of the delivery chain: a static b
 
 ## What's inside
 
-- **A few pages, not one.** Home, Work (experience, open source, projects and toolbox) and About (engineering, journey and interests), with the contact details in the footer of every page. The menu links pages and marks the current one.
+- **A few pages, not one.** A short Home (the headline, what I do now, a card per page and the latest posts), Work (experience, open source, projects and toolbox), About (engineering, journey and interests) and the Blog, with the contact details in the footer of every page. The menu links pages and marks the current one.
 - **Bilingual, statically.** English at `/` and Brazilian Portuguese at `/pt`, each with its own root layout and correct `<html lang>`. First-time visitors are sent to their browser's language by a tiny inline script. After that, the language toggle's choice wins.
 - **A blog in MDX.** Posts live in the repo as `content/blog/<slug>/en.mdx` and `pt.mdx`, with frontmatter validated by zod through [content-collections](https://www.content-collections.dev). Everything renders at build time: code is highlighted by Shiki in light and dark, and no JavaScript ships to render a post. Each language has an RSS feed at `/blog/feed.xml` and `/pt/blog/feed.xml`. The blog stays out of the menu and the footer until a post is published.
 - **Content as data.** All copy lives in typed modules under `src/config/content`, one folder per locale with a file per page, behind a single `SiteContent` type. A missing translation is a type error.

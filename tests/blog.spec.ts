@@ -58,6 +58,27 @@ test.describe('Blog - Index', { tag: '@drafts' }, () => {
     ).toHaveAttribute('href', '/blog')
   })
 
+  test('Expected - Home to link the blog and list the latest posts', async ({
+    page,
+  }) => {
+    await page.goto('/')
+
+    await expect(
+      page.locator('#pages').getByRole('link', { name: /^Blog/ })
+    ).toHaveAttribute('href', '/blog')
+
+    const latest = page.locator('#latest-posts')
+    await expect(
+      latest.getByRole('heading', { level: 2, name: 'Latest posts' })
+    ).toBeVisible()
+    await expect(
+      latest.getByRole('heading', { level: 3, name: TITLE.en })
+    ).toBeVisible()
+    await expect(
+      latest.getByRole('link', { name: 'All posts' })
+    ).toHaveAttribute('href', '/blog')
+  })
+
   test('Expected - The index to advertise its feed', async ({ page }) => {
     await page.goto('/blog')
 

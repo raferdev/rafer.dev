@@ -19,6 +19,31 @@ const home: HomeContent = {
     portrait:
       'Charcoal drawing of a head in profile, with the brain showing through: the rafer.dev logo',
   },
+  now: {
+    label: 'now',
+    at: 'at',
+  },
+  pages: {
+    label: 'contents',
+    title: 'Where to go next.',
+    items: [
+      {
+        id: 'work',
+        text: 'Experience, open source, projects and the tools I use.',
+      },
+      {
+        id: 'about',
+        text: 'How I think about engineering, how I got here and what I do outside the code.',
+      },
+      {
+        id: 'blog',
+        text: 'Notes on product engineering, backend systems and production.',
+      },
+    ],
+  },
+  latest: {
+    title: 'Latest posts',
+  },
 }
 
 export { home }
