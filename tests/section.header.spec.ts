@@ -16,6 +16,22 @@ test.describe('Section - Header', () => {
     await expect(brand).toHaveAttribute('href', '/')
   })
 
+  test('Expected - GitHub name and avatar to be in the header', async ({
+    page,
+  }) => {
+    await page.goto(HOME)
+
+    const banner = page.getByRole('banner')
+    const avatar = banner.getByTestId('github-avatar')
+
+    await expect(avatar).toBeVisible()
+    await expect(avatar).toHaveAttribute('src', /^\/brand\/github-avatar\./)
+    expect(
+      await avatar.evaluate((img: HTMLImageElement) => img.naturalWidth)
+    ).toBeGreaterThan(0)
+    await expect(banner.getByTestId('github-name')).not.toBeEmpty()
+  })
+
   test('Expected - Primary navigation links to be visible', async ({
     page,
   }) => {

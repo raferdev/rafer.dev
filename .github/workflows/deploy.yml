@@ -72,6 +72,11 @@ jobs:
       - name: Install Deps
         run: pnpm i --frozen-lockfile
 
+      - name: Refresh GitHub name and avatar
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: pnpm run sync.github
+
       - name: Build
         run: pnpm run build
 

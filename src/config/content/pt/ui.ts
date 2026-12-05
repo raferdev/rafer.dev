@@ -6,7 +6,6 @@ const ui: Ui = {
   skipToContent: 'Pular para o conteúdo',
   brand: {
     label: 'rafer.dev, portfólio de Rafael Fernandes',
-    note: '(portfólio)',
   },
   primaryNav: 'Principal',
   nav: [
