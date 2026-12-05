@@ -322,7 +322,8 @@
   }
 
   .notebook-prose pre {
-    @apply overflow-x-auto rounded-lg border border-line bg-paper p-5 font-mono text-meta leading-7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen;
+    @apply overflow-x-auto rounded-lg border border-line bg-white p-5 dark:bg-paper font-mono text-meta leading-7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen;
+    text-shadow: none;
   }
 
   .notebook-prose pre code {
