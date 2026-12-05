@@ -123,6 +123,7 @@ jobs:
           sparse-checkout: |
             nginx
             scripts
+            comments
 
       - name: Clear previous build
         run: rm -rf out storybook-static
@@ -145,6 +146,13 @@ jobs:
         env:
           SITE_ROOT: /srv/rafer.dev
           NGINX_CHANGED: ${{ needs.build.outputs.nginx }}
+          # Blog comments service. Without these the service is skipped and the
+          # site still deploys; comments just show as unavailable.
+          COMMENTS_APP_ID: ${{ secrets.COMMENTS_APP_ID }}
+          COMMENTS_CLIENT_ID: ${{ secrets.COMMENTS_CLIENT_ID }}
+          COMMENTS_CLIENT_SECRET: ${{ secrets.COMMENTS_CLIENT_SECRET }}
+          COMMENTS_PRIVATE_KEY: ${{ secrets.COMMENTS_PRIVATE_KEY }}
+          COMMENTS_SESSION_SECRET: ${{ secrets.COMMENTS_SESSION_SECRET }}
         run: ./scripts/deploy.sh
 
       - name: Free the workspace

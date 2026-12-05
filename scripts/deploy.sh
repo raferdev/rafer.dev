@@ -43,10 +43,32 @@ if [ "$NGINX_CHANGED" = "true" ]; then
   compose build --pull
 fi
 
+# --- comments service: env file from the workflow secrets ------------------
+COMMENTS_ENV_FILE="$SITE_ROOT/comments.env"
+SERVICES=(ngnix)
+if [ -n "${COMMENTS_CLIENT_SECRET:-}" ]; then
+  log "writing comments env and building the comments service"
+  umask 077
+  {
+    printf 'GITHUB_APP_ID=%s\n' "$COMMENTS_APP_ID"
+    printf 'GITHUB_CLIENT_ID=%s\n' "$COMMENTS_CLIENT_ID"
+    printf 'GITHUB_CLIENT_SECRET=%s\n' "$COMMENTS_CLIENT_SECRET"
+    # One line: docker env files can't hold the PEM's newlines.
+    printf 'GITHUB_APP_PRIVATE_KEY=%s\n' "$(printf '%s' "$COMMENTS_PRIVATE_KEY" | awk 'BEGIN{ORS="\\n"} {print}')"
+    printf 'SESSION_SECRET=%s\n' "$COMMENTS_SESSION_SECRET"
+  } > "$COMMENTS_ENV_FILE"
+  umask 022
+  printf 'COMMENTS_ENV_FILE=%s\n' "$COMMENTS_ENV_FILE" >> .env
+  compose build comments
+  SERVICES+=(comments)
+else
+  log "comments secrets not set - skipping the comments service"
+fi
+
 # Idempotent: starts nginx if it is down, recreates it only if the image or
 # compose config changed, and does nothing at all on a content-only deploy.
-log "ensuring nginx is up"
-compose up -d
+log "ensuring ${SERVICES[*]} up"
+compose up -d "${SERVICES[@]}"
 
 if [ "$NGINX_CHANGED" = "true" ]; then
   log "reclaiming disk from the previous image"

@@ -16,6 +16,29 @@ const blog: BlogContent = {
     all: 'Todos os posts',
     feed: 'Feed RSS',
   },
+  comments: {
+    title: 'Comentários',
+    intro:
+      'Os comentários ficam na pull request que publicou este post, então a conversa fica junto da mudança.',
+    viewOnGitHub: 'Abrir a pull request no GitHub',
+    empty: 'Nenhum comentário ainda. Seja o primeiro.',
+    loading: 'Carregando comentários…',
+    unavailable: 'Os comentários estão indisponíveis agora.',
+    noPullRequest: 'Os comentários abrem quando este post for publicado.',
+    login: 'Entrar com GitHub para comentar',
+    logout: 'Sair',
+    signedInAs: 'Comentando como',
+    placeholder: 'Escreva um comentário. Markdown funciona.',
+    submit: 'Comentar',
+    sending: 'Enviando…',
+    markdownHint: 'Publicado no GitHub com a sua conta.',
+    errors: {
+      generic: 'Algo deu errado. Tente de novo.',
+      login_required: 'Sua sessão expirou. Entre de novo.',
+      comment_too_long: 'Esse comentário está longo demais.',
+      comments_locked: 'Os comentários deste post estão fechados.',
+    },
+  },
 }
 
 export { blog }

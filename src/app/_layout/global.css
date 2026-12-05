@@ -329,6 +329,40 @@
   .notebook-prose pre code {
     @apply font-mono;
   }
+
+  /* Comment bodies: GitHub-rendered HTML from the post's pull request. */
+  .comment-body > * + * {
+    @apply mt-3;
+  }
+
+  .comment-body a {
+    @apply text-pen underline underline-offset-4 hover:text-ink;
+  }
+
+  .comment-body ul {
+    @apply list-disc pl-6;
+  }
+
+  .comment-body ol {
+    @apply list-decimal pl-6;
+  }
+
+  .comment-body blockquote {
+    @apply border-l-2 border-line pl-4 text-ink-soft;
+  }
+
+  .comment-body :not(pre) > code {
+    @apply rounded border border-line bg-paper px-1 font-mono text-[0.875em];
+  }
+
+  .comment-body pre {
+    @apply overflow-x-auto rounded border border-line bg-white p-3 font-mono text-meta dark:bg-paper;
+    text-shadow: none;
+  }
+
+  .comment-body img {
+    @apply h-auto max-w-full;
+  }
 }
 
 .shiki span {

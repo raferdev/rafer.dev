@@ -16,7 +16,7 @@ const Brand = ({ href, label, className }: BrandProps) => (
     href={href}
     aria-label={label}
     className={cn(
-      'relative inline-flex shrink-0 items-center gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pen sm:gap-5',
+      'relative inline-flex shrink-0 items-center gap-2 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pen sm:gap-5',
       className
     )}
   >
@@ -26,7 +26,7 @@ const Brand = ({ href, label, className }: BrandProps) => (
       width={160}
       height={160}
       data-testid="github-avatar"
-      className="h-10 w-10 shrink-0 -rotate-3 rounded-full border-2 border-ink/80 object-cover shadow-sm sm:h-12 sm:w-12"
+      className="hidden h-9 w-9 shrink-0 -rotate-3 rounded-full border-2 border-ink/80 object-cover shadow-sm min-[360px]:block sm:h-12 sm:w-12"
     />
     <span className="relative inline-flex items-baseline gap-3 pb-3 sm:gap-5">
       <span className="inline-block -rotate-2 font-hand text-title font-bold leading-none text-ink">

@@ -16,6 +16,29 @@ const blog: BlogContent = {
     all: 'All posts',
     feed: 'RSS feed',
   },
+  comments: {
+    title: 'Comments',
+    intro:
+      'Comments live on the pull request that published this post, so the conversation stays next to the change.',
+    viewOnGitHub: 'Open the pull request on GitHub',
+    empty: 'No comments yet. Be the first.',
+    loading: 'Loading comments…',
+    unavailable: 'Comments are unavailable right now.',
+    noPullRequest: 'Comments open once this post is published.',
+    login: 'Sign in with GitHub to comment',
+    logout: 'Sign out',
+    signedInAs: 'Commenting as',
+    placeholder: 'Write a comment. Markdown works.',
+    submit: 'Comment',
+    sending: 'Sending…',
+    markdownHint: 'Posted on GitHub under your account.',
+    errors: {
+      generic: 'Something went wrong. Try again.',
+      login_required: 'Your session expired. Sign in again.',
+      comment_too_long: 'That comment is too long.',
+      comments_locked: 'Comments are closed for this post.',
+    },
+  },
 }
 
 export { blog }
