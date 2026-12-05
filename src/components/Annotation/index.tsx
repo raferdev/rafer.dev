@@ -15,7 +15,7 @@ const Annotation = ({
 }: AnnotationProps) => (
   <p
     className={cn(
-      'relative inline-block font-hand text-[1.625rem] leading-none text-ink-subtle',
+      'relative inline-block font-hand text-lead leading-none text-ink-subtle',
       underline && 'pb-4',
       className
     )}

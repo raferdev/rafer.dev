@@ -10,6 +10,14 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // The whole site uses these five sizes and nothing else.
+      fontSize: {
+        meta: ['0.875rem', { lineHeight: '1.5' }],
+        body: ['1.0625rem', { lineHeight: '1.65' }],
+        lead: ['1.25rem', { lineHeight: '1.5' }],
+        title: ['2.125rem', { lineHeight: '1.1' }],
+        display: ['clamp(2.5rem, 2rem + 2vw, 3.25rem)', { lineHeight: '1.05' }],
+      },
       gridTemplateColumns: {
         default: 'minmax(200px, 300px) 1fr minmax(200px, 300px)',
         'section-1': '200px 1fr',

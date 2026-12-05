@@ -6,7 +6,7 @@ const linkVariants = cva(
     variants: {
       variant: {
         decorated:
-          'border-gradient-to-r group relative flex w-full items-center justify-center rounded-full px-8 text-base font-medium shadow-sm shadow-white lg:text-lg [&>span]:flex [&>span]:min-w-full [&>span]:gap-4',
+          'border-gradient-to-r group relative flex w-full items-center justify-center rounded-full px-8 text-body font-medium shadow-sm shadow-white [&>span]:flex [&>span]:min-w-full [&>span]:gap-4',
         raw: 'inline-block',
       },
       background: {
@@ -29,7 +29,7 @@ const linkVariants = cva(
       size: {
         normal: 'h-12 w-full  min-w-[200px]',
         none: '',
-        sm: 'm-0 inline-block w-0 min-w-min p-0 text-base sm:text-lg md:min-w-min',
+        sm: 'm-0 inline-block w-0 min-w-min p-0 text-body md:min-w-min',
       },
     },
     defaultVariants: {

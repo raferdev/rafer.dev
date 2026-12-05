@@ -23,7 +23,7 @@ const SectionTitle = ({
     <SectionLabel index={index}>{label}</SectionLabel>
     <h2
       id={id}
-      className="mt-2 w-fit -rotate-1 font-hand text-[2.75rem] font-bold leading-[1.12] text-ink sm:text-[3.5rem]"
+      className="graphite mt-2 w-fit -rotate-1 font-hand text-title font-bold text-ink"
     >
       {title}
     </h2>

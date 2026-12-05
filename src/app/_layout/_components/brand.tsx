@@ -19,10 +19,10 @@ const Brand = ({ href, label, note, className }: BrandProps) => (
       className
     )}
   >
-    <span className="inline-block -rotate-2 font-hand text-[2.25rem] font-bold leading-none text-ink sm:text-[2.75rem]">
+    <span className="inline-block -rotate-2 font-hand text-title font-bold leading-none text-ink">
       rafer.dev
     </span>
-    <span className="hidden rotate-3 font-hand text-[1.375rem] leading-none text-ink-subtle min-[400px]:inline-block sm:text-[1.625rem]">
+    <span className="hidden rotate-3 font-hand text-lead leading-none text-ink-subtle min-[400px]:inline-block">
       {note}
     </span>
     <Sketch

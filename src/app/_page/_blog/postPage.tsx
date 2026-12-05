@@ -48,11 +48,11 @@ const PostPage = ({ locale, slug }: PostProps) => {
         <article
           aria-labelledby="post-title"
           data-ga-section="post"
-          className="max-w-[70ch] text-lg"
+          className="max-w-[70ch] text-body"
         >
           <NextLink
             href={paths[locale].blog}
-            className="font-sans text-sm font-bold text-pen underline underline-offset-4 hover:text-ink"
+            className="font-sans text-meta font-bold text-pen underline underline-offset-4 hover:text-ink"
           >
             <span aria-hidden="true">← </span>
             {blog.labels.all}
@@ -61,7 +61,7 @@ const PostPage = ({ locale, slug }: PostProps) => {
             <SectionLabel>{blog.label}</SectionLabel>
             <h1
               id="post-title"
-              className="font-hand text-[2.75rem] font-bold leading-[1.12] text-ink sm:text-[3.5rem]"
+              className="font-hand text-title font-bold text-ink"
             >
               {post.title}
             </h1>

@@ -59,7 +59,7 @@ const FooterLinks = ({
   newTab: string
   children?: React.ReactNode
 }) => (
-  <ul className="mt-3 space-y-2 font-sans text-lg leading-[1.625rem] text-ink-soft">
+  <ul className="mt-3 space-y-2 font-sans text-body text-ink-soft">
     {links.map(({ id, label, href, external }) => {
       const Icon = icons[id]
       const Anchor = href.startsWith('/') ? Link : 'a'
@@ -101,7 +101,7 @@ const FooterLinks = ({
 const ColumnTitle = ({ id, children }: { id: string; children: string }) => (
   <h2
     id={id}
-    className="font-sans text-[1.0625rem] font-bold lowercase text-ink-subtle"
+    className="font-sans text-meta font-bold lowercase text-ink-subtle"
   >
     {children}
   </h2>
@@ -121,11 +121,11 @@ const SiteFooter = ({ locale }: { locale: Locale }) => {
             </SectionLabel>
             <h2
               id="footer-contact"
-              className="mt-2 w-fit -rotate-1 font-hand text-[2.75rem] font-bold leading-[1.12] text-ink sm:text-[3.5rem]"
+              className="graphite mt-2 w-fit -rotate-1 font-hand text-title font-bold text-ink"
             >
               {footer.title}
             </h2>
-            <p className="mt-3 max-w-md font-sans text-lg leading-[1.6] text-ink-soft sm:text-[1.3125rem]">
+            <p className="mt-3 max-w-md font-sans text-body text-ink-soft">
               {footer.tagline}
             </p>
 
@@ -133,7 +133,7 @@ const SiteFooter = ({ locale }: { locale: Locale }) => {
               <a
                 href={email.href}
                 {...tracking('contact', email.id)}
-                className="inline-flex items-center gap-2 font-sans text-xl font-bold text-pen hover:text-ink sm:text-[1.4375rem]"
+                className="inline-flex items-center gap-2 font-sans text-lead font-bold text-pen hover:text-ink"
               >
                 {email.label}
                 <span aria-hidden="true">→</span>
@@ -168,7 +168,7 @@ const SiteFooter = ({ locale }: { locale: Locale }) => {
               </FooterLinks>
             </nav>
 
-            <p className="flex items-center gap-2 font-sans text-base text-ink-subtle sm:col-span-2">
+            <p className="flex items-center gap-2 font-sans text-meta text-ink-subtle sm:col-span-2">
               <MapPin aria-hidden="true" size={16} strokeWidth={1.5} />
               {footer.location}
             </p>
@@ -176,7 +176,7 @@ const SiteFooter = ({ locale }: { locale: Locale }) => {
         </div>
 
         <div className="flex flex-col gap-8 pb-10 pt-4 md:flex-row md:items-end md:justify-between">
-          <p className="font-sans text-base leading-6 text-ink-subtle">
+          <p className="font-sans text-meta leading-6 text-ink-subtle">
             © {new Date().getFullYear()} {footer.owner}
             <span> · </span>
             <br className="sm:hidden" />
@@ -184,10 +184,10 @@ const SiteFooter = ({ locale }: { locale: Locale }) => {
             <span> · </span>
             CNPJ {footer.cnpj}
           </p>
-          <div className="relative self-end pb-6 pr-2 md:mr-8">
+          <div className="ink-float relative self-end pb-6 pr-2 md:mr-8">
             <Annotation
               lines={footer.farewell}
-              className="-rotate-3 text-[1.8rem] text-ink-soft"
+              className="-rotate-3 text-title text-ink-soft"
             />
             <Sketch
               name="signoff-flourish"

@@ -31,7 +31,7 @@ const Navigation = ({ items, label, className }: NavigationProps) => {
         className
       )}
     >
-      <ul className="flex items-center gap-x-3 whitespace-nowrap font-sans text-sm min-[400px]:gap-x-5 min-[400px]:text-base sm:gap-x-[1.875rem] sm:text-lg">
+      <ul className="flex items-center gap-x-3 whitespace-nowrap font-sans text-body min-[400px]:gap-x-5 sm:gap-x-[1.875rem]">
         {items.map(({ id, label, href }) => {
           const active = isActive(pathname, href)
 
@@ -43,7 +43,7 @@ const Navigation = ({ items, label, className }: NavigationProps) => {
                 aria-current={active ? 'page' : undefined}
                 {...trackable('nav_click', { section: id })}
                 className={cn(
-                  'inline-flex flex-col rounded-sm py-1 leading-[1.625rem] text-pen transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen',
+                  'inline-flex flex-col rounded-sm py-1 text-pen transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen',
                   'after:invisible after:h-0 after:overflow-hidden after:font-bold after:content-[attr(data-label)]',
                   active && 'font-bold text-ink'
                 )}

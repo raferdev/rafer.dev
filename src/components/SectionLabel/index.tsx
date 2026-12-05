@@ -8,7 +8,7 @@ type SectionLabelProps = OptChildClassNameProps & {
 const SectionLabel = ({ index, children, className }: SectionLabelProps) => (
   <p
     className={cn(
-      'font-sans text-[1.0625rem] font-bold leading-6 text-ink-subtle',
+      'font-sans text-meta font-bold leading-6 text-ink-subtle',
       className
     )}
   >

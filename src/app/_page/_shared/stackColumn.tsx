@@ -9,7 +9,7 @@ type StackColumnProps = {
 const StackColumn = ({ label, stack, note }: StackColumnProps) => (
   <div>
     <h4 className="sr-only">{label}</h4>
-    <ul className="flex flex-wrap gap-x-2 gap-y-1 font-sans text-base leading-6 text-ink-subtle">
+    <ul className="flex flex-wrap gap-x-2 gap-y-1 font-sans text-meta leading-6 text-ink-subtle">
       {stack.map((item) => (
         <li
           key={item}
