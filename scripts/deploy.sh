@@ -48,7 +48,10 @@ COMMENTS_ENV_FILE="$SITE_ROOT/comments.env"
 SERVICES=(ngnix)
 if [ -n "${COMMENTS_CLIENT_SECRET:-}" ]; then
   log "writing comments env and building the comments service"
-  umask 077
+  # $SITE_ROOT is root-owned, so build the file in a private temp file and
+  # install it with sudo, readable only by root (docker compose runs as root).
+  tmp_env=$(mktemp)
+  trap 'rm -f "$tmp_env"' EXIT
   {
     printf 'GITHUB_APP_ID=%s\n' "$COMMENTS_APP_ID"
     printf 'GITHUB_CLIENT_ID=%s\n' "$COMMENTS_CLIENT_ID"
@@ -56,8 +59,9 @@ if [ -n "${COMMENTS_CLIENT_SECRET:-}" ]; then
     # One line: docker env files can't hold the PEM's newlines.
     printf 'GITHUB_APP_PRIVATE_KEY=%s\n' "$(printf '%s' "$COMMENTS_PRIVATE_KEY" | awk 'BEGIN{ORS="\\n"} {print}')"
     printf 'SESSION_SECRET=%s\n' "$COMMENTS_SESSION_SECRET"
-  } > "$COMMENTS_ENV_FILE"
-  umask 022
+  } > "$tmp_env"
+  sudo install -m 600 -o root -g root "$tmp_env" "$COMMENTS_ENV_FILE"
+  rm -f "$tmp_env"
   printf 'COMMENTS_ENV_FILE=%s\n' "$COMMENTS_ENV_FILE" >> .env
   compose build comments
   SERVICES+=(comments)
