@@ -2,7 +2,7 @@ import { expect, Page, test } from '@playwright/test'
 
 const THEME_KEY = 'rafer.theme'
 const DARK_PAPER = 'rgb(24, 23, 22)'
-const LIGHT_PAPER = 'rgb(255, 255, 255)'
+const LIGHT_PAPER = 'rgb(241, 239, 234)'
 
 const toggle = (page: Page, name: string) =>
   page
