@@ -27,7 +27,7 @@ const JourneySection = ({ locale }: { locale: Locale }) => {
             label={journey.label}
             title={journey.title}
           />
-          <p className="mt-4 max-w-[33rem] font-sans text-lg leading-[1.6] text-ink-soft sm:text-[1.3125rem]">
+          <p className="mt-4 max-w-[33rem] font-sans text-body text-ink-soft">
             {journey.story}
           </p>
 
@@ -47,7 +47,7 @@ const JourneySection = ({ locale }: { locale: Locale }) => {
                   })}
                   className="group block"
                 >
-                  <span className="relative inline-block px-2 font-hand text-[2.9375rem] font-bold leading-[3.375rem] text-ink">
+                  <span className="relative inline-block px-2 font-hand text-title font-bold text-ink">
                     {fact.value}
                     {index === 0 && (
                       <Sketch
@@ -56,7 +56,7 @@ const JourneySection = ({ locale }: { locale: Locale }) => {
                       />
                     )}
                   </span>{' '}
-                  <span className="mt-1 block font-sans text-base leading-6 text-ink-subtle transition-colors group-hover:text-ink">
+                  <span className="mt-1 block font-sans text-meta leading-6 text-ink-subtle transition-colors group-hover:text-ink">
                     {fact.label}
                   </span>
                   <span className="sr-only"> {ui.newTab}</span>
@@ -72,18 +72,16 @@ const JourneySection = ({ locale }: { locale: Locale }) => {
               key={period}
               className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-4 sm:grid-cols-[5.5rem_minmax(0,1fr)]"
             >
-              <span className="inline-block w-fit -rotate-3 font-hand text-[1.75rem] font-bold leading-none text-ink-subtle sm:text-[2rem]">
+              <span className="inline-block w-fit -rotate-3 font-hand text-lead font-bold leading-none text-ink-subtle">
                 {period}
               </span>
-              <span className="font-sans text-lg leading-[1.6] text-ink-soft sm:text-[1.3125rem]">
-                {text}
-              </span>
+              <span className="font-sans text-body text-ink-soft">{text}</span>
             </p>
           ))}
           <p className="pl-[5.5rem] sm:pl-[6.5rem]">
             <Link
               href={journey.timeline.href}
-              className="relative inline-block pb-2 font-sans text-lg font-bold text-pen hover:text-ink"
+              className="relative inline-block pb-2 font-sans text-body font-bold text-pen hover:text-ink"
             >
               {journey.timeline.label} <span aria-hidden="true">→</span>
               <Sketch

@@ -17,17 +17,17 @@ const BlogPage = ({ locale }: { locale: Locale }) => {
           <SectionLabel>{blog.label}</SectionLabel>
           <h1
             id="blog-title"
-            className="mt-2 w-fit -rotate-1 font-hand text-[2.75rem] font-bold leading-[1.12] text-ink sm:text-[3.5rem]"
+            className="mt-2 w-fit -rotate-1 font-hand text-title font-bold text-ink"
           >
             {blog.meta.title}
           </h1>
-          <p className="mt-4 max-w-[60ch] font-sans text-lg leading-8 text-ink-soft">
+          <p className="mt-4 max-w-[60ch] font-sans text-body leading-8 text-ink-soft">
             {blog.meta.description}
           </p>
           <a
             href={feedPath(locale)}
             type="application/rss+xml"
-            className="mt-3 inline-block font-sans text-sm font-bold text-pen underline underline-offset-4 hover:text-ink"
+            className="mt-3 inline-block font-sans text-meta font-bold text-pen underline underline-offset-4 hover:text-ink"
           >
             {blog.labels.feed}
           </a>
@@ -36,7 +36,7 @@ const BlogPage = ({ locale }: { locale: Locale }) => {
             {posts.length > 0 ? (
               <PostList locale={locale} posts={posts} />
             ) : (
-              <p className="font-hand text-2xl text-ink-subtle">
+              <p className="font-hand text-lead text-ink-subtle">
                 {blog.labels.empty}
               </p>
             )}

@@ -41,7 +41,7 @@ const InterestsSection = ({ locale }: { locale: Locale }) => {
                   className="mt-1 shrink-0 text-ink-subtle"
                 />
                 <div>
-                  <h3 className="font-hand text-[1.75rem] font-bold leading-tight text-ink-soft">
+                  <h3 className="font-sans text-lead font-bold text-ink-soft">
                     {href ? (
                       <a
                         href={href}
@@ -60,7 +60,7 @@ const InterestsSection = ({ locale }: { locale: Locale }) => {
                       title
                     )}
                   </h3>
-                  <p className="mt-1 font-sans text-base leading-6 text-ink-subtle">
+                  <p className="mt-1 font-sans text-meta leading-6 text-ink-subtle">
                     {description}
                   </p>
                 </div>

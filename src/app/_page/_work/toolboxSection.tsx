@@ -51,7 +51,7 @@ const ToolboxSection = ({ locale }: { locale: Locale }) => {
 
             return (
               <li key={id} className="py-4">
-                <h3 className="flex items-center gap-2 font-hand text-[1.75rem] font-bold leading-tight text-ink-soft">
+                <h3 className="flex items-center gap-2 font-sans text-lead font-bold text-ink-soft">
                   <Icon
                     aria-hidden="true"
                     size={18}
@@ -60,7 +60,7 @@ const ToolboxSection = ({ locale }: { locale: Locale }) => {
                   />
                   {label}
                 </h3>
-                <p className="mt-1 flex flex-wrap gap-x-3 font-sans text-base leading-6 text-ink-subtle">
+                <p className="mt-1 flex flex-wrap gap-x-3 font-sans text-meta leading-6 text-ink-subtle">
                   {items.map((item) => (
                     <span key={item}>{item}</span>
                   ))}

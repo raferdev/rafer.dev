@@ -12,10 +12,10 @@ const SiteHeader = ({ locale }: { locale: Locale }) => {
   const { ui } = getContent(locale)
 
   return (
-    <header className="sticky -top-[5.5rem] z-40 bg-paper">
+    <header className="paper sticky -top-[5.5rem] z-40">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:font-sans focus:text-sm focus:text-paper"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:font-sans focus:text-meta focus:text-paper"
       >
         {ui.skipToContent}
       </a>

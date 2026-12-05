@@ -35,7 +35,7 @@ const ProjectsSection = ({ locale }: { locale: Locale }) => {
         </ol>
 
         <div className="relative max-w-2xl pb-6 pl-4">
-          <p className="rotate-[1.5deg] font-hand text-[1.625rem] leading-snug text-ink-subtle">
+          <p className="rotate-[1.5deg] font-hand text-lead leading-snug text-ink-subtle">
             {projects.archive.text}{' '}
             <a
               href={projects.archive.href}

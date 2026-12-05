@@ -20,7 +20,7 @@ const PostList = ({
     {posts.map((post) => (
       <li key={post.slug} className="py-8">
         <article className="space-y-3">
-          <Heading className="font-hand text-[2rem] font-bold leading-tight text-ink">
+          <Heading className="font-hand text-title font-bold text-ink">
             <NextLink
               href={postPath(locale, post.slug)}
               className="hover:text-pen hover:underline hover:underline-offset-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen"
@@ -29,7 +29,7 @@ const PostList = ({
             </NextLink>
           </Heading>
           <PostMeta locale={locale} post={post} />
-          <p className="max-w-[70ch] font-sans text-lg leading-8 text-ink-soft">
+          <p className="max-w-[70ch] font-sans text-body leading-8 text-ink-soft">
             {post.description}
           </p>
           <PostTags tags={post.tags} />

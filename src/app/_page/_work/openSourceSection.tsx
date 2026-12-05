@@ -31,7 +31,7 @@ const Status = ({ status, labels }: StatusProps) => {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 font-sans text-base',
+        'inline-flex items-center gap-1 font-sans text-meta',
         merged ? 'text-ink-soft' : 'text-ink-subtle line-through'
       )}
     >
@@ -53,18 +53,18 @@ const ContributionItem = ({ item, ui }: ContributionItemProps) => (
         name="list-marks"
         className="absolute -left-8 top-3 h-4 w-[1.375rem] object-cover object-top"
       />
-      <h3 className="font-hand text-[2.0625rem] font-bold leading-[2.375rem] text-ink-soft">
+      <h3 className="font-sans text-lead font-bold text-ink-soft">
         {item.project}
       </h3>
-      <span className="font-hand text-[1.625rem] leading-none text-ink-subtle">
+      <span className="font-hand text-lead leading-none text-ink-subtle">
         {item.org}
       </span>
       <Status status={item.status} labels={ui} />
     </div>
-    <p className="mt-1 max-w-xl font-sans text-lg leading-[1.6] text-ink-soft sm:text-[1.3125rem]">
+    <p className="mt-1 max-w-xl font-sans text-body text-ink-soft">
       {item.summary}
     </p>
-    <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 font-sans text-lg font-bold">
+    <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 font-sans text-body font-bold">
       {item.links.map((link) => (
         <li key={link.id}>
           <a
@@ -118,7 +118,7 @@ const OpenSourceSection = ({ locale }: { locale: Locale }) => {
 
           <div className="lg:pt-2">
             <div>
-              <h3 className="font-sans text-lg font-bold text-pen">
+              <h3 className="font-sans text-lead font-bold text-pen">
                 <a
                   href={openSource.answers.profile}
                   {...external}
@@ -137,10 +137,10 @@ const OpenSourceSection = ({ locale }: { locale: Locale }) => {
                   <NewTab text={ui.newTab} />
                 </a>
               </h3>
-              <p className="mt-1 font-hand text-[1.625rem] leading-tight text-ink-subtle">
+              <p className="mt-1 font-hand text-lead leading-tight text-ink-subtle">
                 {openSource.answers.summary}
               </p>
-              <ul className="mt-5 space-y-3 font-sans text-lg leading-[1.5]">
+              <ul className="mt-5 space-y-3 font-sans text-body ">
                 {openSource.answers.items.map((answer) => (
                   <li key={answer.id}>
                     <a
