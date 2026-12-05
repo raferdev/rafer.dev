@@ -20,16 +20,16 @@ const ProjectRow = ({ project, ui }: ProjectRowProps) => {
     <li className="grid gap-x-12 gap-y-8 py-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
       <div>
         <SectionLabel index={index}>{subtitle}</SectionLabel>
-        <h3 className="mt-2 font-hand text-[2.0625rem] font-bold leading-[2.375rem] text-ink-soft">
+        <h3 className="mt-2 font-sans text-lead font-bold text-ink-soft">
           {title}
         </h3>
         {status && (
-          <p className="font-hand text-[1.375rem] leading-tight text-ink-subtle">
+          <p className="font-hand text-lead leading-tight text-ink-subtle">
             {status}
           </p>
         )}
 
-        <dl className="mt-4 max-w-xl space-y-3 font-sans text-lg leading-[1.6] text-ink-soft sm:text-[1.3125rem]">
+        <dl className="mt-4 max-w-xl space-y-3 font-sans text-body text-ink-soft">
           {details.map(({ label, text }) => (
             <div key={label}>
               <dt className="inline font-bold">{label}:</dt>{' '}
@@ -42,7 +42,7 @@ const ProjectRow = ({ project, ui }: ProjectRowProps) => {
           <StackColumn label={ui.stack} stack={project.stack} />
         </div>
 
-        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-sans text-lg font-bold">
+        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-sans text-body font-bold">
           {links.map((link, position) => (
             <li key={link.id} className="relative pb-2">
               <a

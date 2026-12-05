@@ -6,8 +6,8 @@
   :root {
     --radius: 0.5rem;
 
-    --paper: 0 0% 100%;
-    --paper-card: 40 27% 98%;
+    --paper: 43 19% 93%;
+    --paper-card: 43 16% 96%;
     --ink: 0 0% 17%;
     --ink-soft: 0 0% 26%;
     --ink-subtle: 0 0% 34%;
@@ -15,6 +15,12 @@
     --pen: 48 4% 23%;
     --signal: 146 64% 38%;
     --shadow: 0 0% 17%;
+
+    /* Floating ink: a faint ghost left on the paper and a soft lift shadow */
+    --ink-ghost: -3px -2px 1px hsl(0 0% 0% / 0.04);
+    --ink-lift: 1px 4px 3px hsl(0 0% 0% / 0.12);
+    --ink-lift-high: 3px 12px 7px hsl(0 0% 0% / 0.22);
+    --grain-opacity: 0.5;
 
     --background: var(--paper);
     --foreground: var(--ink);
@@ -78,6 +84,11 @@
     --signal: 146 50% 55%;
     --shadow: 0 0% 0%;
 
+    --ink-ghost: -3px -2px 1px hsl(40 20% 90% / 0.035);
+    --ink-lift: 1px 4px 3px hsl(0 0% 0% / 0.4);
+    --ink-lift-high: 3px 12px 7px hsl(0 0% 0% / 0.55);
+    --grain-opacity: 0.35;
+
     --muted: 40 5% 14%;
     --muted-foreground: 40 9% 76%;
     --primary: 40 5% 13%;
@@ -102,7 +113,8 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply paper text-foreground;
+    text-shadow: var(--ink-ghost), var(--ink-lift);
     font-feature-settings:
       'rlig' 1,
       'calt' 1;
@@ -129,12 +141,108 @@
 }
 
 @layer components {
+  /* Textured sheet: fine grain plus soft clouding, all in grey so it works in both themes */
+  .paper {
+    background-color: hsl(var(--paper));
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.5'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='5' seed='7'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.2'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+    background-size: 240px, 900px;
+    background-blend-mode: multiply;
+  }
+
+  :root[data-theme='dark'] .paper {
+    background-blend-mode: soft-light;
+  }
+
+  /* Pencil edge on the big lettering only, so long text stays crisp */
+  .graphite {
+    filter: url(#graphite);
+  }
+
   .sketch {
     @apply pointer-events-none max-w-none select-none dark:invert;
+    filter: drop-shadow(var(--ink-lift));
   }
 
   .charcoal {
     @apply pointer-events-none select-none mix-blend-multiply dark:mix-blend-screen dark:invert;
+  }
+
+  /* Ink that is allowed to move: only these four spots on the site use them */
+  @media (prefers-reduced-motion: no-preference) {
+    .ink-wander {
+      animation: ink-wander 16s ease-in-out infinite alternate;
+    }
+
+    .ink-sway {
+      transform-origin: 10% 90%;
+      animation: ink-sway 7s ease-in-out infinite alternate;
+    }
+
+    .ink-float {
+      animation: ink-float 9s ease-in-out infinite;
+    }
+
+    .ink-lift {
+      transition:
+        translate 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+        rotate 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+        text-shadow 0.45s;
+    }
+
+    .group:hover .ink-lift,
+    .group:focus-visible .ink-lift {
+      translate: -1px -5px;
+      rotate: -1deg;
+      text-shadow: var(--ink-ghost), var(--ink-lift-high);
+    }
+
+    .group:hover .ink-redraw,
+    .group:focus-visible .ink-redraw {
+      animation: ink-redraw 0.9s cubic-bezier(0.5, 0, 0.3, 1);
+    }
+  }
+
+  @keyframes ink-wander {
+    0% {
+      translate: 0 0;
+      rotate: 0deg;
+    }
+    30% {
+      translate: 14px -5px;
+      rotate: -1.5deg;
+    }
+    65% {
+      translate: -8px 6px;
+      rotate: 1deg;
+    }
+    100% {
+      translate: 22px 3px;
+      rotate: -0.5deg;
+    }
+  }
+
+  @keyframes ink-sway {
+    to {
+      rotate: -6deg;
+      translate: -4px 2px;
+    }
+  }
+
+  @keyframes ink-float {
+    50% {
+      translate: 0 -5px;
+      rotate: -1deg;
+    }
+  }
+
+  @keyframes ink-redraw {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
   }
 
   .custom-scroll {
@@ -162,7 +270,7 @@
   }
 
   .step:before {
-    @apply absolute w-9 h-9 bg-muted rounded-full font-mono font-medium text-center text-base inline-flex items-center justify-center -indent-px border-4 border-background;
+    @apply absolute w-9 h-9 bg-muted rounded-full font-mono font-medium text-center text-meta inline-flex items-center justify-center -indent-px border-4 border-background;
     @apply ml-[-50px] mt-[-4px];
     content: counter(step);
   }
@@ -170,7 +278,7 @@
 
 @layer components {
   .notebook-prose {
-    @apply max-w-[70ch] font-sans text-lg leading-8 text-ink-soft;
+    @apply max-w-[70ch] font-sans text-body text-ink-soft;
   }
 
   .notebook-prose > * + * {
@@ -178,11 +286,11 @@
   }
 
   .notebook-prose h2 {
-    @apply mt-14 w-fit -rotate-[0.5deg] font-hand text-[2.25rem] font-bold leading-tight text-ink;
+    @apply mt-14 w-fit -rotate-[0.5deg] font-hand text-title font-bold text-ink;
   }
 
   .notebook-prose h3 {
-    @apply mt-10 font-hand text-[1.75rem] font-bold leading-tight text-ink;
+    @apply mt-10 font-sans text-lead font-bold text-ink;
   }
 
   .notebook-prose a {
@@ -198,11 +306,11 @@
   }
 
   .notebook-prose ol {
-    @apply list-decimal space-y-2 pl-6 marker:font-mono marker:text-sm marker:text-ink-subtle;
+    @apply list-decimal space-y-2 pl-6 marker:font-mono marker:text-meta marker:text-ink-subtle;
   }
 
   .notebook-prose blockquote {
-    @apply border-l-2 border-pen pl-5 font-hand text-2xl leading-snug text-ink-soft;
+    @apply border-l-2 border-pen pl-5 font-hand text-lead text-ink-soft;
   }
 
   .notebook-prose hr {
@@ -214,7 +322,8 @@
   }
 
   .notebook-prose pre {
-    @apply overflow-x-auto rounded-lg border border-line bg-paper p-5 font-mono text-[0.9375rem] leading-7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen;
+    @apply overflow-x-auto rounded-lg border border-line bg-white p-5 dark:bg-paper font-mono text-meta leading-7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen;
+    text-shadow: none;
   }
 
   .notebook-prose pre code {

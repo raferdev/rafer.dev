@@ -21,26 +21,24 @@ const ExperienceRow = ({ item, stackLabel, newTab }: ExperienceRowProps) => (
       <Sketch name="timeline" className="h-[211px] w-[35px]" />
     </span>
     <div className="pt-2.5 font-sans leading-6">
-      <p className="text-[1.0625rem] font-bold text-ink-subtle">
-        {item.period}
-      </p>
-      <p className="text-base text-ink-subtle">{item.company}</p>
+      <p className="text-meta font-bold text-ink-subtle">{item.period}</p>
+      <p className="text-meta text-ink-subtle">{item.company}</p>
     </div>
 
     <div>
-      <h3 className="font-hand text-[2.0625rem] font-bold leading-[2.375rem] text-ink-soft">
+      <h3 className="font-sans text-lead font-bold text-ink-soft">
         {item.role}
       </h3>
-      <p className="mt-0.5 font-sans text-base text-ink-subtle">
+      <p className="mt-0.5 font-sans text-meta text-ink-subtle">
         {item.context}
       </p>
-      <ul className="mt-3 max-w-2xl space-y-1.5 font-sans text-lg leading-[1.6] text-ink-soft sm:text-[1.3125rem]">
+      <ul className="mt-3 max-w-2xl space-y-1.5 font-sans text-body text-ink-soft">
         {item.summary.map((line) => (
           <li key={line}>{line}</li>
         ))}
       </ul>
       {item.links && (
-        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-1 font-sans text-lg font-bold">
+        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-1 font-sans text-body font-bold">
           {item.links.map((link) => (
             <li key={link.id}>
               <a

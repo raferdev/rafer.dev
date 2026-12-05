@@ -12,14 +12,14 @@ const ContactCta = ({ locale }: { locale: Locale }) => {
       <Container className="flex flex-wrap items-center gap-x-16 gap-y-6 pb-4 pt-16">
         <h2
           id="contact-cta-title"
-          className="w-fit -rotate-1 font-hand text-[2.25rem] font-bold leading-[1.12] text-ink sm:text-[2.75rem]"
+          className="w-fit -rotate-1 font-hand text-title font-bold text-ink"
         >
           {contact.title}
         </h2>
         <a
           href="#contact"
           {...trackable('nav_click', { section: 'contact' })}
-          className="group relative -ml-5 inline-flex h-[4.875rem] w-[16.75rem] items-center justify-center rounded-full font-sans text-lg font-bold text-pen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen"
+          className="group relative -ml-5 inline-flex h-[4.875rem] w-[16.75rem] items-center justify-center rounded-full font-sans text-body font-bold text-pen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen"
         >
           <Sketch
             name="circled-note"

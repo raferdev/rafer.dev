@@ -34,7 +34,7 @@ const LatestPosts = ({ locale }: { locale: Locale }) => {
         </div>
         <Link
           href={paths[locale].blog}
-          className="mt-6 inline-block font-sans text-lg font-bold text-pen underline underline-offset-4 hover:text-ink"
+          className="mt-6 inline-block font-sans text-body font-bold text-pen underline underline-offset-4 hover:text-ink"
         >
           {blog.labels.all} <span aria-hidden="true">→</span>
         </Link>

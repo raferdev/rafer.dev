@@ -30,7 +30,7 @@ const EngineeringSection = ({ locale }: { locale: Locale }) => {
               {engineering.summary.map((paragraph) => (
                 <p
                   key={paragraph}
-                  className="font-sans text-lg leading-[1.6] text-ink-soft sm:text-[1.3125rem]"
+                  className="font-sans text-body text-ink-soft"
                 >
                   {paragraph}
                 </p>
@@ -44,7 +44,7 @@ const EngineeringSection = ({ locale }: { locale: Locale }) => {
               <Sketch name="notebook-scratch" className="h-auto w-48" />
               <Annotation
                 lines={engineering.principle}
-                className="mt-4 -rotate-3 text-center text-[1.45rem] sm:text-[1.625rem]"
+                className="mt-4 -rotate-3 text-center text-lead"
               />
             </figcaption>
           </figure>

@@ -17,7 +17,7 @@ const PrivacyChoices = ({
     type="button"
     onClick={openConsentSettings}
     className={cn(
-      'font-sans text-lg text-ink-soft transition-colors hover:text-ink',
+      'font-sans text-body text-ink-soft transition-colors hover:text-ink',
       className
     )}
   >

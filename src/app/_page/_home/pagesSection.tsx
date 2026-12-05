@@ -33,11 +33,11 @@ const PagesSection = ({ locale }: { locale: Locale }) => {
               >
                 <span
                   aria-hidden="true"
-                  className="font-sans text-[1.0625rem] font-bold leading-6 text-ink-subtle"
+                  className="font-sans text-meta font-bold leading-6 text-ink-subtle"
                 >
                   0{position + 1}
                 </span>
-                <h3 className="mt-1 font-hand text-[2.25rem] font-bold leading-tight text-ink group-hover:text-pen">
+                <h3 className="ink-lift mt-1 font-sans text-lead font-bold text-ink group-hover:text-pen">
                   {content[id].meta.title}{' '}
                   <span
                     aria-hidden="true"
@@ -46,9 +46,7 @@ const PagesSection = ({ locale }: { locale: Locale }) => {
                     →
                   </span>
                 </h3>
-                <p className="mt-2 font-sans text-lg leading-[1.6] text-ink-soft">
-                  {text}
-                </p>
+                <p className="mt-2 font-sans text-body text-ink-soft">{text}</p>
               </Link>
             </li>
           ))}

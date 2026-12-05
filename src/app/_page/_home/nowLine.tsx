@@ -6,7 +6,7 @@ const NowLine = ({ locale }: { locale: Locale }) => {
   const [current] = work.experience.items
 
   return (
-    <p className="mt-10 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-sans text-lg text-ink-soft">
+    <p className="mt-10 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-sans text-body text-ink-soft">
       <span className="inline-flex items-center gap-2 font-bold text-ink-subtle">
         <span
           aria-hidden="true"
