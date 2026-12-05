@@ -84,7 +84,7 @@ type PageMeta = {
 
 type Ui = {
   skipToContent: string
-  brand: { label: string; note: string }
+  brand: { label: string }
   primaryNav: string
   nav: LinkItem[]
   language: string
@@ -188,6 +188,28 @@ type BlogContent = {
     all: string
     feed: string
   }
+  comments: CommentsCopy
+}
+
+type CommentsCopy = {
+  title: string
+  intro: string
+  viewOnGitHub: string
+  empty: string
+  loading: string
+  unavailable: string
+  noPullRequest: string
+  login: string
+  logout: string
+  signedInAs: string
+  placeholder: string
+  submit: string
+  sending: string
+  markdownHint: string
+  errors: Record<
+    'generic' | 'login_required' | 'comment_too_long' | 'comments_locked',
+    string
+  >
 }
 
 type Footer = {
@@ -215,6 +237,7 @@ type SiteContent = {
 export type {
   AboutContent,
   BlogContent,
+  CommentsCopy,
   Chapter,
   Contribution,
   Experience,

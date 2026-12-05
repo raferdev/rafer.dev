@@ -32,7 +32,7 @@ const en: Policy = {
   title: 'Privacy policy',
   description:
     'What data rafer.dev collects, why, and what you can do about it.',
-  updated: 'Last updated: October 17, 2026',
+  updated: 'Last updated: December 5, 2026',
   path: paths.en.privacy,
   intro: [
     'This policy explains what data rafer.dev collects, why, and what you can do about it.',
@@ -71,6 +71,15 @@ const en: Policy = {
       title: 'Cookies',
       paragraphs: [
         '“_ga” and “_ga_<ID>” are set by Google Analytics to tell visits apart. They are never set if you opt out or your browser sends a privacy signal, and opting out deletes them. Otherwise they last up to 2 years, or until you clear them.',
+      ],
+    },
+    {
+      id: 'comments',
+      title: 'Blog comments and GitHub sign-in',
+      paragraphs: [
+        'Blog comments are optional and use your GitHub account. When you sign in, GitHub asks you to authorize the “rafer.dev” app, which can only comment on this site’s own repository. Your comment is published on GitHub, on the pull request that published the post, under your account and under GitHub’s privacy policy. You can edit or delete it there at any time.',
+        'While you are signed in, an encrypted, HttpOnly cookie named “rd_session” keeps your GitHub username, name, avatar and the access token GitHub issued. It lasts at most 8 hours and is deleted when you sign out. A short-lived “rd_oauth” cookie (10 minutes) protects the sign-in itself. Nothing about you is stored on this site’s server: it has no database, and its logs never include your username.',
+        'The legal basis is your consent (LGPD, article 7, I), given when you choose to sign in. You can revoke it at any time in your GitHub settings, under Applications.',
       ],
     },
     {
@@ -121,7 +130,7 @@ const pt: Policy = {
   title: 'Política de privacidade',
   description:
     'Quais dados o rafer.dev coleta, por quê, e o que você pode fazer a respeito.',
-  updated: 'Última atualização: 17 de outubro de 2026',
+  updated: 'Última atualização: 5 de dezembro de 2026',
   path: paths.pt.privacy,
   intro: [
     'Esta política explica quais dados o rafer.dev coleta, por quê, e o que você pode fazer a respeito.',
@@ -160,6 +169,15 @@ const pt: Policy = {
       title: 'Cookies',
       paragraphs: [
         '“_ga” e “_ga_<ID>” são criados pelo Google Analytics para diferenciar visitas. Nunca são criados se você desativar ou se o seu navegador enviar um sinal de privacidade, e desativar os apaga. Fora isso, duram até 2 anos, ou até você apagá-los.',
+      ],
+    },
+    {
+      id: 'comments',
+      title: 'Comentários do blog e login com GitHub',
+      paragraphs: [
+        'Os comentários do blog são opcionais e usam a sua conta do GitHub. Ao entrar, o GitHub pede que você autorize o app “rafer.dev”, que só consegue comentar no repositório deste próprio site. Seu comentário é publicado no GitHub, na pull request que publicou o post, com a sua conta e sob a política de privacidade do GitHub. Você pode editá-lo ou apagá-lo lá a qualquer momento.',
+        'Enquanto você está conectado, um cookie criptografado e HttpOnly chamado “rd_session” guarda seu usuário, nome e avatar do GitHub e o token de acesso emitido pelo GitHub. Ele dura no máximo 8 horas e é apagado quando você sai. Um cookie temporário “rd_oauth” (10 minutos) protege o próprio login. Nada sobre você fica guardado no servidor deste site: ele não tem banco de dados, e os logs nunca incluem o seu usuário.',
+        'A base legal é o seu consentimento (LGPD, artigo 7º, I), dado quando você escolhe entrar. Você pode revogá-lo a qualquer momento nas configurações do GitHub, em Applications.',
       ],
     },
     {

@@ -19,13 +19,9 @@ const SiteHeader = ({ locale }: { locale: Locale }) => {
       >
         {ui.skipToContent}
       </a>
-      <Container className="flex h-[5.5rem] items-center justify-between gap-6">
-        <Brand
-          href={paths[locale].home}
-          label={ui.brand.label}
-          note={ui.brand.note}
-        />
-        <div className="flex items-center gap-4">
+      <Container className="flex h-[5.5rem] items-center justify-between gap-3 sm:gap-6">
+        <Brand href={paths[locale].home} label={ui.brand.label} />
+        <div className="flex items-center gap-3 sm:gap-4">
           <LanguageToggle locale={locale} label={ui.language} />
           <ThemeToggle labels={ui.theme} />
         </div>

@@ -11,6 +11,7 @@ import { Container } from '@/components/Container'
 import { JsonLd } from '@/components/JsonLd'
 import { SectionLabel } from '@/components/SectionLabel'
 
+import { Comments } from './comments'
 import { mdxComponents } from './mdxComponents'
 import { PostMeta, PostTags } from './postMeta'
 
@@ -73,6 +74,7 @@ const PostPage = ({ locale, slug }: PostProps) => {
             <MDXContent code={post.body} components={mdxComponents(locale)} />
           </div>
         </article>
+        <Comments slug={slug} locale={locale} copy={blog.comments} />
       </Container>
     </main>
   )

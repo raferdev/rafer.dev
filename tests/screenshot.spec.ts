@@ -30,9 +30,17 @@ test.describe('Screenshot - Blog post', { tag: '@drafts' }, () => {
       await page.addInitScript(() =>
         localStorage.setItem('rafer.consent', 'denied')
       )
+      // The comments service isn't part of the static test server.
+      await page.route('**/api/comments?*', (route) =>
+        route.fulfill({ json: { pr: null, comments: [] } })
+      )
+      await page.route('**/api/me', (route) =>
+        route.fulfill({ json: { user: null } })
+      )
       await page.emulateMedia({ colorScheme: scheme })
       await page.goto('/blog/notebook-sample')
       await page.evaluate(() => document.fonts.ready)
+      await expect(page.locator('#comments')).not.toContainText('…')
 
       await expect(page).toHaveScreenshot({ fullPage: true, timeout: 10000 })
     })
