@@ -159,7 +159,7 @@ const gh = async (path, { token, method = 'GET', body, accept } = {}) => {
     log('warn', 'github request failed', { path, method, status: res.status })
     throw new HttpError(res.status === 401 ? 401 : 502, `github_${res.status}`)
   }
-  return res.json()
+  return res.status === 204 ? null : res.json()
 }
 
 const appJwt = () => {
@@ -234,6 +234,7 @@ const toComment = (c) => ({
   id: c.id,
   url: c.html_url,
   html: c.body_html,
+  body: c.body,
   createdAt: c.created_at,
   updatedAt: c.updated_at,
   author: {
@@ -276,6 +277,75 @@ const session = (req) => {
 const requireSameOrigin = (req) => {
   if (req.headers.origin !== cfg.publicUrl)
     throw new HttpError(403, 'bad_origin')
+}
+
+const readSlug = (slug) => {
+  if (typeof slug !== 'string' || !SLUG.test(slug)) {
+    throw new HttpError(400, 'invalid_slug')
+  }
+  return slug
+}
+
+const readBody = (body) => {
+  const text = typeof body === 'string' ? body.trim() : ''
+  if (!text) throw new HttpError(400, 'empty_comment')
+  if (text.length > MAX_BODY) throw new HttpError(400, 'comment_too_long')
+  return text
+}
+
+// Edits and deletes are limited to the visitor's own comments on the post's
+// pull request, even when their token could do more (the repo owner's can).
+const ownComment = async (req, id) => {
+  requireSameOrigin(req)
+  const s = session(req)
+  if (!s) throw new HttpError(401, 'login_required')
+
+  const { slug, body } = await readJson(req)
+  readSlug(slug)
+  const pr = await findPullRequest(slug)
+  if (!pr) throw new HttpError(404, 'post_has_no_pull_request')
+  if (pr.locked) throw new HttpError(403, 'comments_locked')
+
+  const comment = await gh(`/repos/${cfg.repo}/issues/comments/${id}`, {
+    token: await installationToken(),
+  }).catch((err) => {
+    throw err.message === 'github_404'
+      ? new HttpError(404, 'comment_not_found')
+      : err
+  })
+  if (!comment.issue_url?.endsWith(`/issues/${pr.number}`)) {
+    throw new HttpError(404, 'comment_not_found')
+  }
+  if (comment.user?.login !== s.login) {
+    throw new HttpError(403, 'not_your_comment')
+  }
+  return { s, slug, body, pr }
+}
+
+const commentRoutes = {
+  PATCH: async (req, res, id) => {
+    const { s, slug, body, pr } = await ownComment(req, id)
+    const updated = await gh(`/repos/${cfg.repo}/issues/comments/${id}`, {
+      token: s.token,
+      method: 'PATCH',
+      body: { body: readBody(body) },
+      accept: 'application/vnd.github.full+json',
+    })
+    commentCache.delete(slug)
+    log('info', 'comment edited', { slug, pr: pr.number })
+    send(res, 200, { comment: toComment(updated) })
+  },
+
+  DELETE: async (req, res, id) => {
+    const { s, slug, pr } = await ownComment(req, id)
+    await gh(`/repos/${cfg.repo}/issues/comments/${id}`, {
+      token: s.token,
+      method: 'DELETE',
+    })
+    commentCache.delete(slug)
+    log('info', 'comment deleted', { slug, pr: pr.number })
+    send(res, 204)
+  },
 }
 
 const routes = {
@@ -381,12 +451,8 @@ const routes = {
     if (!s) throw new HttpError(401, 'login_required')
 
     const { slug, body } = await readJson(req)
-    if (typeof slug !== 'string' || !SLUG.test(slug)) {
-      throw new HttpError(400, 'invalid_slug')
-    }
-    const text = typeof body === 'string' ? body.trim() : ''
-    if (!text) throw new HttpError(400, 'empty_comment')
-    if (text.length > MAX_BODY) throw new HttpError(400, 'comment_too_long')
+    readSlug(slug)
+    const text = readBody(body)
 
     const pr = await findPullRequest(slug)
     if (!pr) throw new HttpError(404, 'post_has_no_pull_request')
@@ -409,7 +475,11 @@ const routes = {
 
 const handle = async (req, res) => {
   const url = new URL(req.url, cfg.publicUrl)
-  const route = routes[`${req.method} ${url.pathname}`]
+  const one = url.pathname.match(/^\/api\/comments\/(\d{1,20})$/)
+  const route = one
+    ? commentRoutes[req.method] &&
+      ((rq, rs) => commentRoutes[req.method](rq, rs, one[1]))
+    : routes[`${req.method} ${url.pathname}`]
   if (!route) return send(res, 404, { error: 'not_found' })
   try {
     await route(req, res, url)
@@ -419,7 +489,7 @@ const handle = async (req, res) => {
       log('error', 'unhandled', { path: url.pathname, err: String(err) })
     // A GitHub 401 on the visitor's token means it expired or was revoked.
     const headers =
-      err.message === 'github_401' && req.method === 'POST'
+      err.message === 'github_401' && req.method !== 'GET'
         ? { 'Set-Cookie': cookie('rd_session', '', 0) }
         : {}
     if (!res.headersSent)
