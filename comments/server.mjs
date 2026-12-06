@@ -482,9 +482,7 @@ const routes = {
 
   'GET /api/comments': async (req, res, url) => {
     const slug = readSlug(url.searchParams.get('slug') || '')
-    send(res, 200, await listComments(slug), {
-      'Cache-Control': 'public, max-age=30',
-    })
+    send(res, 200, await listComments(slug))
   },
 
   'POST /api/comments': async (req, res) => {
