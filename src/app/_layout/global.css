@@ -203,7 +203,8 @@
       animation: ink-redraw 0.9s cubic-bezier(0.5, 0, 0.3, 1);
     }
 
-    .pencil-circle {
+    .pencil-circle,
+    .pencil-mark {
       transition: opacity 0.25s;
     }
 
@@ -217,18 +218,26 @@
       animation-duration: 0.5s;
       animation-delay: 0.5s;
     }
+
+    .pencil-trigger:hover .pencil-underline .pencil-stroke,
+    .pencil-trigger:focus-visible .pencil-underline .pencil-stroke {
+      animation-duration: var(--pencil-time);
+      animation-delay: var(--pencil-delay);
+      animation-timing-function: linear;
+    }
   }
 
   .pencil-stroke {
     stroke-dasharray: 1 1.1;
   }
 
-  .pencil-circle:not([data-drawn]) {
+  .pencil-circle:not([data-drawn]),
+  .pencil-mark:not([data-drawn]) {
     opacity: 0;
   }
 
-  .pencil-trigger:hover .pencil-circle,
-  .pencil-trigger:focus-visible .pencil-circle {
+  .pencil-trigger:hover :is(.pencil-circle, .pencil-mark),
+  .pencil-trigger:focus-visible :is(.pencil-circle, .pencil-mark) {
     opacity: 1;
   }
 
