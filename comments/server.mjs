@@ -14,6 +14,7 @@ import {
   createSign,
   randomBytes,
 } from 'node:crypto'
+import { existsSync } from 'node:fs'
 import { createServer } from 'node:http'
 
 const cfg = {
@@ -28,6 +29,7 @@ const cfg = {
   sessionSecret: process.env.SESSION_SECRET,
   github: process.env.GITHUB_API_URL || 'https://api.github.com',
   githubWeb: process.env.GITHUB_WEB_URL || 'https://github.com',
+  siteDir: process.env.SITE_DIR,
 }
 
 const MAX_BODY = 8000
@@ -35,6 +37,10 @@ const SESSION_TTL = 8 * 60 * 60 // GitHub App user tokens expire after 8h
 const CACHE_TTL = 60 * 1000
 const PR_CACHE_TTL = 10 * 60 * 1000
 const SLUG = /^[a-z0-9][a-z0-9-]{0,99}$/
+const CACHE_MAX = 200
+const GITHUB_TIMEOUT = 8000
+const WINDOW = 10 * 60 * 1000
+const LIMITS = { comment: 5, change: 20 }
 const secure = cfg.publicUrl.startsWith('https://')
 
 // --- small helpers -----------------------------------------------------------
@@ -126,6 +132,44 @@ const safeReturn = (value) =>
     ? value
     : '/'
 
+const remember = (map, key, value) => {
+  map.delete(key)
+  map.set(key, value)
+  if (map.size > CACHE_MAX) map.delete(map.keys().next().value)
+  return value
+}
+
+const cached = (ttl, load) => {
+  const map = new Map()
+  const get = (key) => {
+    const hit = map.get(key)
+    if (hit && hit.exp > Date.now()) return hit.value
+    const value = load(key).catch((err) => {
+      if (map.get(key)?.value === value) map.delete(key)
+      throw err
+    })
+    remember(map, key, { value, exp: Date.now() + ttl })
+    return value
+  }
+  get.forget = (key) => map.delete(key)
+  get.size = () => map.size
+  return get
+}
+
+const hits = new Map()
+const rateLimit = (kind, login) => {
+  const now = Date.now()
+  const key = `${kind}:${login}`
+  const recent = (hits.get(key) || []).filter((t) => t > now - WINDOW)
+  if (recent.length >= LIMITS[kind]) {
+    const err = new HttpError(429, 'rate_limited')
+    err.retryAfter = Math.ceil((recent[0] + WINDOW - now) / 1000)
+    throw err
+  }
+  recent.push(now)
+  remember(hits, key, recent)
+}
+
 const readJson = async (req) => {
   let size = 0
   const chunks = []
@@ -146,6 +190,7 @@ const readJson = async (req) => {
 const gh = async (path, { token, method = 'GET', body, accept } = {}) => {
   const res = await fetch(`${cfg.github}${path}`, {
     method,
+    signal: AbortSignal.timeout(GITHUB_TIMEOUT),
     headers: {
       Accept: accept || 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
@@ -194,11 +239,7 @@ const installationToken = async () => {
 
 // The pull request that added content/blog/<slug>/: the oldest commit that
 // touched the folder, and the merged pull request that contains it.
-const prCache = new Map()
-const findPullRequest = async (slug) => {
-  const hit = prCache.get(slug)
-  if (hit && hit.exp > Date.now()) return hit.pr
-
+const findPullRequest = cached(PR_CACHE_TTL, async (slug) => {
   const token = await installationToken()
   const path = encodeURIComponent(`${cfg.postsDir}/${slug}`)
   let page = 1
@@ -226,9 +267,8 @@ const findPullRequest = async (slug) => {
         locked: chosen.locked,
       }
   }
-  prCache.set(slug, { pr, exp: Date.now() + PR_CACHE_TTL })
   return pr
-}
+})
 
 const toComment = (c) => ({
   id: c.id,
@@ -244,11 +284,7 @@ const toComment = (c) => ({
   },
 })
 
-const commentCache = new Map()
-const listComments = async (slug) => {
-  const hit = commentCache.get(slug)
-  if (hit && hit.exp > Date.now()) return hit.data
-
+const listComments = cached(CACHE_TTL, async (slug) => {
   const pr = await findPullRequest(slug)
   let comments = []
   if (pr) {
@@ -262,10 +298,8 @@ const listComments = async (slug) => {
       if (batch.length < 100) break
     }
   }
-  const data = { pr, comments: comments.map(toComment) }
-  commentCache.set(slug, { data, exp: Date.now() + CACHE_TTL })
-  return data
-}
+  return { pr, comments: comments.map(toComment) }
+})
 
 // --- routes ------------------------------------------------------------------
 
@@ -283,6 +317,13 @@ const readSlug = (slug) => {
   if (typeof slug !== 'string' || !SLUG.test(slug)) {
     throw new HttpError(400, 'invalid_slug')
   }
+  if (
+    cfg.siteDir &&
+    !existsSync(`${cfg.siteDir}/blog/${slug}.html`) &&
+    !existsSync(`${cfg.siteDir}/pt/blog/${slug}.html`)
+  ) {
+    throw new HttpError(404, 'post_not_found')
+  }
   return slug
 }
 
@@ -299,6 +340,7 @@ const ownComment = async (req, id) => {
   requireSameOrigin(req)
   const s = session(req)
   if (!s) throw new HttpError(401, 'login_required')
+  rateLimit('change', s.login)
 
   const { slug, body } = await readJson(req)
   readSlug(slug)
@@ -331,7 +373,7 @@ const commentRoutes = {
       body: { body: readBody(body) },
       accept: 'application/vnd.github.full+json',
     })
-    commentCache.delete(slug)
+    listComments.forget(slug)
     log('info', 'comment edited', { slug, pr: pr.number })
     send(res, 200, { comment: toComment(updated) })
   },
@@ -342,7 +384,7 @@ const commentRoutes = {
       token: s.token,
       method: 'DELETE',
     })
-    commentCache.delete(slug)
+    listComments.forget(slug)
     log('info', 'comment deleted', { slug, pr: pr.number })
     send(res, 204)
   },
@@ -386,6 +428,7 @@ const routes = {
 
     const tokenRes = await fetch(`${cfg.githubWeb}/login/oauth/access_token`, {
       method: 'POST',
+      signal: AbortSignal.timeout(GITHUB_TIMEOUT),
       headers: {
         Accept: 'application/json',
         'Content-Type': 'application/json',
@@ -438,8 +481,7 @@ const routes = {
   },
 
   'GET /api/comments': async (req, res, url) => {
-    const slug = url.searchParams.get('slug') || ''
-    if (!SLUG.test(slug)) throw new HttpError(400, 'invalid_slug')
+    const slug = readSlug(url.searchParams.get('slug') || '')
     send(res, 200, await listComments(slug), {
       'Cache-Control': 'public, max-age=30',
     })
@@ -453,6 +495,7 @@ const routes = {
     const { slug, body } = await readJson(req)
     readSlug(slug)
     const text = readBody(body)
+    rateLimit('comment', s.login)
 
     const pr = await findPullRequest(slug)
     if (!pr) throw new HttpError(404, 'post_has_no_pull_request')
@@ -467,7 +510,7 @@ const routes = {
         accept: 'application/vnd.github.full+json',
       }
     )
-    commentCache.delete(slug)
+    listComments.forget(slug)
     log('info', 'comment', { slug, pr: pr.number })
     send(res, 201, { comment: toComment(created) })
   },
@@ -484,16 +527,22 @@ const handle = async (req, res) => {
   try {
     await route(req, res, url)
   } catch (err) {
-    const status = err instanceof HttpError ? err.status : 500
-    if (status === 500)
+    const timedOut = err?.name === 'TimeoutError'
+    const known = err instanceof HttpError
+    const status = known ? err.status : timedOut ? 504 : 500
+    if (!known)
       log('error', 'unhandled', { path: url.pathname, err: String(err) })
+    const headers = {}
     // A GitHub 401 on the visitor's token means it expired or was revoked.
-    const headers =
-      err.message === 'github_401' && req.method !== 'GET'
-        ? { 'Set-Cookie': cookie('rd_session', '', 0) }
-        : {}
-    if (!res.headersSent)
-      send(res, status, { error: err.message || 'error' }, headers)
+    if (err.message === 'github_401' && req.method !== 'GET')
+      headers['Set-Cookie'] = cookie('rd_session', '', 0)
+    if (err.retryAfter) headers['Retry-After'] = String(err.retryAfter)
+    const code = known
+      ? err.message
+      : timedOut
+        ? 'github_timeout'
+        : 'internal_error'
+    if (!res.headersSent) send(res, status, { error: code }, headers)
   }
 }
 
@@ -509,7 +558,11 @@ if (missing.length && process.env.NODE_ENV !== 'test') {
   process.exit(1)
 }
 
-const server = createServer(handle)
+const server = createServer(
+  { requestTimeout: 20000, headersTimeout: 10000 },
+  handle
+)
+server.keepAliveTimeout = 5000
 if (process.env.NODE_ENV !== 'test') {
   server.listen(cfg.port, () => log('info', 'listening', { port: cfg.port }))
 }
