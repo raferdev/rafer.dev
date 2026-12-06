@@ -35,11 +35,13 @@ const ServerPage = () => (
           </Content.Paragraph>
           <Content.Paragraph>
             <span className="font-bold">Content-Security-Policy:</span>{' '}
-            worker-src blob:| script-src: 'self', 'unsafe-inline',
-            'unsafe-eval', *.googletagmanager.com | frame-src: 'self',
-            *.youtube.com, object-src, 'none'| base-uri: 'self'| form-action:
-            'none' | frame-ancestors: 'self'| img-src: 'self', data:| font-src:
-            'self' | manifest-src 'self'
+            default-src: 'self' | script-src: 'self', 'unsafe-inline',
+            *.googletagmanager.com ('unsafe-eval' only on Storybook) |
+            style-src: 'self', 'unsafe-inline' | connect-src: 'self', Google
+            Analytics | img-src: 'self', data:, GitHub avatars, Google Analytics
+            | font-src: 'self' | frame-src: 'self', *.youtube.com | worker-src:
+            blob: | manifest-src: 'self' | object-src: 'none' | base-uri: 'self'
+            | form-action: 'none' | frame-ancestors: 'self'
           </Content.Paragraph>
           <Content.Paragraph>
             <span className="font-bold">Strict-Transport-Security:</span> max
