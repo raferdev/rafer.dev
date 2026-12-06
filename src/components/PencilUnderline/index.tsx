@@ -11,9 +11,14 @@ const SPEED = 22
 type PencilUnderlineProps = {
   text: string
   weight?: number
+  drawn?: boolean
 }
 
-const PencilUnderline = ({ text, weight = 1.5 }: PencilUnderlineProps) => {
+const PencilUnderline = ({
+  text,
+  weight = 1.5,
+  drawn = false,
+}: PencilUnderlineProps) => {
   const words = text.split(/\s+/).filter(Boolean)
   let start = 0
 
@@ -39,6 +44,7 @@ const PencilUnderline = ({ text, weight = 1.5 }: PencilUnderlineProps) => {
                 aria-hidden="true"
                 focusable="false"
                 style={style}
+                data-drawn={drawn || undefined}
                 className={
                   last
                     ? 'sketch pencil-mark pencil-underline absolute -bottom-[0.12em] left-0 h-[0.3em] w-full overflow-visible'

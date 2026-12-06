@@ -232,7 +232,7 @@
   }
 
   .pencil-circle:not([data-drawn]),
-  .pencil-mark {
+  .pencil-mark:not([data-drawn]) {
     opacity: 0;
   }
 
