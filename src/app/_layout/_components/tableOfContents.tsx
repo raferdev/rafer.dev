@@ -17,7 +17,7 @@ const readTopics = (): Topic[] =>
       const title = document.getElementById(id)?.textContent?.trim() ?? ''
       return { id, title }
     })
-    .filter(({ id, title }) => id && title)
+    .filter(({ id, title }) => /^[\w-]+$/.test(id) && title)
 
 const currentTopic = (topics: Topic[]) => {
   const line = window.innerHeight * 0.35
@@ -107,7 +107,7 @@ const TableOfContents = ({ label, className }: TableOfContentsProps) => {
             return (
               <li key={id}>
                 <a
-                  href={`#${id}`}
+                  href={`#${encodeURIComponent(id)}`}
                   aria-current={isCurrent ? 'location' : undefined}
                   onClick={() => setOpen(false)}
                   className={cn(
