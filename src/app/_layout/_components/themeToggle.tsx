@@ -47,7 +47,7 @@ const ThemeToggle = ({ labels, className }: ThemeToggleProps) => {
             onClick={() => setTheme(theme)}
             {...trackable('theme_change', { theme })}
             className={cn(
-              'relative grid h-6 w-6 place-items-center rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pen',
+              "relative grid h-6 w-6 place-items-center rounded-full transition-colors before:absolute before:-inset-x-[3px] before:-inset-y-2 before:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pen",
               active ? 'text-ink' : 'text-ink-subtle hover:text-pen'
             )}
           >

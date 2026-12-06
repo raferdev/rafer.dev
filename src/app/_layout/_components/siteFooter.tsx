@@ -55,7 +55,7 @@ const FooterLinks = ({
   newTab: string
   children?: React.ReactNode
 }) => (
-  <ul className="mt-3 space-y-2 font-sans text-body text-ink-soft">
+  <ul className="mt-2 font-sans text-body text-ink-soft sm:mt-3 sm:space-y-2">
     {links.map(({ id, label, href, external }) => {
       const Icon = icons[id]
       const Anchor = href.startsWith('/') ? Link : 'a'
@@ -66,7 +66,7 @@ const FooterLinks = ({
             href={href}
             {...(external && { target: '_blank', rel: 'noreferrer' })}
             {...tracking(column, id)}
-            className="inline-flex items-center gap-2 transition-colors hover:text-ink hover:underline hover:decoration-ink-subtle hover:decoration-1 hover:underline-offset-[6px]"
+            className="inline-flex items-center gap-2 py-1.5 transition-colors hover:text-ink hover:underline hover:decoration-ink-subtle hover:decoration-1 hover:underline-offset-[6px] sm:py-0"
           >
             {Icon && (
               <Icon
@@ -110,7 +110,7 @@ const SiteFooter = ({ locale }: { locale: Locale }) => {
   return (
     <footer id="contact" data-ga-section="contact">
       <Container>
-        <div className="grid gap-12 pb-10 pt-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div className="grid gap-12 pb-10 pt-14 md:pt-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
           <div>
             <SectionLabel className="lowercase">
               {ui.columns.contact}
@@ -143,7 +143,7 @@ const SiteFooter = ({ locale }: { locale: Locale }) => {
             <FooterLinks column="contact" links={channels} newTab={ui.newTab} />
           </div>
 
-          <div className="grid gap-10 sm:grid-cols-2 lg:pt-12">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-10 lg:pt-12">
             <nav aria-labelledby="footer-social">
               <ColumnTitle id="footer-social">{ui.columns.social}</ColumnTitle>
               <FooterLinks
@@ -160,11 +160,14 @@ const SiteFooter = ({ locale }: { locale: Locale }) => {
                 links={withBlog(footer.site)}
                 newTab={ui.newTab}
               >
-                <PrivacyChoices label={ui.privacyChoices} />
+                <PrivacyChoices
+                  label={ui.privacyChoices}
+                  className="py-1.5 text-left sm:py-0"
+                />
               </FooterLinks>
             </nav>
 
-            <p className="flex items-center gap-2 font-sans text-meta text-ink-subtle sm:col-span-2">
+            <p className="col-span-2 flex items-center gap-2 font-sans text-meta text-ink-subtle">
               <MapPin aria-hidden="true" size={16} strokeWidth={1.5} />
               {footer.location}
             </p>

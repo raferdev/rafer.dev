@@ -20,7 +20,7 @@ const InterestsSection = ({ locale }: { locale: Locale }) => {
 
   return (
     <section aria-labelledby="interests-title" data-ga-section="interests">
-      <Container className="pb-8 pt-16">
+      <Container className="pb-8 pt-12 md:pt-16">
         <SectionTitle
           id="interests-title"
           index="03"

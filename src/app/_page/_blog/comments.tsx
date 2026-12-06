@@ -343,7 +343,7 @@ const Comments = ({
       id="comments"
       aria-labelledby="comments-title"
       data-ga-section="comments"
-      className="mt-16 max-w-[70ch] border-t border-line pt-10"
+      className="mt-12 max-w-[70ch] border-t border-line pt-8 md:mt-16 md:pt-10"
     >
       <h2
         id="comments-title"

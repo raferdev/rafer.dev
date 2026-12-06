@@ -37,7 +37,7 @@ type SectionHeaderProps = SectionTitleProps & {
 const SectionHeader = ({ intro, className, ...title }: SectionHeaderProps) => (
   <div
     className={cn(
-      'flex flex-col gap-6 pt-16 md:flex-row md:items-end md:justify-between',
+      'flex flex-col gap-6 pt-12 md:flex-row md:items-end md:justify-between md:pt-16',
       className
     )}
   >
