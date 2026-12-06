@@ -44,7 +44,8 @@ const cell = (rows: Row[]) => {
   return `✅ ${ran.length} ok`
 }
 
-const escape = (text: string) => text.replace(/\|/g, '\\|')
+const escape = (text: string) =>
+  text.replace(/[\\|`*_<>[\]]/g, (char) => `\\${char}`)
 
 export const render = (rows: Row[], title: string) => {
   const features = FEATURE_ORDER.filter((name) =>
