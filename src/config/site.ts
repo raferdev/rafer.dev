@@ -33,11 +33,8 @@ const __site = {
       email: {
         raferdev:
           'mailto:contact@rafer.dev?subject=Contact&body=Hello, i want to talk about...',
-        cv: "mailto:contact@rafer.dev?subject=CV%20request&body=Hi%20Rafael%2C%20I'd%20like%20your%20CV%20for%20a%20...%20role.",
         pt: 'mailto:contact@rafer.dev?subject=Contato&body=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre...',
-        cvPt: 'mailto:contact@rafer.dev?subject=Pedido%20de%20CV&body=Ol%C3%A1%20Rafael%2C%20gostaria%20do%20seu%20CV%20para%20uma%20vaga%20de%20...',
       },
-      whatsapp: 'https://wa.me/5548996546409',
       stackoverflow:
         'https://stackoverflow.com/users/20442134/rafael-fernandes',
       wakatime: 'https://wakatime.com/@raferdev',
