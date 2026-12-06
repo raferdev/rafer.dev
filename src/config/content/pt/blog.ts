@@ -48,6 +48,8 @@ const blog: BlogContent = {
       comments_locked: 'Os comentários deste post estão fechados.',
       not_your_comment: 'Você só pode alterar os seus comentários.',
       comment_not_found: 'Esse comentário não existe mais.',
+      rate_limited:
+        'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.',
     },
   },
 }

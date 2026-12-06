@@ -228,7 +228,8 @@ type CommentsCopy = {
     | 'comment_too_long'
     | 'comments_locked'
     | 'not_your_comment'
-    | 'comment_not_found',
+    | 'comment_not_found'
+    | 'rate_limited',
     string
   >
 }

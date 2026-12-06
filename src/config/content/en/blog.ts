@@ -48,6 +48,8 @@ const blog: BlogContent = {
       comments_locked: 'Comments are closed for this post.',
       not_your_comment: 'You can only change your own comments.',
       comment_not_found: 'That comment no longer exists.',
+      rate_limited:
+        'Too many tries in a row. Wait a few minutes and try again.',
     },
   },
 }
