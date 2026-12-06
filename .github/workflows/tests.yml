@@ -57,8 +57,9 @@ jobs:
           node-version: '24'
           cache: 'pnpm'
       - name: Create env file
-        run: |
-          echo "${{ secrets.ENV_TEST_FILE }}" > .env.local
+        env:
+          ENV_TEST_FILE: ${{ secrets.ENV_TEST_FILE }}
+        run: printf '%s\n' "$ENV_TEST_FILE" > .env.local
       - name: Install dependencies
         run: pnpm i --frozen-lockfile
       - name: Build Storybook
@@ -81,8 +82,9 @@ jobs:
           node-version: '24'
           cache: 'pnpm'
       - name: Create env file
-        run: |
-          echo "${{ secrets.ENV_TEST_FILE }}" > .env.local
+        env:
+          ENV_TEST_FILE: ${{ secrets.ENV_TEST_FILE }}
+        run: printf '%s\n' "$ENV_TEST_FILE" > .env.local
       - name: Install dependencies
         run: pnpm i --frozen-lockfile
       - name: Install Playwright Browsers
@@ -137,8 +139,9 @@ jobs:
           cache: 'pnpm'
 
       - name: Create env file
-        run: |
-          echo "${{ secrets.ENV_TEST_FILE }}" > .env.local
+        env:
+          ENV_TEST_FILE: ${{ secrets.ENV_TEST_FILE }}
+        run: printf '%s\n' "$ENV_TEST_FILE" > .env.local
 
       - name: Install dependencies
         run: pnpm i --frozen-lockfile

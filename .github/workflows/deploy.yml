@@ -69,10 +69,15 @@ jobs:
           node-version: '24'
           cache: 'pnpm'
 
+      # Secrets go through env, never into the script text: a quote, $( or
+      # backtick inside one would otherwise run as shell.
       - name: Create env file
+        env:
+          ENV_FILE: ${{ secrets.ENV_FILE }}
+          ENV_LOCAL_FILE: ${{ secrets.ENV_LOCAL_FILE }}
         run: |
-          echo "${{ secrets.ENV_FILE }}" > .env
-          echo "${{ secrets.ENV_LOCAL_FILE }}" > .env.local
+          printf '%s\n' "$ENV_FILE" > .env
+          printf '%s\n' "$ENV_LOCAL_FILE" > .env.local
 
       - name: Install Deps
         run: pnpm i --frozen-lockfile
