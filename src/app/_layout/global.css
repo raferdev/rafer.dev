@@ -202,6 +202,43 @@
     .group:focus-visible .ink-redraw {
       animation: ink-redraw 0.9s cubic-bezier(0.5, 0, 0.3, 1);
     }
+
+    .pencil-circle {
+      transition: opacity 0.25s;
+    }
+
+    .pencil-trigger:hover .pencil-stroke,
+    .pencil-trigger:focus-visible .pencil-stroke {
+      animation: pencil-draw 0.7s cubic-bezier(0.45, 0.05, 0.35, 1) both;
+    }
+
+    .pencil-trigger:hover .pencil-stroke + .pencil-stroke,
+    .pencil-trigger:focus-visible .pencil-stroke + .pencil-stroke {
+      animation-duration: 0.5s;
+      animation-delay: 0.5s;
+    }
+  }
+
+  .pencil-stroke {
+    stroke-dasharray: 1 1.1;
+  }
+
+  .pencil-circle:not([data-drawn]) {
+    opacity: 0;
+  }
+
+  .pencil-trigger:hover .pencil-circle,
+  .pencil-trigger:focus-visible .pencil-circle {
+    opacity: 1;
+  }
+
+  @keyframes pencil-draw {
+    from {
+      stroke-dashoffset: 1.05;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
   }
 
   @keyframes ink-wander {
