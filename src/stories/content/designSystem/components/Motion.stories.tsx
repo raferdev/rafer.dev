@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 
 import { getContent } from '@/config/content'
 import { Annotation } from '@/components/Annotation'
+import { PencilCircle } from '@/components/PencilCircle'
 import { Sketch } from '@/components/Sketch'
 import { PortraitProof } from '@/app/_page/_home/portraitProof'
 
@@ -31,16 +32,16 @@ export const PortraitNote: Story = {
   ),
 }
 
-/** Home call to action: on hover the circle redraws (`.ink-redraw`) and the words lift (`.ink-lift`). */
+/** Home call to action: on hover the pencil circle redraws stroke by stroke (`.pencil-trigger`) and the words lift (`.ink-lift`). */
 export const CallToActionHover: Story = {
   render: () => (
     <a
       href="#cta"
-      className="group relative inline-flex h-[4.875rem] w-[16.75rem] items-center justify-center rounded-full font-sans text-body font-bold text-pen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen"
+      className="pencil-trigger group relative inline-flex h-[4.875rem] w-[16.75rem] items-center justify-center rounded-full font-sans text-body font-bold text-pen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen"
     >
-      <Sketch
-        name="circled-note"
-        className="ink-redraw absolute inset-0 h-full w-full transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-[1.03]"
+      <PencilCircle
+        drawn
+        className="absolute inset-0 h-full w-full transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-[1.03]"
       />
       <span className="ink-lift relative">{home.hero.cta}</span>
     </a>

@@ -4,6 +4,7 @@ import { getContent } from '@/config/content'
 import type { Proof } from '@/config/content/types'
 import { Locale, paths } from '@/config/i18n'
 import { Container } from '@/components/Container'
+import { PencilCircle } from '@/components/PencilCircle'
 import { SectionLabel } from '@/components/SectionLabel'
 import { Sketch } from '@/components/Sketch'
 
@@ -66,11 +67,11 @@ const HeroSection = ({ locale }: { locale: Locale }) => {
           <div className="mt-8 flex flex-wrap items-center gap-x-16 gap-y-4">
             <Link
               href={paths[locale].work}
-              className="group relative -ml-3 inline-flex h-[4.875rem] w-[16.75rem] items-center justify-center rounded-full font-sans text-body font-bold text-pen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen sm:-ml-11"
+              className="pencil-trigger group relative -ml-3 inline-flex h-[4.875rem] w-[16.75rem] items-center justify-center rounded-full font-sans text-body font-bold text-pen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen sm:-ml-11"
             >
-              <Sketch
-                name="circled-note"
-                className="ink-redraw absolute inset-0 h-full w-full transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-[1.03]"
+              <PencilCircle
+                drawn
+                className="absolute inset-0 h-full w-full transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-[1.03]"
               />
               <span className="ink-lift relative">{hero.cta}</span>
             </Link>
