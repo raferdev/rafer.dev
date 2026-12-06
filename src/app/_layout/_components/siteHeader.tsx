@@ -4,45 +4,45 @@ import { withBlog } from '@/lib/blog'
 import { Container } from '@/components/Container'
 
 import { Brand } from './brand'
+import { HeaderShell } from './headerShell'
 import { LanguageToggle } from './languageToggle'
 import { Navigation } from './navigation'
+import { TableOfContents } from './tableOfContents'
 import { ThemeToggle } from './themeToggle'
 
-// The page is a sheet in a binder: the header is the desk behind it, and the
-// navigation is the row of tabs sticking up from the sheet's top edge.
 const SiteHeader = ({ locale }: { locale: Locale }) => {
   const { ui } = getContent(locale)
 
   return (
-    <header className="paper paper-desk relative z-10">
+    <HeaderShell>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:font-sans focus:text-meta focus:text-paper"
       >
         {ui.skipToContent}
       </a>
-      <Container className="flex h-[4.5rem] items-center justify-between gap-3 sm:h-20 sm:gap-6">
-        <Brand href={paths[locale].home} label={ui.brand.label} />
-        <div className="flex items-center gap-3 sm:gap-4">
+      <Container className="flex flex-wrap items-center gap-x-2 min-[360px]:gap-x-3 sm:gap-x-6 xl:grid xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+        <div className="flex h-14 items-center xl:h-16">
+          <Brand href={paths[locale].home} label={ui.brand.label} />
+        </div>
+
+        <Navigation
+          items={withBlog(ui.nav)}
+          label={ui.primaryNav}
+          className="order-last -mx-2 w-[calc(100%+1rem)] pb-2 xl:order-none xl:mx-0 xl:w-auto xl:flex-1 xl:pb-0"
+        />
+
+        <div className="ml-auto flex h-14 items-center justify-end gap-2 min-[360px]:gap-3 sm:gap-4 xl:ml-0 xl:h-16">
+          <TableOfContents label={ui.toc} className="hidden sm:block" />
           <LanguageToggle locale={locale} label={ui.language} />
           <ThemeToggle labels={ui.theme} />
         </div>
       </Container>
-
-      <Container className="relative">
-        {/* On the smallest phones the tabs may run to the screen edge */}
-        <Navigation
-          items={withBlog(ui.nav)}
-          label={ui.primaryNav}
-          className="-mr-5 sm:mr-0"
-        />
-      </Container>
-      {/* Top edge of the sheet: it runs in front of the tabs behind and stops at the open one */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-px bg-line"
+      <TableOfContents
+        label={ui.toc}
+        className="absolute right-4 top-full mt-2 sm:hidden [[data-scrolled]_&>button]:bg-paper/75 [[data-scrolled]_&>button]:backdrop-blur-md"
       />
-    </header>
+    </HeaderShell>
   )
 }
 

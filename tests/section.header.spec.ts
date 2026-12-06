@@ -72,40 +72,25 @@ test.describe('Section - Header', () => {
     })
   }
 
-  test('Expected - Header to scroll away with the page', async ({ page }) => {
-    await page.goto('/about')
-    await page.mouse.wheel(0, 1200)
-
-    await expect(page.getByRole('banner')).not.toBeInViewport()
-  })
-
-  test('Expected - Open tab to merge into the sheet and the others to sit behind', async ({
+  test('Expected - Header to stay on top and turn translucent once scrolling starts', async ({
     page,
   }) => {
-    await page.goto('/work')
+    await page.goto('/about')
 
-    const nav = page.getByRole('navigation', { name: 'Primary' })
-    const tab = async (name: string) => {
-      const link = nav.getByRole('link', { name })
-      const box = (await link.boundingBox())!
-      const color = await link.evaluate(
-        (el) => getComputedStyle(el).backgroundColor
-      )
-      return { bottom: Math.round(box.y + box.height), color }
-    }
-    const main = await page
-      .locator('body')
-      .evaluate((el) => getComputedStyle(el).backgroundColor)
+    const banner = page.getByRole('banner')
+    const background = () =>
+      banner.evaluate((el) => getComputedStyle(el).backgroundColor)
 
-    const open = await tab('Work')
-    const behind = await tab('About')
+    expect(await background()).toBe('rgba(0, 0, 0, 0)')
 
-    expect(open.color).toBe(main)
-    expect(behind.color).not.toBe(main)
-    expect(behind.bottom).toBeGreaterThan(open.bottom)
+    await page.mouse.wheel(0, 1200)
+
+    await expect(banner).toBeInViewport()
+    await expect(banner).toHaveAttribute('data-scrolled', 'true')
+    await expect.poll(background).toMatch(/^rgba\(.+, 0\.75\)$/)
   })
 
-  test('Expected - Home tab to stay closed on other pages', async ({
+  test('Expected - Home link to stay unmarked on other pages', async ({
     page,
   }) => {
     await page.goto('/pt/sobre')
