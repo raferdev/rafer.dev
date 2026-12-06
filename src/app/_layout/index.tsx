@@ -8,6 +8,7 @@ import { themeInit } from '@/config/theme'
 import { fontHand, fontMono, fontSans } from '@/lib/fonts'
 import { DevTools } from '@/components/DevTools'
 import { GraphiteFilter } from '@/components/GraphiteFilter'
+import { PencilCursor } from '@/components/PencilCursor'
 
 import { ConsentBanner } from './_components/consentBanner'
 import { SiteFooter } from './_components/siteFooter'
@@ -50,6 +51,7 @@ const RootLayout = ({ locale, children }: RootLayoutProps) => {
           {...ui.consent}
         />
         <Analytics />
+        <PencilCursor />
         <DevTools />
       </body>
     </html>
