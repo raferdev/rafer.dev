@@ -493,7 +493,7 @@
     background-color: hsl(var(--pen) / 0.7);
   }
 
-  :root[data-scroll='3']::-webkit-scrollbar-thumb {
+  :root:is([data-scroll='2'], [data-scroll='3'])::-webkit-scrollbar-thumb {
     border-width: 2px 3px;
     border-radius: 3px;
     background:
@@ -507,7 +507,10 @@
     box-shadow: inset 0 0 0 1px hsl(var(--pen) / 0.45);
   }
 
-  :root[data-scroll='3']::-webkit-scrollbar-thumb:hover {
+  :root:is(
+      [data-scroll='2'],
+      [data-scroll='3']
+    )::-webkit-scrollbar-thumb:hover {
     background:
       repeating-linear-gradient(
           135deg,
@@ -517,70 +520,61 @@
         padding-box,
       hsl(var(--pen) / 0.2) padding-box;
   }
-}
 
-.reading-trace {
-  position: fixed;
-  top: 120px;
-  z-index: 10;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.reading-trace path {
-  fill: none;
-  stroke-linecap: round;
-  filter: url(#graphite);
-}
-
-.reading-trace-ghost {
-  stroke: hsl(var(--pen) / 0.12);
-  stroke-width: 1;
-  stroke-dasharray: 2 5;
-}
-
-.reading-trace-line {
-  stroke: hsl(var(--pen) / 0.75);
-  stroke-width: 1.8;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 120ms linear;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reading-trace-line {
-    transition: none;
+  :root[data-scroll='3']::-webkit-scrollbar {
+    width: 14px;
   }
-}
 
-.scroll-ruler {
-  position: fixed;
-  top: 0;
-  right: 2px;
-  bottom: 0;
-  width: 10px;
-  z-index: 60;
-  pointer-events: none;
-}
+  :root[data-scroll='3']::-webkit-scrollbar-track {
+    border-left: 1px solid hsl(var(--pen) / 0.25);
+    background:
+      repeating-linear-gradient(
+          to bottom,
+          hsl(var(--pen) / 0.55) 0 1px,
+          transparent 1px 48px
+        )
+        left / 7px 100% no-repeat,
+      repeating-linear-gradient(
+          to bottom,
+          hsl(var(--pen) / 0.3) 0 1px,
+          transparent 1px 8px
+        )
+        left / 3px 100% no-repeat;
+  }
 
-.scroll-ruler i {
-  position: absolute;
-  right: 0;
-  height: 1px;
-  background: hsl(var(--pen) / 0.3);
-}
+  :root[data-scroll='3']::-webkit-scrollbar-thumb {
+    border-width: 2px 2px 2px 5px;
+  }
 
-.scroll-ruler .minor {
-  width: 3px;
-}
+  :root[data-scroll='4']::-webkit-scrollbar {
+    width: 14px;
+  }
 
-.scroll-ruler .mid {
-  width: 6px;
-  background: hsl(var(--pen) / 0.45);
-}
+  :root[data-scroll='4']::-webkit-scrollbar-thumb {
+    min-height: 64px;
+    border: 2px solid transparent;
+    border-radius: 0;
+    background:
+      url('/scroll/tip.svg') bottom / 100% 14px no-repeat padding-box,
+      url('/scroll/eraser.svg') top / 100% 12px no-repeat padding-box,
+      linear-gradient(to right, #2c2b29 0 30%, #55524d 30% 62%, #3a3936 62%)
+        center / 100% calc(100% - 25px) no-repeat padding-box;
+    filter: drop-shadow(1px 2px 1px hsl(0 0% 0% / 0.25));
+  }
 
-.scroll-ruler .major {
-  width: 10px;
-  height: 1.5px;
-  background: hsl(var(--pen) / 0.8);
+  :root[data-scroll='4']::-webkit-scrollbar-thumb:hover {
+    background:
+      url('/scroll/tip.svg') bottom / 100% 14px no-repeat padding-box,
+      url('/scroll/eraser.svg') top / 100% 12px no-repeat padding-box,
+      linear-gradient(to right, #1f1e1c 0 30%, #6a665f 30% 62%, #34332f 62%)
+        center / 100% calc(100% - 25px) no-repeat padding-box;
+  }
+
+  :root[data-theme='dark'][data-scroll='4']::-webkit-scrollbar-thumb {
+    background:
+      url('/scroll/tip.svg') bottom / 100% 14px no-repeat padding-box,
+      url('/scroll/eraser.svg') top / 100% 12px no-repeat padding-box,
+      linear-gradient(to right, #6d6a64 0 30%, #9a968e 30% 62%, #7c7972 62%)
+        center / 100% calc(100% - 25px) no-repeat padding-box;
+  }
 }
