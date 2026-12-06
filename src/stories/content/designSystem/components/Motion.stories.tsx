@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { getContent } from '@/config/content'
 import { Annotation } from '@/components/Annotation'
 import { Sketch } from '@/components/Sketch'
+import { PortraitProof } from '@/app/_page/_home/portraitProof'
 
 /**
  * The page stays still. Ink only moves in four spots, and none of it runs
@@ -19,19 +20,12 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** Home, under the portrait: the note wanders (`.ink-wander`) and the arrow sways (`.ink-sway`). */
+/** Home, under the portrait: the little proof wanders (`.ink-wander`). */
 export const PortraitNote: Story = {
   render: () => (
-    <figure className="relative w-72 pt-12">
-      <figcaption className="relative flex justify-center pr-16">
-        <Annotation
-          lines={home.hero.aside}
-          className="ink-wander mt-10 -rotate-3"
-        />
-        <Sketch
-          name="portrait-arrow"
-          className="ink-sway absolute -top-9 right-0 h-[4.875rem] w-[6.5rem]"
-        />
+    <figure className="w-72">
+      <figcaption className="flex justify-center">
+        <PortraitProof proof={home.hero.proof} className="ink-wander" />
       </figcaption>
     </figure>
   ),

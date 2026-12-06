@@ -13,7 +13,11 @@ const home: HomeContent = {
     summary:
       'End-to-end product engineering, with a strong foundation in backend systems, architecture and production.',
     focus: ['Backend', 'System design', 'Product'],
-    aside: ['code is just a', 'consequence.'],
+    proof: {
+      steps: ['problem → model', 'model → solution'],
+      draft: 'for (let i = 0; i <',
+      conclusion: 'code is just a consequence.',
+    },
     name: legal.owner,
     cta: 'Explore my work',
     portrait:

@@ -14,7 +14,7 @@ const sketches = {
   'note-arrow': [75, 65],
   'notebook-scratch': [198, 20],
   'pencil-dash': [161, 13],
-  'portrait-arrow': [105, 78],
+  'proof-brace': [12, 52],
   'rubbing-edge': [101, 25],
   'rubbing-margin': [30, 57],
   'rubbing-signoff': [123, 18],
