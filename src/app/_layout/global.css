@@ -100,6 +100,9 @@
     @apply custom-scroll;
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
+    /* --consent-offset is the consent notice's height while it is open, so
+       focused and scrolled-to content stays clear of it */
+    scroll-padding-bottom: var(--consent-offset, 0px);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -115,6 +118,7 @@
   body {
     @apply paper text-foreground;
     text-shadow: var(--ink-ghost), var(--ink-lift);
+    padding-bottom: var(--consent-offset, 0px);
     font-feature-settings:
       'rlig' 1,
       'calt' 1;
