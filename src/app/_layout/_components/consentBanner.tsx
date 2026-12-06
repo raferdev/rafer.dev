@@ -10,6 +10,8 @@ import {
 } from '@/lib/consent'
 import { Annotation } from '@/components/Annotation'
 
+const GAP = 12
+
 type ConsentBannerProps = {
   region: string
   text: string
@@ -32,6 +34,7 @@ const ConsentBanner = ({
   const [open, setOpen] = useState(false)
   const [reopened, setReopened] = useState(false)
   const acceptRef = useRef<HTMLButtonElement>(null)
+  const bannerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     if (getConsent() === null) setOpen(true)
@@ -46,6 +49,45 @@ const ConsentBanner = ({
     if (open && reopened) acceptRef.current?.focus()
   }, [open, reopened])
 
+  // The notice floats over the page, so while it is open it reserves its own
+  // height at the end of the page and keeps keyboard focus out from under it.
+  useEffect(() => {
+    const banner = bannerRef.current
+    if (!open || !banner) return
+
+    const root = document.documentElement
+    const reserve = () => {
+      const { top } = banner.getBoundingClientRect()
+      root.style.setProperty(
+        '--consent-offset',
+        `${Math.ceil(window.innerHeight - top + GAP)}px`
+      )
+    }
+    const keepClear = (event: FocusEvent) => {
+      const target = event.target
+      if (!(target instanceof Element) || banner.contains(target)) return
+
+      const covered =
+        target.getBoundingClientRect().bottom -
+        banner.getBoundingClientRect().top +
+        GAP
+      if (covered > 0) window.scrollBy({ top: covered, behavior: 'instant' })
+    }
+
+    reserve()
+    const observer = new ResizeObserver(reserve)
+    observer.observe(banner)
+    window.addEventListener('resize', reserve)
+    document.addEventListener('focusin', keepClear)
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', reserve)
+      document.removeEventListener('focusin', keepClear)
+      root.style.removeProperty('--consent-offset')
+    }
+  }, [open])
+
   if (!open) return null
 
   const choose = (value: Consent) => {
@@ -56,6 +98,7 @@ const ConsentBanner = ({
 
   return (
     <section
+      ref={bannerRef}
       aria-label={region}
       className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-md border border-line bg-paper-card p-5 shadow-[0_8px_30px_hsl(var(--shadow)/0.12)] sm:inset-x-6 sm:bottom-6"
     >

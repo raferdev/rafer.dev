@@ -70,3 +70,45 @@ test.describe('Page - Privacy policy', () => {
     await expect(page).toHaveURL(/\/privacy$/)
   })
 })
+
+test.describe('Consent notice - Keyboard focus', () => {
+  for (const path of [
+    '/',
+    '/work',
+    '/about',
+    '/pt',
+    '/pt/trabalho',
+    '/pt/sobre',
+  ]) {
+    test(`Expected - ${path} to keep focus clear of the notice at 320px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 })
+      await page.goto(path)
+
+      const notice = page.getByRole('region', {
+        name: /Privacy choices|Preferências de privacidade/,
+      })
+      await expect(notice).toBeVisible()
+
+      const covered: string[] = []
+      for (let step = 0; step < 80; step++) {
+        await page.keyboard.press('Tab')
+        const hidden = await notice.evaluate((banner) => {
+          const focused = document.activeElement
+          if (!focused || focused === document.body) return null
+          if (banner.contains(focused)) return null
+
+          const a = focused.getBoundingClientRect()
+          const b = banner.getBoundingClientRect()
+          return a.bottom > b.top && a.top < b.bottom
+            ? (focused.textContent ?? '').trim()
+            : null
+        })
+        if (hidden !== null) covered.push(hidden)
+      }
+
+      expect(covered).toEqual([])
+    })
+  }
+})
