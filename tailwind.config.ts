@@ -41,6 +41,8 @@ module.exports = {
         paper: {
           DEFAULT: 'hsl(var(--paper) / <alpha-value>)',
           card: 'hsl(var(--paper-card) / <alpha-value>)',
+          tab: 'hsl(var(--paper-tab) / <alpha-value>)',
+          desk: 'hsl(var(--paper-desk) / <alpha-value>)',
         },
         ink: {
           DEFAULT: 'hsl(var(--ink) / <alpha-value>)',

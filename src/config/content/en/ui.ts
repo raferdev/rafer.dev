@@ -9,6 +9,7 @@ const ui: Ui = {
   },
   primaryNav: 'Primary',
   nav: [
+    { id: 'home', label: 'Home', href: paths.en.home },
     { id: 'work', label: 'Work', href: paths.en.work },
     { id: 'about', label: 'About', href: paths.en.about },
     { id: 'blog', label: 'Blog', href: paths.en.blog },

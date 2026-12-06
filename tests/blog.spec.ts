@@ -52,7 +52,7 @@ test.describe('Blog - Index', { tag: '@drafts' }, () => {
 
     await expect(
       page.getByRole('navigation', { name: 'Primary' }).getByRole('link')
-    ).toHaveText(['Work', 'About', 'Blog'])
+    ).toHaveText(['Home', 'Work', 'About', 'Blog'])
     await expect(
       page.getByRole('contentinfo').getByRole('link', { name: 'Blog' })
     ).toHaveAttribute('href', '/blog')

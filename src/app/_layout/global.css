@@ -8,6 +8,9 @@
 
     --paper: 43 19% 93%;
     --paper-card: 43 16% 96%;
+    /* Binder tabs: the ones behind the sheet, and the desk they stick up from */
+    --paper-tab: 42 15% 88%;
+    --paper-desk: 41 13% 84%;
     --ink: 0 0% 17%;
     --ink-soft: 0 0% 26%;
     --ink-subtle: 0 0% 34%;
@@ -76,6 +79,8 @@
 
     --paper: 40 6% 9%;
     --paper-card: 45 7% 12%;
+    --paper-tab: 40 6% 6.5%;
+    --paper-desk: 40 6% 4.5%;
     --ink: 38 22% 90%;
     --ink-soft: 39 13% 80%;
     --ink-subtle: 39 7% 63%;
@@ -99,7 +104,7 @@
   html {
     @apply custom-scroll;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 1.5rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -154,6 +159,15 @@
 
   :root[data-theme='dark'] .paper {
     background-blend-mode: soft-light;
+  }
+
+  /* Same grain, darker sheet: the desk behind the binder and the tabs tucked behind */
+  .paper.paper-desk {
+    background-color: hsl(var(--paper-desk));
+  }
+
+  .paper.paper-tab {
+    background-color: hsl(var(--paper-tab));
   }
 
   /* Pencil edge on the big lettering only, so long text stays crisp */
