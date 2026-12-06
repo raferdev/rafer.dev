@@ -8,7 +8,9 @@ const ui: Ui = {
     label: 'rafer.dev, Rafael Fernandes’s portfolio',
   },
   primaryNav: 'Primary',
+  toc: 'On this page',
   nav: [
+    { id: 'home', label: 'Home', href: paths.en.home },
     { id: 'work', label: 'Work', href: paths.en.work },
     { id: 'about', label: 'About', href: paths.en.about },
     { id: 'blog', label: 'Blog', href: paths.en.blog },

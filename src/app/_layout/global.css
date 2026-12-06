@@ -99,7 +99,7 @@
   html {
     @apply custom-scroll;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
     /* --consent-offset is the consent notice's height while it is open, so
        focused and scrolled-to content stays clear of it */
     scroll-padding-bottom: var(--consent-offset, 0px);

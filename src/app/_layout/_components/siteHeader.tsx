@@ -4,39 +4,45 @@ import { withBlog } from '@/lib/blog'
 import { Container } from '@/components/Container'
 
 import { Brand } from './brand'
+import { HeaderShell } from './headerShell'
 import { LanguageToggle } from './languageToggle'
 import { Navigation } from './navigation'
+import { TableOfContents } from './tableOfContents'
 import { ThemeToggle } from './themeToggle'
 
 const SiteHeader = ({ locale }: { locale: Locale }) => {
   const { ui } = getContent(locale)
 
   return (
-    <header className="paper sticky -top-[5.5rem] z-40">
+    <HeaderShell>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:font-sans focus:text-meta focus:text-paper"
       >
         {ui.skipToContent}
       </a>
-      <Container className="flex h-[5.5rem] items-center justify-between gap-3 sm:gap-6">
-        <Brand href={paths[locale].home} label={ui.brand.label} />
-        <div className="flex items-center gap-3 sm:gap-4">
+      <Container className="flex flex-wrap items-center gap-x-2 min-[360px]:gap-x-3 sm:gap-x-6 xl:grid xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+        <div className="flex h-14 items-center xl:h-16">
+          <Brand href={paths[locale].home} label={ui.brand.label} />
+        </div>
+
+        <Navigation
+          items={withBlog(ui.nav)}
+          label={ui.primaryNav}
+          className="order-last -mx-2 w-[calc(100%+1rem)] pb-2 xl:order-none xl:mx-0 xl:w-auto xl:flex-1 xl:pb-0"
+        />
+
+        <div className="ml-auto flex h-14 items-center justify-end gap-2 min-[360px]:gap-3 sm:gap-4 xl:ml-0 xl:h-16">
+          <TableOfContents label={ui.toc} className="hidden sm:block" />
           <LanguageToggle locale={locale} label={ui.language} />
           <ThemeToggle labels={ui.theme} />
         </div>
       </Container>
-
-      <div className="supports-[backdrop-filter]:bg-paper-card/85 border-b border-line bg-paper-card/95 backdrop-blur">
-        <Container className="flex h-12 items-center gap-5">
-          <Navigation
-            items={withBlog(ui.nav)}
-            label={ui.primaryNav}
-            className="min-w-0 flex-1"
-          />
-        </Container>
-      </div>
-    </header>
+      <TableOfContents
+        label={ui.toc}
+        className="absolute right-4 top-full mt-2 sm:hidden [[data-scrolled]_&>button]:bg-paper/75 [[data-scrolled]_&>button]:backdrop-blur-md"
+      />
+    </HeaderShell>
   )
 }
 

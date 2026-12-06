@@ -12,7 +12,7 @@ test.describe('i18n - Portuguese pages', () => {
     )
     await expect(
       page.getByRole('navigation', { name: 'Principal' }).getByRole('link')
-    ).toHaveText(['Trabalho', 'Sobre'])
+    ).toHaveText(['Início', 'Trabalho', 'Sobre'])
   })
 
   test('Expected - Portuguese links to stay in Portuguese', async ({

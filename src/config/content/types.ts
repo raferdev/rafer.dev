@@ -86,6 +86,7 @@ type Ui = {
   skipToContent: string
   brand: { label: string }
   primaryNav: string
+  toc: string
   nav: LinkItem[]
   language: string
   theme: { label: string; system: string; light: string; dark: string }

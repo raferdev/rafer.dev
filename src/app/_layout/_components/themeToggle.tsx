@@ -8,6 +8,7 @@ import type { SiteContent } from '@/config/content'
 import { Theme, themes } from '@/config/theme'
 import { trackable } from '@/lib/analytics'
 import { readTheme, setTheme, subscribeTheme } from '@/lib/theme'
+import { Sketch } from '@/components/Sketch'
 
 const icons: Record<Theme, typeof Sun> = {
   system: Monitor,
@@ -31,10 +32,7 @@ const ThemeToggle = ({ labels, className }: ThemeToggleProps) => {
     <div
       role="group"
       aria-label={labels.label}
-      className={cn(
-        'flex items-center gap-0.5 rounded-md border border-line p-0.5',
-        className
-      )}
+      className={cn('flex items-center gap-1.5', className)}
     >
       {themes.map((theme) => {
         const Icon = icons[theme]
@@ -49,11 +47,21 @@ const ThemeToggle = ({ labels, className }: ThemeToggleProps) => {
             onClick={() => setTheme(theme)}
             {...trackable('theme_change', { theme })}
             className={cn(
-              'grid h-6 w-6 place-items-center rounded transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pen',
-              active ? 'bg-pen-soft text-ink' : 'text-ink-subtle hover:text-pen'
+              'relative grid h-6 w-6 place-items-center rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pen',
+              active ? 'text-ink' : 'text-ink-subtle hover:text-pen'
             )}
           >
-            <Icon aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2} />
+            {active && (
+              <Sketch
+                name="hours-circle"
+                className="ink-redraw absolute -inset-1 h-8 w-8"
+              />
+            )}
+            <Icon
+              aria-hidden="true"
+              className="relative h-3.5 w-3.5"
+              strokeWidth={2}
+            />
             <span className="sr-only">{labels[theme]}</span>
           </button>
         )

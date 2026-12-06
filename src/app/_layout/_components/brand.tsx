@@ -10,7 +10,6 @@ type BrandProps = OptClassName & {
   label: string
 }
 
-// Name and avatar come from the GitHub profile (scripts/sync-github-profile.mjs).
 const Brand = ({ href, label, className }: BrandProps) => (
   <Link
     href={href}
@@ -28,19 +27,16 @@ const Brand = ({ href, label, className }: BrandProps) => (
       data-testid="github-avatar"
       className="hidden h-9 w-9 shrink-0 -rotate-3 rounded-full border-2 border-ink/80 object-cover shadow-sm min-[360px]:block sm:h-12 sm:w-12"
     />
-    <span className="relative inline-flex items-baseline gap-3 pb-3 sm:gap-5">
-      <span className="inline-block -rotate-2 font-hand text-title font-bold leading-none text-ink">
-        rafer.dev
-      </span>
+    <span className="relative inline-flex pb-3">
       <span
         data-testid="github-name"
-        className="hidden rotate-3 font-hand text-lead leading-none text-ink-subtle min-[480px]:inline-block"
+        className="inline-block -rotate-2 whitespace-nowrap font-hand text-body font-bold leading-none text-ink sm:text-lead"
       >
         {profile.name}
       </span>
       <Sketch
         name="graphite-swash"
-        className="absolute -left-0.5 bottom-0 h-3 w-[7.5rem] sm:h-4 sm:w-[9.4rem]"
+        className="absolute -left-0.5 bottom-0 h-2.5 w-[85%] sm:h-3"
       />
     </span>
   </Link>
