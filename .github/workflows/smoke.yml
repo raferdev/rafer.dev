@@ -1,0 +1,62 @@
+name: Smoke
+on:
+  workflow_call:
+    inputs:
+      site:
+        description: 'stage or production'
+        type: string
+        required: true
+      url:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      site:
+        description: 'Which deployed site to check'
+        type: choice
+        options: [stage, production]
+        default: stage
+      url:
+        description: 'Its address'
+        type: string
+        default: 'https://stage.rafer.dev'
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Smoke tests on ${{ inputs.site }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node & Pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 8.14.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+      - name: Install dependencies
+        run: pnpm i --frozen-lockfile
+      - name: Install Playwright Browsers
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Check every feature on ${{ inputs.url }}
+        env:
+          WEB_SERVER_URL: ${{ inputs.url }}
+          SITE_ENV: ${{ inputs.site }}
+          FEATURE_REPORT_TITLE: 'Smoke em ${{ inputs.url }}'
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/smoke-${{ inputs.site }}
+        run: pnpm run test.smoke
+      - name: Feature report
+        if: ${{ !cancelled() }}
+        run: cat reports/features.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: smoke-report-${{ inputs.site }}
+          path: playwright-report/
+          retention-days: 30
