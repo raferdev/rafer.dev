@@ -16,13 +16,6 @@ const footer: Footer = {
       label: 'contact@rafer.dev',
       href: links.profile.email.raferdev,
     },
-    {
-      id: 'whatsapp',
-      label: '+55 48 99654-6409',
-      href: links.profile.whatsapp,
-      external: true,
-    },
-    { id: 'cv', label: 'CV on request', href: links.profile.email.cv },
   ],
   social,
   site: [

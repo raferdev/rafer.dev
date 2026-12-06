@@ -95,7 +95,7 @@ const en: Policy = {
       id: 'links',
       title: 'Links to other sites',
       paragraphs: [
-        'Links to GitHub, LinkedIn, WhatsApp, YouTube, Instagram, chess.com and other services take you to sites with their own privacy policies.',
+        'Links to GitHub, LinkedIn, YouTube, Instagram, chess.com and other services take you to sites with their own privacy policies.',
       ],
     },
     {
@@ -193,7 +193,7 @@ const pt: Policy = {
       id: 'links',
       title: 'Links para outros sites',
       paragraphs: [
-        'Os links para GitHub, LinkedIn, WhatsApp, YouTube, Instagram, chess.com e outros serviços levam a sites com políticas de privacidade próprias.',
+        'Os links para GitHub, LinkedIn, YouTube, Instagram, chess.com e outros serviços levam a sites com políticas de privacidade próprias.',
       ],
     },
     {
