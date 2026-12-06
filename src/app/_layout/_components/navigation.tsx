@@ -48,7 +48,7 @@ const Navigation = ({ items, label, className }: NavigationProps) => {
                 aria-current={active ? 'page' : undefined}
                 {...trackable('nav_click', { section: id })}
                 className={cn(
-                  'relative block rounded-full p-1.5 outline-none transition-colors duration-200 motion-reduce:transition-none min-[360px]:px-2.5 sm:px-3.5',
+                  "relative block rounded-full p-1.5 outline-none transition-colors duration-200 before:absolute before:-inset-y-1.5 before:inset-x-0 before:content-[''] motion-reduce:transition-none min-[360px]:px-2.5 sm:px-3.5",
                   'after:invisible after:block after:h-0 after:overflow-hidden after:font-bold after:content-[attr(data-label)]',
                   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen',
                   active ? 'font-bold text-ink' : 'text-ink-soft hover:text-ink'

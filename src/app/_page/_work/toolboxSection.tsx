@@ -37,7 +37,7 @@ const ToolboxSection = ({ locale }: { locale: Locale }) => {
       data-ga-section="toolbox"
       className="overflow-x-clip"
     >
-      <Container className="pb-8 pt-16">
+      <Container className="pb-8 pt-12 md:pt-16">
         <SectionTitle
           id="toolbox-title"
           index="04"

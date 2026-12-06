@@ -59,7 +59,7 @@ const LanguageToggle = ({ locale, label, className }: LanguageToggleProps) => {
                 onClick={(event) => choose(event, target)}
                 {...trackable('language_change', { language: target })}
                 className={cn(
-                  'rounded px-1 py-0.5 transition-colors',
+                  "relative rounded px-1 py-0.5 transition-colors before:absolute before:-inset-x-1 before:-inset-y-2.5 before:content-['']",
                   current
                     ? 'font-bold text-ink'
                     : 'text-ink-subtle hover:text-pen'

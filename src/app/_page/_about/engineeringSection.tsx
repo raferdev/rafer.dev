@@ -17,7 +17,7 @@ const EngineeringSection = ({ locale }: { locale: Locale }) => {
       data-ga-section="engineering"
       className="overflow-x-clip"
     >
-      <Container className="pt-16">
+      <Container className="pt-12 md:pt-16">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <div>
             <SectionTitle

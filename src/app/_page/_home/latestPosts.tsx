@@ -22,7 +22,7 @@ const LatestPosts = ({ locale }: { locale: Locale }) => {
       aria-labelledby="latest-posts-title"
       data-ga-section="latest-posts"
     >
-      <Container className="pt-16">
+      <Container className="pt-12 md:pt-16">
         <SectionTitle
           id="latest-posts-title"
           index="02"

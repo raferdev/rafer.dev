@@ -78,7 +78,7 @@ const TableOfContents = ({ label, className }: TableOfContentsProps) => {
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="flex w-[11rem] items-center gap-1.5 rounded-md border border-line bg-transparent px-2 py-1 text-meta text-ink-soft outline-none transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen sm:w-[14rem]"
+        className="flex w-[14rem] items-center gap-1.5 rounded-md border border-line bg-transparent px-2 py-1 text-meta text-ink-soft outline-none transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen"
       >
         <ListTree aria-hidden className="size-4 shrink-0" />
         <span className="sr-only">{label}: </span>
