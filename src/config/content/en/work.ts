@@ -7,7 +7,6 @@ const work: WorkContent = {
     description:
       'Rafael Fernandes’s experience, open source contributions, projects and toolbox, from IT automation to production systems.',
   },
-  index: 'On this page',
   experience: {
     label: 'experience',
     title: 'Real products. Real problems.',
