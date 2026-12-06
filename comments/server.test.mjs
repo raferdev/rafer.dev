@@ -1,7 +1,10 @@
 // Runs the service against a fake GitHub on localhost: `node --test` in comments/.
 import assert from 'node:assert/strict'
 import { generateKeyPairSync } from 'node:crypto'
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { after, before, test } from 'node:test'
 
 const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 })
@@ -124,6 +127,13 @@ const fake = createServer(async (req, res) => {
 
 let base
 let mod
+const site = mkdtempSync(join(tmpdir(), 'site-'))
+mkdirSync(join(site, 'blog'))
+mkdirSync(join(site, 'pt', 'blog'), { recursive: true })
+for (const slug of ['hello', 'missing']) {
+  writeFileSync(join(site, 'blog', `${slug}.html`), '')
+}
+writeFileSync(join(site, 'pt', 'blog', 'so-pt.html'), '')
 
 before(async () => {
   await new Promise((r) => fake.listen(0, r))
@@ -138,6 +148,7 @@ before(async () => {
     GITHUB_CLIENT_SECRET: 'secret',
     GITHUB_APP_PRIVATE_KEY: privateKey.export({ type: 'pkcs8', format: 'pem' }),
     SESSION_SECRET: 'test-secret',
+    SITE_DIR: site,
   })
   mod = await import('./server.mjs')
   await new Promise((r) => mod.server.listen(0, r))
@@ -180,6 +191,27 @@ test('a post with no pull request has no comments', async () => {
 test('rejects slugs that are not folder names', async () => {
   const res = await fetch(`${base}/api/comments?slug=..%2F..%2Fetc`)
   assert.equal(res.status, 400)
+})
+
+test('slugs of posts the site never published never reach GitHub', async () => {
+  const before = calls.length
+  const res = await fetch(`${base}/api/comments?slug=made-up-post`)
+  assert.equal(res.status, 404)
+  assert.deepEqual(await res.json(), { error: 'post_not_found' })
+  assert.equal(calls.length, before)
+
+  const pt = await fetch(`${base}/api/comments?slug=so-pt`)
+  assert.equal(pt.status, 200)
+})
+
+test('simultaneous reads of an uncached post share one GitHub lookup', async () => {
+  writeFileSync(join(site, 'blog', 'fresh.html'), '')
+  const lookups = () =>
+    calls.filter((c) => c.url.includes('path=content%2Fblog%2Ffresh')).length
+  await Promise.all(
+    Array.from({ length: 5 }, () => fetch(`${base}/api/comments?slug=fresh`))
+  )
+  assert.equal(lookups(), 1)
 })
 
 test('posting needs a session and the site origin', async () => {
@@ -339,4 +371,24 @@ test('authors can delete their own comment', async () => {
     list.comments.map((c) => c.id),
     [1]
   )
+})
+
+test('a visitor can post a few comments, then has to wait', async () => {
+  const post = () =>
+    fetch(`${base}/api/comments`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: 'https://rafer.dev',
+        Cookie: sessionCookie(),
+      },
+      body: JSON.stringify({ slug: 'hello', body: 'de novo' }),
+    })
+  const statuses = []
+  for (let i = 0; i < 5; i += 1) statuses.push((await post()).status)
+  assert.deepEqual(statuses, [201, 201, 201, 201, 429])
+  const limited = await post()
+  assert.equal(limited.status, 429)
+  assert.deepEqual(await limited.json(), { error: 'rate_limited' })
+  assert.ok(Number(limited.headers.get('retry-after')) > 0)
 })

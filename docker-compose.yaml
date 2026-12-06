@@ -24,6 +24,10 @@ services:
     env_file:
       - path: ${SITE_ROOT:-/srv/rafer.dev}/comments.env
         required: false
+    environment:
+      SITE_DIR: /site
+    volumes:
+      - ${SITE_ROOT:-/srv/rafer.dev}/out:/site:ro
     mem_limit: '128m'
     read_only: true
     logging:
@@ -41,6 +45,10 @@ services:
     env_file:
       - path: ${STAGE_ROOT:-/srv/stage.rafer.dev}/comments.env
         required: false
+    environment:
+      SITE_DIR: /site
+    volumes:
+      - ${STAGE_ROOT:-/srv/stage.rafer.dev}/out:/site:ro
     mem_limit: '128m'
     read_only: true
     logging:
