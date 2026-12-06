@@ -187,6 +187,50 @@ const startTrail = (held: boolean) => {
   }
 }
 
+const CLICKABLE = 'a[href], button, summary, label, select, [role="button"]'
+const ERASABLE =
+  '[data-ga-event="theme_change"], [data-ga-event="language_change"]'
+
+const startWriting = () => {
+  const root = document.documentElement
+  const pencil = document.createElement('div')
+  pencil.setAttribute('aria-hidden', 'true')
+  pencil.className = 'pencil-writer'
+  pencil.appendChild(document.createElement('span'))
+  document.body.appendChild(pencil)
+
+  const place = (x: number, y: number) => {
+    pencil.style.transform = `translate(${x - 3}px, ${y - 29}px)`
+  }
+
+  const onMove = (event: PointerEvent) => {
+    if (event.pointerType !== 'mouse') return
+    place(event.clientX, event.clientY)
+  }
+
+  const onOver = (event: PointerEvent) => {
+    if (event.pointerType !== 'mouse') return
+    const target = (event.target as Element | null)?.closest(CLICKABLE)
+    const writing = !!target && !target.matches(ERASABLE)
+    place(event.clientX, event.clientY)
+    root.classList.toggle('pencil-writing', writing)
+  }
+
+  const onLeave = () => root.classList.remove('pencil-writing')
+
+  window.addEventListener('pointermove', onMove, { passive: true })
+  window.addEventListener('pointerover', onOver, { passive: true })
+  root.addEventListener('pointerleave', onLeave)
+
+  return () => {
+    window.removeEventListener('pointermove', onMove)
+    window.removeEventListener('pointerover', onOver)
+    root.removeEventListener('pointerleave', onLeave)
+    root.classList.remove('pencil-writing')
+    pencil.remove()
+  }
+}
+
 const PencilCursor = () => {
   useEffect(() => {
     const root = document.documentElement
@@ -205,6 +249,14 @@ const PencilCursor = () => {
       root.setAttribute('data-cursor', mode)
       if ((mode === '3' || mode === '4') && !still.matches)
         stop = startTrail(mode === '4')
+      if (mode === '4' && !still.matches) {
+        const trail = stop
+        const writing = startWriting()
+        stop = () => {
+          trail?.()
+          writing()
+        }
+      }
     }
 
     sync()
