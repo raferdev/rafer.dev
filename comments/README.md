@@ -24,6 +24,18 @@ and their comment is posted on that pull request under their own account.
 | POST   | `/api/auth/logout`   | Clears the session                                    |
 | GET    | `/api/health`        | Liveness                                              |
 
+## Limits
+
+- Only slugs with a published page (`SITE_DIR/blog/<slug>.html` or
+  `SITE_DIR/pt/blog/<slug>.html`) reach GitHub; others answer 404
+  `post_not_found`. docker-compose mounts each site's `out/` there.
+- Each visitor can post 5 comments and make 20 edits or deletes every 10
+  minutes (429 `rate_limited` with `Retry-After`).
+- GitHub calls give up after 8 seconds; caches hold at most 200 posts.
+- nginx limits `/api` per visitor IP (read from Cloudflare's
+  `CF-Connecting-IP`): 5 requests/s (burst 20), 6 writes/min (burst 5), 10
+  sign-ins/min (burst 5), 10 open connections.
+
 ## One-time setup
 
 1. Create a GitHub App at <https://github.com/settings/apps/new>:

@@ -157,6 +157,19 @@ test.describe('Smoke', { tag: '@smoke' }, () => {
     })
 
     test(
+      'comments for a post the site never published stay off GitHub',
+      feature('comments'),
+      async ({ request }) => {
+        const response = await request.get(
+          '/api/comments?slug=no-such-post-smoke'
+        )
+
+        expect(response.status()).toBe(404)
+        expect(await response.json()).toEqual({ error: 'post_not_found' })
+      }
+    )
+
+    test(
       'security headers are sent',
       feature('server'),
       async ({ request }) => {
