@@ -37,11 +37,12 @@ const SiteHeader = ({ locale }: { locale: Locale }) => {
           <LanguageToggle locale={locale} label={ui.language} />
           <ThemeToggle labels={ui.theme} />
         </div>
+
+        <TableOfContents
+          label={ui.toc}
+          className="order-last w-full pb-3 sm:hidden [&>button]:w-full [&>div]:left-0 [&_ol]:w-full"
+        />
       </Container>
-      <TableOfContents
-        label={ui.toc}
-        className="absolute inset-x-5 top-full mt-2 sm:hidden [&>button]:w-full [&>div]:left-0 [&_ol]:w-full [[data-scrolled]_&>button]:bg-paper/75 [[data-scrolled]_&>button]:backdrop-blur-md"
-      />
     </HeaderShell>
   )
 }

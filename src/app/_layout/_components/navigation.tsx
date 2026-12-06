@@ -36,7 +36,7 @@ const Navigation = ({ items, label, className }: NavigationProps) => {
         className
       )}
     >
-      <ul className="-ml-1.5 flex items-center gap-0.5 whitespace-nowrap py-1 pr-2 font-sans text-body min-[360px]:-ml-2.5 min-[360px]:gap-1 sm:-ml-3.5 sm:gap-2 xl:mx-auto xl:p-0">
+      <ul className="mx-auto flex items-center gap-0.5 whitespace-nowrap px-2 py-1 font-sans text-body min-[360px]:gap-1 sm:gap-2 xl:p-0">
         {items.map(({ id, label, href }) => {
           const active = isActive(pathname, href)
 
