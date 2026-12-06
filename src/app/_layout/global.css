@@ -421,9 +421,15 @@
   }
 
   :root[data-cursor='2']
-    :is([data-ga-event='theme_change'], [data-ga-event='language_change']),
+    :is(a[href], button):is(
+      [data-ga-event='theme_change'],
+      [data-ga-event='language_change']
+    ),
   :root[data-cursor='2']
-    :is([data-ga-event='theme_change'], [data-ga-event='language_change'])
+    :is(a[href], button):is(
+      [data-ga-event='theme_change'],
+      [data-ga-event='language_change']
+    )
     * {
     cursor:
       url('/cursors/eraser.svg') 3 29,
