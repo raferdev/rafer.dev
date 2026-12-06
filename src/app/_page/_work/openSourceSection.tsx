@@ -10,6 +10,7 @@ import { Contribution, getContent, Ui } from '@/config/content'
 import { Locale } from '@/config/i18n'
 import { trackable } from '@/lib/analytics'
 import { Container } from '@/components/Container'
+import { PencilUnderline } from '@/components/PencilUnderline'
 import { Sketch } from '@/components/Sketch'
 
 import { SectionHeader } from '../_shared/sectionHeader'
@@ -74,9 +75,9 @@ const ContributionItem = ({ item, ui }: ContributionItemProps) => (
               content_type: 'contribution',
               content_id: link.id,
             })}
-            className="inline-flex items-center gap-1 text-pen decoration-ink-subtle decoration-1 underline-offset-[6px] hover:underline"
+            className="pencil-trigger inline-flex items-center gap-1 text-pen"
           >
-            {link.label}
+            <PencilUnderline text={link.label} />
             <ArrowUpRight aria-hidden="true" size={16} strokeWidth={1.75} />
             <NewTab text={ui.newTab} />
           </a>

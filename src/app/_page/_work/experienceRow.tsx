@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react'
 
 import type { Experience } from '@/config/content'
 import { trackable } from '@/lib/analytics'
+import { PencilUnderline } from '@/components/PencilUnderline'
 import { Sketch } from '@/components/Sketch'
 
 import { StackColumn } from '../_shared/stackColumn'
@@ -49,9 +50,9 @@ const ExperienceRow = ({ item, stackLabel, newTab }: ExperienceRowProps) => (
                   content_type: 'profile',
                   content_id: link.id,
                 })}
-                className="inline-flex items-center gap-1 text-pen decoration-ink-subtle decoration-1 underline-offset-[6px] hover:underline"
+                className="pencil-trigger inline-flex items-center gap-1 text-pen"
               >
-                {link.label}
+                <PencilUnderline text={link.label} />
                 <ArrowUpRight aria-hidden="true" size={16} strokeWidth={1.75} />
                 <span className="sr-only"> {newTab}</span>
               </a>
