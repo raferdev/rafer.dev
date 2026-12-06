@@ -12,7 +12,7 @@ const SubTitle = ({
   return (
     <Comp
       className={cn(
-        '!border-0 !font-sans !text-lg !font-normal !text-neutral-700 drop-shadow-lg md:!text-xl',
+        '!m-0 !border-0 !font-sans !text-lead !font-normal !text-ink-soft',
         className
       )}
       {...props}

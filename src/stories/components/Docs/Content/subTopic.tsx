@@ -12,7 +12,7 @@ const SubTopic = ({
   return (
     <Comp
       className={cn(
-        '!m-0 !ml-2 !font-sans !text-lg !font-normal !text-neutral-800',
+        '!m-0 !ml-2 !border-0 !font-sans !text-lead !font-bold !text-ink',
         className
       )}
       {...props}

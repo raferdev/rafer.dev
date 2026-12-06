@@ -11,10 +11,7 @@ const MainContent = ({
 
   return (
     <Comp
-      className={cn(
-        '!font-sans !text-lg  !font-bold !text-stone-900',
-        className
-      )}
+      className={cn('!font-sans !text-body !font-bold !text-ink', className)}
       {...props}
     />
   )

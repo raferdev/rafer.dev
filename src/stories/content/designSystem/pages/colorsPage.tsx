@@ -1,95 +1,177 @@
-import { ColorItem, ColorPalette } from '@storybook/blocks'
+import { useEffect, useState } from 'react'
+import { Docs } from '@/stories/components/Docs'
 
-const ColorsThemePage = () => (
-  <div className="rounded-md !border-2 !bg-white !p-4 [&>div]:!font-sans ">
-    <ColorPalette>
-      <ColorItem
-        title="Gray Scale"
-        subtitle="White theme"
-        colors={{
-          white: 'hsl(0 0% 100%)',
-          'platium-100': 'hsl(20 6% 90%)',
-          'neutral-200': 'hsl(0 0% 86%)',
-          'gray-400': 'hsl(218 11% 65%)',
-          'zinc-400': 'hsl(240 5% 65%)',
-          'slate-500': 'hsl(215 16% 47%)',
-          'slate-600': 'hsl(215 19% 35%)',
-          'gunmetal-700': 'hsl(215.4 16.3% 21.9%)',
-          'neutral-800': 'hsl(0 0% 17%)',
-          'gray-900': 'hsl(221 39% 11%)',
-          'stone-900': 'hsl(24 10% 10%)',
-          'night-950': 'hsl(0, 8%, 5%)',
-          'neutral-950': 'hsl(0 0% 4%)',
-        }}
-      />
-      <ColorItem
-        title="Foreground"
-        subtitle="Text color"
-        colors={{
-          'night-950': 'hsl(0, 8%, 5%)',
-          'gunmetal-700': 'hsl(215.4 16.3% 21.9%)',
-        }}
-      />
-      <ColorItem
-        title="Primary"
-        subtitle="Primary, Muted and Foreground"
-        colors={{
-          'platium-100': 'hsl(20 6% 90%)',
-          'Anti-flash white': '#F1F5F9',
-          'Night#2': '#0A0A0A',
-        }}
-      />
-      <ColorItem
-        title="Secondary"
-        subtitle="Secondary colors"
-        colors={{
-          'gray-500': 'hsl(20 6% 50%)',
-          'blue-600': 'hsl(202 94% 37%)',
-          'neutral-200': 'hsl(0 0% 86%)',
-        }}
-      />
-      <ColorItem
-        title="Accent"
-        subtitle="Accent colors"
-        colors={{
-          'blue-400': 'hsl(187 92% 69%)',
-          'blue-800': 'hsl(222.2 47.4% 11.2%)',
-        }}
-      />
-      <ColorItem
-        title="Red Scale"
-        subtitle="White theme"
-        colors={{
-          'red-300': 'hsl(0 91% 71%)',
-          'rose-200': 'hsl(340 100% 84%)',
-        }}
-      />
-      <ColorItem
-        title="Green"
-        subtitle="White theme"
-        colors={{
-          'green-300': 'hsl(92 42% 73%)',
-        }}
-      />
-      <ColorItem
-        title="Yellow"
-        subtitle="White theme"
-        colors={{
-          'yellow-200': 'hsl(60 100% 75%)',
-        }}
-      />
-      <ColorItem
-        title="Blue Scale"
-        subtitle="White theme"
-        colors={{
-          'amethyst-400': 'hsl(278, 52%, 68%)',
-          'blue-700': 'hsl(200 98% 39%)',
-          'celestial-500': 'hsl(203 89% 53%)',
-          'ice-300': 'hsl(176 100% 74%)',
-        }}
-      />
-    </ColorPalette>
-  </div>
+const { Header, Content } = Docs
+
+type Token = { name: string; utility: string; use: string }
+
+// The "Folha viva" palette from global.css. Values are read live, so they follow the Theme toolbar.
+const groups: { title: string; tokens: Token[] }[] = [
+  {
+    title: 'Paper',
+    tokens: [
+      {
+        name: '--paper',
+        utility: 'bg-paper',
+        use: 'The sheet: page background',
+      },
+      {
+        name: '--paper-card',
+        utility: 'bg-paper-card',
+        use: 'Cards, inputs, inline code',
+      },
+      {
+        name: '--line',
+        utility: 'border-line',
+        use: 'Rules, borders, dashed dividers',
+      },
+    ],
+  },
+  {
+    title: 'Ink',
+    tokens: [
+      { name: '--ink', utility: 'text-ink', use: 'Headings and strong text' },
+      { name: '--ink-soft', utility: 'text-ink-soft', use: 'Running text' },
+      {
+        name: '--ink-subtle',
+        utility: 'text-ink-subtle',
+        use: 'Labels, dates, hints',
+      },
+      {
+        name: '--pen',
+        utility: 'text-pen',
+        use: 'Links, focus rings, selection',
+      },
+      {
+        name: '--signal',
+        utility: 'text-signal',
+        use: 'The "now" dot and live status',
+      },
+    ],
+  },
+]
+
+const shadows = [
+  { name: '--ink-ghost', use: 'Faint offset copy left on the paper' },
+  { name: '--ink-lift', use: 'Soft shadow under all text' },
+  { name: '--ink-lift-high', use: 'Lifted ink on hover (.ink-lift)' },
+]
+
+const tokenNames = [
+  ...groups.flatMap((group) => group.tokens.map((token) => token.name)),
+  ...shadows.map((shadow) => shadow.name),
+]
+
+const useTokenValues = (names: string[]) => {
+  const [values, setValues] = useState<Record<string, string>>({})
+
+  useEffect(() => {
+    const read = () => {
+      const style = getComputedStyle(document.documentElement)
+      setValues(
+        Object.fromEntries(
+          names.map((name) => [name, style.getPropertyValue(name).trim()])
+        )
+      )
+    }
+    read()
+    const observer = new MutationObserver(read)
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    })
+    return () => observer.disconnect()
+  }, [names])
+
+  return values
+}
+
+const Swatch = ({ token, value }: { token: Token; value?: string }) => (
+  <li className="!m-0 flex items-center gap-4">
+    <span
+      className="h-14 w-14 shrink-0 rounded-md border border-line shadow-sm"
+      style={{ backgroundColor: `hsl(var(${token.name}))` }}
+    />
+    <span className="flex min-w-0 flex-col">
+      <span className="font-mono text-meta font-bold text-ink">
+        {token.utility}
+      </span>
+      <span className="font-sans text-meta text-ink-subtle">{token.use}</span>
+      <span className="font-mono text-[0.75rem] text-ink-subtle">
+        {token.name}: {value ? `hsl(${value})` : '…'}
+      </span>
+    </span>
+  </li>
 )
+
+const ColorsThemePage = () => {
+  const values = useTokenValues(tokenNames)
+
+  return (
+    <div className="sb-unstyled flex flex-col gap-14">
+      <div className="flex flex-col gap-3">
+        <Header.Title>Colors</Header.Title>
+        <Header.SubTitle>
+          Graphite ink on warm paper. Switch the Theme toolbar to see the dark
+          sheet; every value here is read from the page.
+        </Header.SubTitle>
+      </div>
+
+      {groups.map((group) => (
+        <section key={group.title} className="flex flex-col gap-6">
+          <Content.Topic>{group.title}</Content.Topic>
+          <ul className="!m-0 grid !list-none gap-6 !p-0 md:grid-cols-2">
+            {group.tokens.map((token) => (
+              <Swatch
+                key={token.name}
+                token={token}
+                value={values[token.name]}
+              />
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <section className="flex flex-col gap-6">
+        <Content.Topic>Texture and shadow</Content.Topic>
+        <Content.Paragraph>
+          The sheet is <code className="font-mono text-meta">.paper</code>: the
+          paper color plus two seamless grain tiles (fine grain and soft
+          clouding). Text floats on it with the shadows below.
+        </Content.Paragraph>
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="flex h-40 items-end rounded-md border border-line bg-paper p-4">
+            <span className="font-sans text-meta text-ink-subtle">
+              bg-paper, flat
+            </span>
+          </div>
+          <div className="paper flex h-40 items-end rounded-md border border-line p-4">
+            <span className="font-sans text-meta text-ink-subtle">
+              .paper, with grain
+            </span>
+          </div>
+        </div>
+        <ul className="!m-0 grid !list-none gap-6 !p-0 md:grid-cols-3">
+          {shadows.map((shadow) => (
+            <li key={shadow.name} className="!m-0 flex flex-col gap-1">
+              <span
+                className="font-hand text-title font-bold text-ink"
+                style={{ textShadow: `var(${shadow.name})` }}
+              >
+                ink
+              </span>
+              <span className="font-mono text-meta font-bold text-ink">
+                {shadow.name}
+              </span>
+              <span className="font-sans text-meta text-ink-subtle">
+                {shadow.use}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  )
+}
 
 export { ColorsThemePage }

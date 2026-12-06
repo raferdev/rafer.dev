@@ -12,7 +12,7 @@ const Topic = ({
   return (
     <Comp
       className={cn(
-        '!m-0 !font-sans !text-lg !font-normal !text-neutral-800 md:!text-xl',
+        '!m-0 !w-fit !-rotate-[0.5deg] !border-0 !font-hand !text-title !font-bold !text-ink',
         className
       )}
       {...props}

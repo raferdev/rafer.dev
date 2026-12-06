@@ -1,0 +1,20 @@
+/* Let the paper body show through Storybook's own docs and canvas wrappers. */
+#storybook-root,
+#storybook-docs,
+.sbdocs.sbdocs-wrapper,
+.sbdocs .docs-story {
+  background: transparent !important;
+}
+
+.sbdocs.sbdocs-wrapper,
+.sbdocs.sbdocs-content {
+  color: hsl(var(--ink));
+  font-family: var(--font-sans);
+}
+
+/* Story frames in docs: a lighter card of the same paper. */
+.sbdocs .docblock-argstable,
+.sbdocs .sb-unstyled + div,
+.sbdocs .docs-story {
+  border-color: hsl(var(--line)) !important;
+}

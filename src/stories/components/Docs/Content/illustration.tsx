@@ -11,10 +11,7 @@ const IllustrationContent = ({
 
   return (
     <Comp
-      className={cn(
-        '!font-sans !text-lg  !font-bold !text-stone-900',
-        className
-      )}
+      className={cn('!font-hand !text-lead !font-bold !text-ink', className)}
       {...props}
     />
   )

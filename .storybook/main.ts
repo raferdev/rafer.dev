@@ -38,19 +38,26 @@ const config: StorybookConfig = {
     '@storybook/addon-mdx-gfm',
   ],
 
-  previewHead: (head) => `
-  ${head}
+  // Storybook's own analytics, only when the deploy provides them.
+  previewHead: (head) =>
+    process.env.GA_STORYBOOK_SRC
+      ? `${head}
   <script async src="${process.env.GA_STORYBOOK_SRC}"></script>
-    <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', '${process.env.GA_STORYBOOK_ID}');
-  </script>
-  
-  `,
-  staticDirs: ['public'],
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '${process.env.GA_STORYBOOK_ID}');
+  </script>`
+      : head,
+  // Site components validate the site's GA settings (src/config/env.ts). Storybook has
+  // its own analytics above, so the site's stay empty here.
+  env: (config) => ({
+    ...config,
+    NEXT_PUBLIC_GA_SRC: '',
+    NEXT_PUBLIC_GA_TAG_ID: '',
+  }),
+  staticDirs: ['public', { from: '../public/brand', to: '/brand' }],
   core: {
     disableWhatsNewNotifications: true,
     disableTelemetry: true,
