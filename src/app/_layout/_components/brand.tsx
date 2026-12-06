@@ -30,7 +30,7 @@ const Brand = ({ href, label, className }: BrandProps) => (
     <span className="relative inline-flex pb-3">
       <span
         data-testid="brand-name"
-        className="inline-block -rotate-2 whitespace-nowrap font-hand text-body font-bold leading-none text-ink sm:text-lead"
+        className="inline-block -rotate-2 whitespace-nowrap font-hand text-lead font-bold leading-none text-ink sm:text-title"
       >
         rafer.dev
       </span>
