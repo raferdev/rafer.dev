@@ -8,7 +8,7 @@ import { cn } from '@/utils/cn'
 import type { LinkItem } from '@/config/content'
 import { paths } from '@/config/i18n'
 import { trackable } from '@/lib/analytics'
-import { Sketch } from '@/components/Sketch'
+import { PencilCircle } from '@/components/PencilCircle'
 
 type NavigationProps = OptClassName & {
   items: LinkItem[]
@@ -51,15 +51,15 @@ const Navigation = ({ items, label, className }: NavigationProps) => {
                   'relative block rounded-full p-1.5 outline-none transition-colors duration-200 motion-reduce:transition-none min-[360px]:px-2.5 sm:px-3.5',
                   'after:invisible after:block after:h-0 after:overflow-hidden after:font-bold after:content-[attr(data-label)]',
                   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen',
-                  active ? 'font-bold text-ink' : 'text-ink-soft hover:text-ink'
+                  active
+                    ? 'font-bold text-ink'
+                    : 'pencil-trigger text-ink-soft hover:text-ink'
                 )}
               >
-                {active && (
-                  <Sketch
-                    name="circled-note"
-                    className="ink-redraw absolute -inset-x-1.5 -inset-y-0.5 h-[calc(100%+0.25rem)] w-[calc(100%+0.75rem)]"
-                  />
-                )}
+                <PencilCircle
+                  drawn={active}
+                  className="absolute -inset-x-1.5 -inset-y-0.5 h-[calc(100%+0.25rem)] w-[calc(100%+0.75rem)]"
+                />
                 <span className="relative">{label}</span>
               </Link>
             </li>
