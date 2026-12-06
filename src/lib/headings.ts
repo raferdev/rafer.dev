@@ -18,12 +18,21 @@ const slugger = () => {
   }
 }
 
+const withoutTags = (text: string) => {
+  let result = ''
+  let inTag = false
+  for (const char of text) {
+    if (char === '<') inTag = true
+    else if (char === '>') inTag = false
+    else if (!inTag) result += char
+  }
+  return result
+}
+
 const plainText = (markdown: string) =>
-  markdown
+  withoutTags(markdown)
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/[`*_~]/g, '')
-    .replace(/<[^>]*>/g, '')
-    .replace(/[<>]/g, '')
     .trim()
 
 const readHeadings = (markdown: string): Heading[] => {
