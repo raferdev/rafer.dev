@@ -538,8 +538,8 @@ const handle = async (req, res) => {
     const code = known
       ? err.message
       : timedOut
-      ? 'github_timeout'
-      : 'internal_error'
+        ? 'github_timeout'
+        : 'internal_error'
     if (!res.headersSent) send(res, status, { error: code }, headers)
   }
 }
