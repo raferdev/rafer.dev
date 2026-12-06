@@ -187,6 +187,7 @@ type BlogContent = {
     draft: string
     empty: string
     all: string
+    contents: string
     feed: string
   }
   comments: CommentsCopy

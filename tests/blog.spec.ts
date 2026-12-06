@@ -169,6 +169,28 @@ test.describe('Blog - Post', { tag: '@drafts' }, () => {
     await expect(toggle).toContainText('Passos')
   })
 
+  test('Expected - The post to open with its own contents', async ({
+    page,
+  }) => {
+    await page.goto(POST.pt)
+
+    const contents = page
+      .getByRole('article')
+      .getByRole('navigation', { name: 'Sumário' })
+    await expect(contents.getByRole('link')).toHaveText([
+      'Por que um exemplo',
+      'Uma lista',
+      'Passos',
+      'Um pouco de código',
+    ])
+
+    await contents.getByRole('link', { name: 'Um pouco de código' }).click()
+    await expect(page).toHaveURL(/#um-pouco-de-codigo$/)
+    await expect(
+      page.getByRole('heading', { level: 2, name: 'Um pouco de código' })
+    ).toBeInViewport()
+  })
+
   test('Expected - All posts to lead back to the index', async ({ page }) => {
     await page.goto(POST.en)
 

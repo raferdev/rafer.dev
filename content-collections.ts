@@ -3,6 +3,8 @@ import { compileMDX } from '@content-collections/mdx'
 import rehypeShiki from '@shikijs/rehype'
 import { z } from 'zod'
 
+import { readHeadings } from './src/lib/headings'
+
 const LOCALES = ['en', 'pt'] as const
 const WORDS_PER_MINUTE = 200
 
@@ -61,6 +63,7 @@ const posts = defineCollection({
       draft: document.draft,
       slug: directory,
       locale,
+      headings: readHeadings(document.content),
       readingTime: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
       body,
     }

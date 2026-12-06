@@ -13,6 +13,7 @@ import { SectionLabel } from '@/components/SectionLabel'
 
 import { Comments } from './comments'
 import { mdxComponents } from './mdxComponents'
+import { PostContents } from './postContents'
 import { PostMeta, PostTags } from './postMeta'
 
 type PostProps = { locale: Locale; slug: string }
@@ -70,6 +71,8 @@ const PostPage = ({ locale, slug }: PostProps) => {
             <PostMeta locale={locale} post={post} />
             <PostTags tags={post.tags} />
           </header>
+
+          <PostContents label={blog.labels.contents} headings={post.headings} />
 
           <div className="notebook-prose mt-10">
             <MDXContent code={post.body} components={mdxComponents(locale)} />

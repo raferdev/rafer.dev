@@ -8,6 +8,7 @@ import NextLink from 'next/link'
 
 import { getContent } from '@/config/content'
 import { Locale } from '@/config/i18n'
+import { slugger } from '@/lib/headings'
 
 const isExternal = (href = '') => /^https?:\/\//.test(href)
 
@@ -21,14 +22,6 @@ const textOf = (node: ReactNode): string =>
       return ''
     })
     .join('')
-
-const slugify = (text: string) =>
-  text
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '') || 'section'
 
 const mdxComponents = (locale: Locale) => {
   const { newTab } = getContent(locale).ui
@@ -62,13 +55,8 @@ const mdxComponents = (locale: Locale) => {
     )
   }
 
-  const taken = new Map<string, number>()
-  const headingId = (children: ReactNode) => {
-    const base = slugify(textOf(children))
-    const count = taken.get(base) ?? 0
-    taken.set(base, count + 1)
-    return count ? `${base}-${count + 1}` : base
-  }
+  const slug = slugger()
+  const headingId = (children: ReactNode) => slug(textOf(children))
 
   const H2 = ({ id, children, ...props }: ComponentPropsWithoutRef<'h2'>) => (
     <h2 id={id ?? headingId(children)} {...props}>
