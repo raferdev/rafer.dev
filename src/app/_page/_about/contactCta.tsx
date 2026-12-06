@@ -9,7 +9,7 @@ const ContactCta = ({ locale }: { locale: Locale }) => {
 
   return (
     <section aria-labelledby="contact-cta-title">
-      <Container className="flex flex-wrap items-center gap-x-16 gap-y-6 pb-4 pt-16">
+      <Container className="flex flex-wrap items-center gap-x-16 gap-y-6 pb-4 pt-12 md:pt-16">
         <h2
           id="contact-cta-title"
           className="w-fit -rotate-1 font-hand text-title font-bold text-ink"
@@ -19,7 +19,7 @@ const ContactCta = ({ locale }: { locale: Locale }) => {
         <a
           href="#contact"
           {...trackable('nav_click', { section: 'contact' })}
-          className="group relative -ml-5 inline-flex h-[4.875rem] w-[16.75rem] items-center justify-center rounded-full font-sans text-body font-bold text-pen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen"
+          className="group relative -ml-3 inline-flex h-[4.875rem] w-[16.75rem] items-center justify-center rounded-full font-sans text-body font-bold text-pen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen sm:-ml-5"
         >
           <Sketch
             name="circled-note"

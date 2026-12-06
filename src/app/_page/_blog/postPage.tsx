@@ -45,7 +45,7 @@ const PostPage = ({ locale, slug }: PostProps) => {
   return (
     <main id="main">
       <JsonLd data={blogPostingLd(post)} />
-      <Container className="py-14 md:py-20">
+      <Container className="pb-10 pt-14 md:py-20">
         <article
           aria-labelledby="post-title"
           data-ga-section="post"
