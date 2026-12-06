@@ -1,13 +1,33 @@
 set -euo pipefail
 
-SITE_ROOT="${SITE_ROOT:-/srv/rafer.dev}"
+# TARGET picks the site: production (rafer.dev) or stage (stage.rafer.dev).
+# Both are served by the same nginx container; each has its own web root and
+# its own comments container.
+TARGET="${TARGET:-production}"
+PROD_ROOT="${PROD_ROOT:-/srv/rafer.dev}"
+STAGE_ROOT="${STAGE_ROOT:-/srv/stage.rafer.dev}"
 NGINX_CHANGED="${NGINX_CHANGED:-false}"
+
+case "$TARGET" in
+  production)
+    SITE_ROOT=$PROD_ROOT HOST=rafer.dev COMMENTS_SERVICE=comments ;;
+  stage)
+    SITE_ROOT=$STAGE_ROOT HOST=stage.rafer.dev COMMENTS_SERVICE=comments-stage
+    # nginx is shared with production, so only the production deploy, after
+    # its approval, may rebuild or restart it.
+    NGINX_CHANGED=false ;;
+  *)
+    echo "unknown TARGET '$TARGET' (production or stage)" >&2
+    exit 1 ;;
+esac
 
 log() { printf '\n==> %s\n' "$*"; }
 
-# docker compose reads SITE_ROOT from this file, so the path is defined once.
-printf 'SITE_ROOT=%s\n' "$SITE_ROOT" > .env
+# docker compose reads both roots from this file, so each path is defined once.
+printf 'SITE_ROOT=%s\nSTAGE_ROOT=%s\n' "$PROD_ROOT" "$STAGE_ROOT" > .env
 compose() { sudo docker compose -f docker-compose.yaml "$@"; }
+
+log "deploying $TARGET ($HOST) to $SITE_ROOT"
 
 # --- refuse to publish a broken build ---------------------------------------
 # Without this, a failed download would rsync --delete the live site away.
@@ -45,7 +65,8 @@ fi
 
 # --- comments service: env file from the workflow secrets ------------------
 COMMENTS_ENV_FILE="$SITE_ROOT/comments.env"
-SERVICES=(ngnix)
+SERVICES=()
+[ "$TARGET" = production ] && SERVICES+=(ngnix)
 if [ -n "${COMMENTS_CLIENT_SECRET:-}" ]; then
   log "writing comments env and building the comments service"
   # $SITE_ROOT is root-owned, so build the file in a private temp file and
@@ -59,20 +80,24 @@ if [ -n "${COMMENTS_CLIENT_SECRET:-}" ]; then
     # One line: docker env files can't hold the PEM's newlines.
     printf 'GITHUB_APP_PRIVATE_KEY=%s\n' "$(printf '%s' "$COMMENTS_PRIVATE_KEY" | awk 'BEGIN{ORS="\\n"} {print}')"
     printf 'SESSION_SECRET=%s\n' "$COMMENTS_SESSION_SECRET"
+    # Sign-in callbacks, cookies and the Origin check all use this address.
+    printf 'PUBLIC_URL=https://%s\n' "$HOST"
   } > "$tmp_env"
   sudo install -m 600 -o root -g root "$tmp_env" "$COMMENTS_ENV_FILE"
   rm -f "$tmp_env"
-  printf 'COMMENTS_ENV_FILE=%s\n' "$COMMENTS_ENV_FILE" >> .env
-  compose build comments
-  SERVICES+=(comments)
+  compose build "$COMMENTS_SERVICE"
+  SERVICES+=("$COMMENTS_SERVICE")
 else
   log "comments secrets not set - skipping the comments service"
 fi
 
 # Idempotent: starts nginx if it is down, recreates it only if the image or
 # compose config changed, and does nothing at all on a content-only deploy.
-log "ensuring ${SERVICES[*]} up"
-compose up -d "${SERVICES[@]}"
+if [ ${#SERVICES[@]} -gt 0 ]; then
+  log "ensuring ${SERVICES[*]} up"
+  # --no-deps: bringing up a stage service must never touch production's.
+  compose up -d --no-deps "${SERVICES[@]}"
+fi
 
 if [ "$NGINX_CHANGED" = "true" ]; then
   log "reclaiming disk from the previous image"
@@ -82,8 +107,8 @@ fi
 # --- prove it actually serves ------------------------------------------------
 log "health check"
 for attempt in 1 2 3 4 5; do
-  if curl -fsS -m 5 -H 'Host: rafer.dev' http://127.0.0.1/ -o /dev/null; then
-    echo "rafer.dev is up (attempt $attempt)"
+  if curl -fsS -m 5 -H "Host: $HOST" http://127.0.0.1/ -o /dev/null; then
+    echo "$HOST is up (attempt $attempt)"
     exit 0
   fi
   sleep 2

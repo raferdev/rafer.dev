@@ -70,14 +70,17 @@ flowchart LR
   main --> deploy[Build and Deploy]
   deploy --> c2[Checks again]
   c2 --> build[Build<br/>next export · storybook · gzip -9]
-  build --> runner[Self-hosted runner]
-  runner -->|rsync --delete| www["/srv/rafer.dev"]
+  build --> stage["/srv/stage.rafer.dev"<br/>drafts shown]
+  stage --> approve{Approval}
+  approve -->|rsync --delete| www["/srv/rafer.dev"]
+  stage --> nginx
   www --> nginx[nginx in Docker<br/>gzip_static · security headers]
-  nginx --> site[rafer.dev<br/>storybook.rafer.dev]
+  nginx --> site[rafer.dev<br/>stage.rafer.dev<br/>storybook.rafer.dev]
 ```
 
 - **Build.** Next.js 15 with `output: 'export'` produces plain HTML/CSS/JS. Storybook is built alongside it, and both are pre-compressed so nginx serves `.gz` files directly.
 - **Deploy.** A self-hosted GitHub Actions runner on the server pulls the build artifacts and rsyncs only what changed. It rebuilds the nginx image only when `nginx/` changes, then health-checks the live host before finishing. A missing or empty build is refused rather than deployed.
+- **Stage first.** Every push to `main` goes to [stage.rafer.dev](https://stage.rafer.dev) first: the same commit, built with draft posts shown and without analytics, with its own comments service, and kept out of search engines. Production waits for an approval on the `production` environment. Running **Build and Deploy** by hand from any branch puts that branch on stage only. nginx is shared, so changes to `nginx/` take effect only when production deploys.
 - **Serve.** nginx in a memory-capped container: Content Security Policy, HSTS, and long-lived caching for hashed assets. TLS terminates in front of it.
 
 ## Running locally
