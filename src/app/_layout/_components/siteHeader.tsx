@@ -21,7 +21,7 @@ const SiteHeader = ({ locale }: { locale: Locale }) => {
       >
         {ui.skipToContent}
       </a>
-      <Container className="flex flex-wrap items-center gap-x-2 min-[360px]:gap-x-3 sm:gap-x-6 xl:grid xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+      <Container className="flex flex-wrap items-center gap-x-2 pt-2 min-[360px]:gap-x-3 sm:gap-x-6 xl:grid xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
         <div className="flex h-14 items-center xl:h-16">
           <Brand href={paths[locale].home} label={ui.brand.label} />
         </div>
@@ -29,7 +29,7 @@ const SiteHeader = ({ locale }: { locale: Locale }) => {
         <Navigation
           items={withBlog(ui.nav)}
           label={ui.primaryNav}
-          className="order-last -mx-2 w-[calc(100%+1rem)] pb-2 xl:order-none xl:mx-0 xl:w-auto xl:flex-1 xl:pb-0"
+          className="order-last -mx-5 w-[calc(100%+2.5rem)] px-5 pb-2 sm:-mx-8 sm:w-[calc(100%+4rem)] sm:px-8 xl:order-none xl:mx-0 xl:w-auto xl:flex-1 xl:px-0 xl:pb-0"
         />
 
         <div className="ml-auto flex h-14 items-center justify-end gap-2 min-[360px]:gap-3 sm:gap-4 xl:ml-0 xl:h-16">
@@ -40,7 +40,7 @@ const SiteHeader = ({ locale }: { locale: Locale }) => {
       </Container>
       <TableOfContents
         label={ui.toc}
-        className="absolute right-4 top-full mt-2 sm:hidden [[data-scrolled]_&>button]:bg-paper/75 [[data-scrolled]_&>button]:backdrop-blur-md"
+        className="absolute inset-x-5 top-full mt-2 sm:hidden [&>button]:w-full [&>div]:left-0 [&_ol]:w-full [[data-scrolled]_&>button]:bg-paper/75 [[data-scrolled]_&>button]:backdrop-blur-md"
       />
     </HeaderShell>
   )
