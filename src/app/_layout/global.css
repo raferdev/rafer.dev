@@ -180,11 +180,6 @@
       animation: ink-wander 16s ease-in-out infinite alternate;
     }
 
-    .ink-sway {
-      transform-origin: 10% 90%;
-      animation: ink-sway 7s ease-in-out infinite alternate;
-    }
-
     .ink-float {
       animation: ink-float 9s ease-in-out infinite;
     }
@@ -225,13 +220,6 @@
     100% {
       translate: 22px 3px;
       rotate: -0.5deg;
-    }
-  }
-
-  @keyframes ink-sway {
-    to {
-      rotate: -6deg;
-      translate: -4px 2px;
     }
   }
 

@@ -13,7 +13,11 @@ const home: HomeContent = {
     summary:
       'Engenharia de produto de ponta a ponta, com base sólida em sistemas backend, arquitetura e produção.',
     focus: ['Backend', 'System design', 'Produto'],
-    aside: ['código é só uma', 'consequência.'],
+    proof: {
+      steps: ['problema → modelo', 'modelo → solução'],
+      draft: 'for (let i = 0; i <',
+      conclusion: 'código é só uma consequência.',
+    },
     name: legal.owner,
     cta: 'Ver meu trabalho',
     portrait:
