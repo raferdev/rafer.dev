@@ -32,7 +32,7 @@ test.describe('Section - Header', () => {
     expect(
       await avatar.evaluate((img: HTMLImageElement) => img.naturalWidth)
     ).toBeGreaterThan(0)
-    await expect(banner.getByTestId('github-name')).not.toBeEmpty()
+    await expect(banner.getByTestId('brand-name')).toHaveText('rafer.dev')
   })
 
   test('Expected - Primary navigation links to be visible', async ({

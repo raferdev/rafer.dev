@@ -40,9 +40,7 @@ test.describe('Section - Hero', () => {
 
   test('Expected - The current role to be shown', async ({ page }) => {
     await expect(
-      page
-        .locator('#top')
-        .getByText('Senior Systems Engineering Consultant at NTT DATA')
+      page.locator('#top').getByText('Senior Software Engineer at NTT DATA')
     ).toBeVisible()
   })
 
