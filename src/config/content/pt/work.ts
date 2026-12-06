@@ -15,7 +15,7 @@ const work: WorkContent = {
       {
         id: 'ntt-data',
         period: 'Out 2026 —',
-        role: 'Consultor em Engenharia de Sistemas Sênior',
+        role: 'Senior Software Engineer',
         company: 'NTT DATA',
         context: 'Multinacional de serviços de TI · certificada Top Employer',
         summary: [
@@ -26,7 +26,7 @@ const work: WorkContent = {
       {
         id: 'pagaleve',
         period: '2024 — 2026',
-        role: 'Desenvolvedor de Software',
+        role: 'Software Engineer',
         company: 'PagaLeve',
         context: 'Fintech · sistemas em produção',
         summary: [
