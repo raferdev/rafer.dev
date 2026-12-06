@@ -5,19 +5,43 @@ import { usePathname } from 'next/navigation'
 import { cn } from '@/utils/cn'
 import { ChevronDown, ListTree } from 'lucide-react'
 
-type Topic = { id: string; title: string }
+type Topic = { id: string; title: string; depth: number }
 
-const readTopics = (): Topic[] =>
-  Array.from(
+const byPosition = (a: Topic, b: Topic) => {
+  const first = document.getElementById(a.id)
+  const second = document.getElementById(b.id)
+  if (!first || !second) return 0
+  return first.compareDocumentPosition(second) &
+    Node.DOCUMENT_POSITION_FOLLOWING
+    ? -1
+    : 1
+}
+
+const readTopics = (): Topic[] => {
+  const sections = Array.from(
     document.querySelectorAll<HTMLElement>('main section[aria-labelledby]')
   )
     .filter((section) => !section.parentElement?.closest('section'))
     .map((section) => {
       const id = section.getAttribute('aria-labelledby') ?? ''
       const title = document.getElementById(id)?.textContent?.trim() ?? ''
-      return { id, title }
+      return { id, title, depth: 0 }
     })
+
+  const headings = Array.from(
+    document.querySelectorAll<HTMLElement>(
+      'main [data-toc] :is(h1, h2, h3)[id]'
+    )
+  ).map((heading) => ({
+    id: heading.id,
+    title: heading.textContent?.trim() ?? '',
+    depth: heading.tagName === 'H3' ? 1 : 0,
+  }))
+
+  return [...sections, ...headings]
     .filter(({ id, title }) => /^[\w-]+$/.test(id) && title)
+    .sort(byPosition)
+}
 
 const currentTopic = (topics: Topic[]) => {
   const line = window.innerHeight * 0.35
@@ -104,9 +128,9 @@ const TableOfContents = ({ label, className }: TableOfContentsProps) => {
           open ? 'block' : 'hidden'
         )}
       >
-        <ol className="paper w-64 rounded-[0.75rem] border border-line p-2 text-meta shadow-[0_0.75rem_1.5rem_-0.75rem_hsl(0_0%_0%/0.25)]">
+        <ol className="paper max-h-[70vh] w-64 overflow-y-auto rounded-[0.75rem] border border-line p-2 text-meta shadow-[0_0.75rem_1.5rem_-0.75rem_hsl(0_0%_0%/0.25)]">
           <li className="px-2 pb-1.5 pt-1 text-ink-subtle">{label}</li>
-          {topics.map(({ id, title }) => {
+          {topics.map(({ id, title, depth }) => {
             const isCurrent = id === current.id
             return (
               <li key={id}>
@@ -116,6 +140,7 @@ const TableOfContents = ({ label, className }: TableOfContentsProps) => {
                   onClick={() => setOpen(false)}
                   className={cn(
                     'flex items-center gap-2 rounded px-2 py-1.5 outline-none hover:bg-ink/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen',
+                    depth > 0 && 'pl-5',
                     isCurrent ? 'font-bold text-ink' : 'text-ink-soft'
                   )}
                 >

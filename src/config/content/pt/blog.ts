@@ -14,6 +14,7 @@ const blog: BlogContent = {
     draft: 'Rascunho',
     empty: 'Nenhum post ainda.',
     all: 'Todos os posts',
+    contents: 'Sumário',
     feed: 'Feed RSS',
   },
   comments: {
