@@ -5,17 +5,6 @@ import { feature, FeatureKey } from './features'
 
 const SITE = process.env.SITE_ENV as 'stage' | 'production' | undefined
 
-const localAnalytics = () => {
-  if (SITE || !fs.existsSync('.env.local')) return undefined
-  const line = fs
-    .readFileSync('.env.local', 'utf8')
-    .split('\n')
-    .find((entry) => entry.startsWith('NEXT_PUBLIC_GA_SRC='))
-  const src = line?.slice('NEXT_PUBLIC_GA_SRC='.length).trim()
-  return src ? new URL(src, 'http://localhost/').pathname : undefined
-}
-const ANALYTICS = localAnalytics()
-
 const PAGES: { key: FeatureKey; paths: [string, string][] }[] = [
   {
     key: 'home',
@@ -55,23 +44,36 @@ const PAGES: { key: FeatureKey; paths: [string, string][] }[] = [
 ]
 
 const open = async (page: Page, path: string) => {
-  const problems: string[] = []
+  const failed: string[] = []
+  const errors: string[] = []
   const origin = new URL(test.info().project.use.baseURL!).origin
 
-  page.on('pageerror', (error) => problems.push(`JS: ${error.message}`))
+  page.on('pageerror', (error) => errors.push(`JS: ${error.message}`))
   page.on('response', (response) => {
     const url = new URL(response.url())
     const api = url.pathname.startsWith('/api/')
-    if (ANALYTICS && url.pathname.endsWith(ANALYTICS)) return
     if (url.origin === origin && response.status() >= 400 && (SITE || !api))
-      problems.push(`${response.status()} ${url.pathname}`)
+      failed.push(`${response.status()} ${url.href}`)
   })
 
   const response = await page.goto(path)
   expect(response?.status(), `${path} status`).toBe(200)
   await page.waitForLoadState('networkidle')
 
-  return problems
+  const analytics = SITE
+    ? []
+    : await page.evaluate(() =>
+        Array.from(document.querySelectorAll<HTMLScriptElement>('script[src]'))
+          .map(({ src }) => src)
+          .filter((src) => !new URL(src).pathname.startsWith('/_next/'))
+      )
+
+  return [
+    ...errors,
+    ...failed
+      .filter((entry) => !analytics.some((src) => entry.endsWith(` ${src}`)))
+      .map((entry) => entry.replace(origin, '')),
+  ]
 }
 
 test.describe('Smoke', { tag: '@smoke' }, () => {
