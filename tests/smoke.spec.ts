@@ -1,8 +1,20 @@
+import fs from 'node:fs'
 import { expect, Page, test } from '@playwright/test'
 
 import { feature, FeatureKey } from './features'
 
 const SITE = process.env.SITE_ENV as 'stage' | 'production' | undefined
+
+const localAnalytics = () => {
+  if (SITE || !fs.existsSync('.env.local')) return undefined
+  const line = fs
+    .readFileSync('.env.local', 'utf8')
+    .split('\n')
+    .find((entry) => entry.startsWith('NEXT_PUBLIC_GA_SRC='))
+  const src = line?.slice('NEXT_PUBLIC_GA_SRC='.length).trim()
+  return src ? new URL(src, 'http://localhost').pathname : undefined
+}
+const ANALYTICS = localAnalytics()
 
 const PAGES: { key: FeatureKey; paths: [string, string][] }[] = [
   {
@@ -50,6 +62,7 @@ const open = async (page: Page, path: string) => {
   page.on('response', (response) => {
     const url = new URL(response.url())
     const api = url.pathname.startsWith('/api/')
+    if (url.pathname === ANALYTICS) return
     if (url.origin === origin && response.status() >= 400 && (SITE || !api))
       problems.push(`${response.status()} ${url.pathname}`)
   })
