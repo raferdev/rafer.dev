@@ -12,7 +12,7 @@ const localAnalytics = () => {
     .split('\n')
     .find((entry) => entry.startsWith('NEXT_PUBLIC_GA_SRC='))
   const src = line?.slice('NEXT_PUBLIC_GA_SRC='.length).trim()
-  return src ? new URL(src, 'http://localhost').pathname : undefined
+  return src ? new URL(src, 'http://localhost/').pathname : undefined
 }
 const ANALYTICS = localAnalytics()
 
@@ -62,7 +62,7 @@ const open = async (page: Page, path: string) => {
   page.on('response', (response) => {
     const url = new URL(response.url())
     const api = url.pathname.startsWith('/api/')
-    if (url.pathname === ANALYTICS) return
+    if (ANALYTICS && url.pathname.endsWith(ANALYTICS)) return
     if (url.origin === origin && response.status() >= 400 && (SITE || !api))
       problems.push(`${response.status()} ${url.pathname}`)
   })
