@@ -85,6 +85,14 @@ type PageMeta = {
 type Ui = {
   skipToContent: string
   brand: { label: string }
+  listening: {
+    button: string
+    title: string
+    player: string
+    note: string
+    policy: string
+    close: string
+  }
   primaryNav: string
   toc: string
   nav: LinkItem[]

@@ -7,6 +7,14 @@ const ui: Ui = {
   brand: {
     label: 'rafer.dev, portfólio de Rafael Fernandes',
   },
+  listening: {
+    button: 'ouvindo',
+    title: 'no repeat enquanto programo',
+    player: 'Player do Spotify',
+    note: 'Tocado pelo Spotify, que pode criar cookies próprios.',
+    policy: 'Privacidade',
+    close: 'Fechar player',
+  },
   primaryNav: 'Principal',
   toc: 'Nesta página',
   nav: [
