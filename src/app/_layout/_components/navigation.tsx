@@ -18,18 +18,12 @@ const homes: string[] = Object.values(paths).map(({ home }) => home)
 
 const normalize = (path: string) => path.replace(/\/$/, '') || '/'
 
-// Home only matches itself, every other tab also covers the pages under it.
 const isActive = (pathname: string, href: string) => {
   const path = normalize(pathname)
   if (homes.includes(href)) return path === href
   return path === href || path.startsWith(`${href}/`)
 }
 
-/**
- * Binder tabs. The open tab is cut from the same sheet as the page and runs
- * straight into it; the others sit a little lower, one shade darker, tucked
- * behind the sheet's top edge.
- */
 const Navigation = ({ items, label, className }: NavigationProps) => {
   const pathname = usePathname() ?? ''
 
