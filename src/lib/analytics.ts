@@ -135,7 +135,9 @@ const startAnalytics = () => {
   window.gtag('js', new Date())
   window.gtag('config', __env.NEXT_PUBLIC_GA_TAG_ID, configParams())
 
-  if (isProduction) loadScript(__env.NEXT_PUBLIC_GA_SRC)
+  // Stage builds leave NEXT_PUBLIC_GA_SRC empty so test visits are not counted.
+  if (isProduction && __env.NEXT_PUBLIC_GA_SRC)
+    loadScript(__env.NEXT_PUBLIC_GA_SRC)
 }
 
 const stopAnalytics = () => {

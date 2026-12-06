@@ -26,8 +26,9 @@ and their comment is posted on that pull request under their own account.
 
 1. Create a GitHub App at <https://github.com/settings/apps/new>:
    - Homepage URL: `https://rafer.dev`
-   - Callback URL: `https://rafer.dev/api/auth/callback` (add
-     `http://localhost:3000/api/auth/callback` too, for local previews)
+   - Callback URL: `https://rafer.dev/api/auth/callback`. Add
+     `https://stage.rafer.dev/api/auth/callback` for stage and
+     `http://localhost:3000/api/auth/callback` for local previews.
    - Check "Expire user authorization tokens". Leave "Request user
      authorization (OAuth) during installation" and webhooks off.
    - Repository permissions: Pull requests: Read and write, Contents:
@@ -44,7 +45,10 @@ and their comment is posted on that pull request under their own account.
    - `COMMENTS_SESSION_SECRET`: any long random string (`openssl rand -hex 32`)
 
 The deploy writes them to `/srv/rafer.dev/comments.env` (mode 600) and starts
-the `comments` container next to nginx. Without the secrets the deploy skips
+the `comments` container next to nginx. Stage gets its own copy in
+`/srv/stage.rafer.dev/comments.env`, with `PUBLIC_URL=https://stage.rafer.dev`,
+and its own `comments-stage` container. Comments posted on stage are real: they
+land on the same pull request as the ones posted on rafer.dev. Without the secrets the deploy skips
 the service and posts show "Comments are unavailable".
 
 ## Run locally

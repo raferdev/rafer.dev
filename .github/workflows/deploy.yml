@@ -1,12 +1,17 @@
 name: Build and Deploy
+# A newer push to the same branch replaces an older run, including one that is
+# still waiting for the production approval. The deploy jobs also queue per
+# site, so a branch sent to stage never interrupts a production deploy.
 concurrency:
-  group: production
+  group: deploy-${{ github.ref }}
   cancel-in-progress: true
 
 on:
   push:
     branches:
       - main
+  # Run it from any branch to put that branch on stage.rafer.dev. Only main can
+  # go on to production.
   workflow_dispatch:
     inputs:
       rebuild_nginx:
@@ -96,7 +101,8 @@ jobs:
         with:
           name: landing-page
           path: out
-          retention-days: 1
+          # Kept a week: production waits for an approval.
+          retention-days: 7
           compression-level: 1
 
       - name: Upload Storybook Files
@@ -104,14 +110,90 @@ jobs:
         with:
           name: storybook
           path: storybook-static
+          # Kept a week: production waits for an approval.
+          retention-days: 7
+          compression-level: 1
+
+      # stage.rafer.dev: the same commit with draft posts shown, and Google
+      # Analytics left out so test visits stay out of the real numbers.
+      - name: Build for stage
+        env:
+          BLOG_DRAFTS: '1'
+          NEXT_PUBLIC_GA_SRC: ''
+        run: |
+          rm -rf out
+          pnpm run build
+
+      - name: Pre-compress stage assets
+        run: |
+          find out -type f -size +256c \
+            -regextype posix-extended \
+            -iregex '.*\.(html|css|js|mjs|json|webmanifest|svg|xml|txt|map)$' \
+            -print0 | xargs -0 -r -P"$(nproc)" -n32 gzip -9 -k -f
+
+      - name: Upload Stage Files
+        uses: actions/upload-artifact@v7
+        with:
+          name: landing-page-stage
+          path: out
           retention-days: 1
           compression-level: 1
 
-  deploy:
-    name: Deploy
+  deploy-stage:
+    name: Deploy to stage
     runs-on: self-hosted
     needs: build
     timeout-minutes: 15
+    concurrency:
+      group: site-stage
+      cancel-in-progress: false
+    environment:
+      name: stage
+      url: https://stage.rafer.dev
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            nginx
+            scripts
+            comments
+
+      - name: Clear previous build
+        run: rm -rf out storybook-static
+
+      - name: Download Stage Files
+        uses: actions/download-artifact@v8
+        timeout-minutes: 5
+        with:
+          name: landing-page-stage
+          path: out
+
+      - name: Deploy
+        env:
+          TARGET: stage
+          COMMENTS_APP_ID: ${{ secrets.COMMENTS_APP_ID }}
+          COMMENTS_CLIENT_ID: ${{ secrets.COMMENTS_CLIENT_ID }}
+          COMMENTS_CLIENT_SECRET: ${{ secrets.COMMENTS_CLIENT_SECRET }}
+          COMMENTS_PRIVATE_KEY: ${{ secrets.COMMENTS_PRIVATE_KEY }}
+          COMMENTS_SESSION_SECRET: ${{ secrets.COMMENTS_SESSION_SECRET }}
+        run: ./scripts/deploy.sh
+
+      - name: Free the workspace
+        run: rm -rf out
+
+  # Waits for the approval set on the "production" environment (Settings,
+  # Environments, production, Required reviewers) before it starts.
+  deploy:
+    name: Deploy to production
+    runs-on: self-hosted
+    needs: [build, deploy-stage]
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 15
+    concurrency:
+      group: site-production
+      cancel-in-progress: false
     environment:
       name: production
       url: https://rafer.dev
@@ -144,7 +226,7 @@ jobs:
 
       - name: Deploy
         env:
-          SITE_ROOT: /srv/rafer.dev
+          TARGET: production
           NGINX_CHANGED: ${{ needs.build.outputs.nginx }}
           # Blog comments service. Without these the service is skipped and the
           # site still deploys; comments just show as unavailable.

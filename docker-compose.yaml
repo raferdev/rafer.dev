@@ -5,6 +5,7 @@ services:
     build: ./nginx
     volumes:
       - ${SITE_ROOT:-/srv/rafer.dev}:/www/data:ro
+      - ${STAGE_ROOT:-/srv/stage.rafer.dev}:/www/stage:ro
     mem_limit: '256m'
     tty: false
     stdin_open: false
@@ -21,7 +22,24 @@ services:
     restart: always
     build: ./comments
     env_file:
-      - path: ${COMMENTS_ENV_FILE:-/srv/rafer.dev/comments.env}
+      - path: ${SITE_ROOT:-/srv/rafer.dev}/comments.env
+        required: false
+    mem_limit: '128m'
+    read_only: true
+    logging:
+      driver: json-file
+      options:
+        max-size: '5m'
+        max-file: '3'
+
+  # stage.rafer.dev's comments, built from the commit on stage. Same GitHub App,
+  # with PUBLIC_URL=https://stage.rafer.dev in its env file.
+  comments-stage:
+    container_name: comments-stage
+    restart: always
+    build: ./comments
+    env_file:
+      - path: ${STAGE_ROOT:-/srv/stage.rafer.dev}/comments.env
         required: false
     mem_limit: '128m'
     read_only: true
