@@ -16,6 +16,8 @@ and their comment is posted on that pull request under their own account.
 | ------ | -------------------- | ----------------------------------------------------- |
 | GET    | `/api/comments?slug` | Pull request of the post and its comments (cached 1m) |
 | POST   | `/api/comments`      | `{ slug, body }`, posts as the signed-in visitor      |
+| PATCH  | `/api/comments/:id`  | `{ slug, body }`, edits the visitor's own comment     |
+| DELETE | `/api/comments/:id`  | `{ slug }`, deletes the visitor's own comment         |
 | GET    | `/api/me`            | The signed-in visitor, or `null`                      |
 | GET    | `/api/auth/login`    | Starts the GitHub sign-in (PKCE), `?return=/path`     |
 | GET    | `/api/auth/callback` | GitHub redirects here                                 |

@@ -13,7 +13,9 @@ type Comment = {
   id: number
   url: string
   html: string
+  body?: string
   createdAt: string
+  updatedAt?: string
   author: Author
 }
 type Thread = {
@@ -40,6 +42,217 @@ const Avatar = ({ src, size = 32 }: { src: string; size?: number }) => (
     className="shrink-0 rounded-full border border-line"
   />
 )
+
+type ErrorCode = keyof CommentsCopy['errors']
+
+// One call to the comments service. Errors come back as a copy key, so the
+// caller only has to show them.
+const request = async <T,>(
+  method: 'POST' | 'PATCH' | 'DELETE',
+  path: string,
+  payload: unknown
+): Promise<{ data?: T; error?: ErrorCode; status: number }> => {
+  try {
+    const res = await fetch(`${API}${path}`, {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+    if (res.status === 204) return { status: 204 }
+    const data = await res.json().catch(() => ({}))
+    if (res.ok) return { data, status: res.status }
+    return { error: data.error, status: res.status }
+  } catch {
+    return { error: 'generic', status: 0 }
+  }
+}
+
+const buttonLink =
+  'underline underline-offset-4 hover:text-ink disabled:opacity-50'
+
+type ItemProps = {
+  comment: Comment
+  slug: string
+  mine: boolean
+  copy: CommentsCopy
+  date: (iso: string) => string
+  onChange: (next: Comment | null) => void
+  onSignedOut: () => void
+}
+
+const CommentItem = ({
+  comment,
+  slug,
+  mine,
+  copy,
+  date,
+  onChange,
+  onSignedOut,
+}: ItemProps) => {
+  const [mode, setMode] = useState<'view' | 'edit' | 'confirm'>('view')
+  const [draft, setDraft] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  const fail = (status: number, code?: ErrorCode) => {
+    if (status === 401) onSignedOut()
+    setError((code && copy.errors[code]) || copy.errors.generic)
+  }
+
+  const save = async (event: FormEvent) => {
+    event.preventDefault()
+    const text = draft.trim()
+    if (!text || busy) return
+    setBusy(true)
+    setError(null)
+    const {
+      data,
+      error: code,
+      status,
+    } = await request<{ comment: Comment }>(
+      'PATCH',
+      `/comments/${comment.id}`,
+      { slug, body: text }
+    )
+    setBusy(false)
+    if (!data) return fail(status, code)
+    setMode('view')
+    onChange(data.comment)
+  }
+
+  const remove = async () => {
+    setBusy(true)
+    setError(null)
+    const { error: code, status } = await request(
+      'DELETE',
+      `/comments/${comment.id}`,
+      { slug }
+    )
+    setBusy(false)
+    if (status !== 204) return fail(status, code)
+    onChange(null)
+  }
+
+  const edited = comment.updatedAt && comment.updatedAt !== comment.createdAt
+
+  return (
+    <li className="rounded-md border border-line bg-paper-card/70 p-4">
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-meta text-ink-subtle">
+        <Avatar src={comment.author.avatar} />
+        <a
+          href={comment.author.url}
+          className="font-bold text-ink hover:underline"
+        >
+          {comment.author.login}
+        </a>
+        <a href={comment.url} className="hover:underline">
+          <time dateTime={comment.createdAt}>{date(comment.createdAt)}</time>
+        </a>
+        {edited && <span>{copy.edited}</span>}
+        {mine && mode === 'view' && (
+          <span className="ml-auto flex gap-3">
+            <button
+              type="button"
+              className={buttonLink}
+              onClick={() => {
+                setDraft(comment.body ?? '')
+                setError(null)
+                setMode('edit')
+              }}
+            >
+              {copy.edit}
+            </button>
+            <button
+              type="button"
+              className={buttonLink}
+              onClick={() => {
+                setError(null)
+                setMode('confirm')
+              }}
+            >
+              {copy.delete}
+            </button>
+          </span>
+        )}
+      </header>
+
+      {mode === 'edit' ? (
+        <form onSubmit={save} className="mt-3 space-y-3">
+          <label htmlFor={`comment-edit-${comment.id}`} className="sr-only">
+            {copy.edit}
+          </label>
+          <textarea
+            id={`comment-edit-${comment.id}`}
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            maxLength={MAX_LENGTH}
+            rows={4}
+            required
+            autoFocus
+            className="w-full rounded-md border border-line bg-paper-card p-3 font-sans text-body text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen"
+          />
+          <div className="flex items-center justify-end gap-4 font-sans text-meta">
+            <button
+              type="button"
+              className={`${buttonLink} text-ink-subtle`}
+              onClick={() => setMode('view')}
+              disabled={busy}
+            >
+              {copy.cancel}
+            </button>
+            <button
+              type="submit"
+              disabled={busy || !draft.trim()}
+              className="rounded-md bg-ink px-4 py-2 font-bold text-paper transition-opacity disabled:opacity-50"
+            >
+              {busy ? copy.saving : copy.save}
+            </button>
+          </div>
+        </form>
+      ) : (
+        /* GitHub returns this HTML already sanitized. */
+        <div
+          className="comment-body mt-3 font-sans text-body text-ink"
+          dangerouslySetInnerHTML={{ __html: comment.html }}
+        />
+      )}
+
+      {mode === 'confirm' && (
+        <div
+          role="group"
+          aria-label={copy.confirmDelete}
+          className="mt-4 flex flex-wrap items-center gap-4 rounded-md border border-dashed border-pen p-3 font-sans text-meta"
+        >
+          <span className="text-ink">{copy.confirmDelete}</span>
+          <span className="ml-auto flex gap-4">
+            <button
+              type="button"
+              className={`${buttonLink} text-ink-subtle`}
+              onClick={() => setMode('view')}
+              disabled={busy}
+            >
+              {copy.cancel}
+            </button>
+            <button
+              type="button"
+              onClick={remove}
+              disabled={busy}
+              className="rounded-md bg-pen px-3 py-1.5 font-bold text-paper disabled:opacity-50"
+            >
+              {busy ? copy.deleting : copy.delete}
+            </button>
+          </span>
+        </div>
+      )}
+
+      {error && (
+        <p role="alert" className="mt-3 font-sans text-meta text-pen">
+          {error}
+        </p>
+      )}
+    </li>
+  )
+}
 
 const Comments = ({
   slug,
@@ -85,40 +298,33 @@ const Comments = ({
     if (!text || sending) return
     setSending(true)
     setError(null)
-    try {
-      const res = await fetch(`${API}/comments`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slug, body: text }),
-      })
-      if (!res.ok) {
-        const { error: code } = await res.json().catch(() => ({ error: '' }))
-        if (res.status === 401) setUser(null)
-        setError(
-          copy.errors[code as keyof CommentsCopy['errors']] ??
-            copy.errors.generic
-        )
-        return
-      }
-      const { comment } = (await res.json()) as { comment: Comment }
-      setBody('')
-      setState((prev) =>
-        prev.status === 'ready'
-          ? {
-              status: 'ready',
-              thread: {
-                ...prev.thread,
-                comments: [...prev.thread.comments, comment],
-              },
-            }
-          : prev
-      )
-    } catch {
-      setError(copy.errors.generic)
-    } finally {
-      setSending(false)
+    const {
+      data,
+      error: code,
+      status,
+    } = await request<{ comment: Comment }>('POST', '/comments', {
+      slug,
+      body: text,
+    })
+    setSending(false)
+    if (!data) {
+      if (status === 401) setUser(null)
+      setError((code && copy.errors[code]) || copy.errors.generic)
+      return
     }
+    setBody('')
+    updateComments((comments) => [...comments, data.comment])
   }
+
+  const updateComments = (change: (comments: Comment[]) => Comment[]) =>
+    setState((prev) =>
+      prev.status === 'ready'
+        ? {
+            status: 'ready',
+            thread: { ...prev.thread, comments: change(prev.thread.comments) },
+          }
+        : prev
+    )
 
   const logout = async () => {
     await fetch(`${API}/auth/logout`, { method: 'POST' }).catch(() => null)
@@ -180,30 +386,22 @@ const Comments = ({
             ) : (
               <ol className="space-y-6">
                 {state.thread.comments.map((comment) => (
-                  <li
+                  <CommentItem
                     key={comment.id}
-                    className="rounded-md border border-line bg-paper-card/70 p-4"
-                  >
-                    <header className="flex items-center gap-3 font-sans text-meta text-ink-subtle">
-                      <Avatar src={comment.author.avatar} />
-                      <a
-                        href={comment.author.url}
-                        className="font-bold text-ink hover:underline"
-                      >
-                        {comment.author.login}
-                      </a>
-                      <a href={comment.url} className="hover:underline">
-                        <time dateTime={comment.createdAt}>
-                          {date(comment.createdAt)}
-                        </time>
-                      </a>
-                    </header>
-                    {/* GitHub returns this HTML already sanitized. */}
-                    <div
-                      className="comment-body mt-3 font-sans text-body text-ink"
-                      dangerouslySetInnerHTML={{ __html: comment.html }}
-                    />
-                  </li>
+                    comment={comment}
+                    slug={slug}
+                    mine={!!user && user.login === comment.author.login}
+                    copy={copy}
+                    date={date}
+                    onSignedOut={() => setUser(null)}
+                    onChange={(next) =>
+                      updateComments((comments) =>
+                        next
+                          ? comments.map((c) => (c.id === next.id ? next : c))
+                          : comments.filter((c) => c.id !== comment.id)
+                      )
+                    }
+                  />
                 ))}
               </ol>
             )}

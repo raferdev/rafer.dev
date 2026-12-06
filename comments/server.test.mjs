@@ -9,6 +9,7 @@ const calls = []
 let comments = [
   {
     id: 1,
+    issue_url: 'https://api.github.com/repos/raferdev/rafer.dev/issues/80',
     html_url: 'https://github.com/raferdev/rafer.dev/pull/80#issuecomment-1',
     body_html: '<p>first</p>',
     created_at: '2026-12-05T00:00:00Z',
@@ -21,6 +22,12 @@ let comments = [
     },
   },
   { id: 2, body_html: '<p>bot</p>', user: { login: 'ci[bot]', type: 'Bot' } },
+  {
+    id: 9,
+    issue_url: 'https://api.github.com/repos/raferdev/rafer.dev/issues/12',
+    body_html: '<p>elsewhere</p>',
+    user: { login: 'bia', type: 'User' },
+  },
 ]
 
 const fake = createServer(async (req, res) => {
@@ -66,13 +73,42 @@ const fake = createServer(async (req, res) => {
         return json(401, {})
       const c = {
         id: 3,
+        issue_url: 'https://api.github.com/repos/raferdev/rafer.dev/issues/80',
+        body: JSON.parse(body).body,
         body_html: `<p>${JSON.parse(body).body}</p>`,
         user: { login: 'bia', type: 'User' },
       }
       comments = comments.concat(c)
       return json(201, c)
     }
-    return json(200, comments)
+    return json(
+      200,
+      comments.filter((c) => !c.issue_url?.endsWith('/issues/12'))
+    )
+  }
+  const one = u.pathname.match(
+    /^\/repos\/raferdev\/rafer\.dev\/issues\/comments\/(\d+)$/
+  )
+  if (one) {
+    const id = Number(one[1])
+    const found = comments.find((c) => c.id === id)
+    if (!found) return json(404, {})
+    if (req.method === 'GET') return json(200, found)
+    if (req.headers.authorization !== 'Bearer user-token') return json(401, {})
+    if (req.method === 'PATCH') {
+      const text = JSON.parse(body).body
+      Object.assign(found, {
+        body: text,
+        body_html: `<p>${text}</p>`,
+        updated_at: 'now',
+      })
+      return json(200, found)
+    }
+    if (req.method === 'DELETE') {
+      comments = comments.filter((c) => c.id !== id)
+      res.writeHead(204)
+      return res.end()
+    }
   }
   if (u.pathname === '/login/oauth/access_token')
     return json(200, { access_token: 'user-token', expires_in: 28800 })
@@ -243,4 +279,64 @@ test('tampered sessions are ignored', () => {
   const sealed = mod.seal({ login: 'x', exp: Date.now() / 1000 + 60 })
   assert.equal(mod.unseal(`${sealed.slice(0, -2)}AA`), null)
   assert.equal(mod.unseal(mod.seal({ login: 'x', exp: 1 })), null)
+})
+
+const edit = (id, method, payload, headers = {}) =>
+  fetch(`${base}/api/comments/${id}`, {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      Origin: 'https://rafer.dev',
+      Cookie: sessionCookie(),
+      ...headers,
+    },
+    body: JSON.stringify(payload),
+  })
+
+test('authors can edit their own comment', async () => {
+  const res = await edit(3, 'PATCH', { slug: 'hello', body: 'oi, editado' })
+  assert.equal(res.status, 200)
+  const { comment } = await res.json()
+  assert.equal(comment.html, '<p>oi, editado</p>')
+  assert.equal(comment.body, 'oi, editado')
+
+  const list = await (await fetch(`${base}/api/comments?slug=hello`)).json()
+  assert.equal(list.comments.find((c) => c.id === 3).html, '<p>oi, editado</p>')
+})
+
+test("nobody edits or deletes someone else's comment", async () => {
+  assert.equal(
+    (await edit(1, 'PATCH', { slug: 'hello', body: 'x' })).status,
+    403
+  )
+  assert.equal((await edit(1, 'DELETE', { slug: 'hello' })).status, 403)
+})
+
+test('comments on other pull requests are out of reach', async () => {
+  assert.equal((await edit(9, 'DELETE', { slug: 'hello' })).status, 404)
+  assert.equal((await edit(404, 'DELETE', { slug: 'hello' })).status, 404)
+})
+
+test('edits need the site origin and a session', async () => {
+  const cross = await edit(
+    3,
+    'PATCH',
+    { slug: 'hello', body: 'x' },
+    { Origin: 'https://evil.test' }
+  )
+  assert.equal(cross.status, 403)
+  const anon = await edit(3, 'DELETE', { slug: 'hello' }, { Cookie: '' })
+  assert.equal(anon.status, 401)
+  const empty = await edit(3, 'PATCH', { slug: 'hello', body: '  ' })
+  assert.equal(empty.status, 400)
+})
+
+test('authors can delete their own comment', async () => {
+  const res = await edit(3, 'DELETE', { slug: 'hello' })
+  assert.equal(res.status, 204)
+  const list = await (await fetch(`${base}/api/comments?slug=hello`)).json()
+  assert.deepEqual(
+    list.comments.map((c) => c.id),
+    [1]
+  )
 })

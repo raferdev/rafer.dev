@@ -12,6 +12,7 @@ const COMMENT = {
   id: 1,
   url: `${PR.url}#issuecomment-1`,
   html: '<p>Nice <code>notes</code>.</p>',
+  body: 'Nice `notes`.',
   createdAt: '2026-12-04T12:00:00Z',
   author: author('ana'),
 }
@@ -110,5 +111,106 @@ test.describe('Blog - Comments', { tag: '@drafts' }, () => {
     await expect(page.getByRole('region', { name: 'Comments' })).toContainText(
       'Comments are unavailable right now.'
     )
+  })
+
+  test('Expected - Only your own comments to offer Edit and Delete', async ({
+    page,
+  }) => {
+    await mockApi(page, { user: author('bia') })
+    await page.goto(POST)
+
+    const item = page
+      .getByRole('region', { name: 'Comments' })
+      .getByRole('listitem')
+    await expect(item).toContainText('ana')
+    await expect(item.getByRole('button', { name: 'Edit' })).toHaveCount(0)
+    await expect(item.getByRole('button', { name: 'Delete' })).toHaveCount(0)
+  })
+
+  test('Expected - Authors to edit their comment in place', async ({
+    page,
+  }) => {
+    await mockApi(page, { user: author('ana') })
+    let sent: { method: string; body: unknown } | null = null
+    await page.route('**/api/comments/1', async (route) => {
+      sent = {
+        method: route.request().method(),
+        body: route.request().postDataJSON(),
+      }
+      await route.fulfill({
+        json: {
+          comment: {
+            ...COMMENT,
+            html: '<p>Better notes.</p>',
+            body: 'Better notes.',
+            updatedAt: '2026-12-05T12:00:00Z',
+          },
+        },
+      })
+    })
+    await page.goto(POST)
+
+    const item = page
+      .getByRole('region', { name: 'Comments' })
+      .getByRole('listitem')
+    await item.getByRole('button', { name: 'Edit' }).click()
+    const box = item.getByRole('textbox')
+    await expect(box).toHaveValue('Nice `notes`.')
+    await box.fill('Better notes.')
+    await item.getByRole('button', { name: 'Save' }).click()
+
+    await expect(item).toContainText('Better notes.')
+    await expect(item).toContainText('(edited)')
+    await expect(item.getByRole('textbox')).toHaveCount(0)
+    expect(sent).toEqual({
+      method: 'PATCH',
+      body: { slug: 'notebook-sample', body: 'Better notes.' },
+    })
+  })
+
+  test('Expected - Authors to delete their comment after confirming', async ({
+    page,
+  }) => {
+    await mockApi(page, { user: author('ana') })
+    let method = ''
+    await page.route('**/api/comments/1', async (route) => {
+      method = route.request().method()
+      await route.fulfill({ status: 204 })
+    })
+    await page.goto(POST)
+
+    const section = page.getByRole('region', { name: 'Comments' })
+    await section.getByRole('button', { name: 'Delete' }).click()
+    const confirm = section.getByRole('group', {
+      name: /Delete this comment\?/,
+    })
+    await expect(confirm).toBeVisible()
+    await confirm.getByRole('button', { name: 'Delete' }).click()
+
+    await expect(section.getByRole('listitem')).toHaveCount(0)
+    await expect(section).toContainText('No comments yet.')
+    expect(method).toBe('DELETE')
+  })
+
+  test('Expected - A failed edit to keep the draft and explain why', async ({
+    page,
+  }) => {
+    await mockApi(page, { user: author('ana') })
+    await page.route('**/api/comments/1', (route) =>
+      route.fulfill({ status: 403, json: { error: 'not_your_comment' } })
+    )
+    await page.goto(POST)
+
+    const item = page
+      .getByRole('region', { name: 'Comments' })
+      .getByRole('listitem')
+    await item.getByRole('button', { name: 'Edit' }).click()
+    await item.getByRole('textbox').fill('nope')
+    await item.getByRole('button', { name: 'Save' }).click()
+
+    await expect(item.getByRole('alert')).toHaveText(
+      'You can only change your own comments.'
+    )
+    await expect(item.getByRole('textbox')).toHaveValue('nope')
   })
 })

@@ -206,8 +206,21 @@ type CommentsCopy = {
   submit: string
   sending: string
   markdownHint: string
+  edit: string
+  delete: string
+  save: string
+  saving: string
+  cancel: string
+  deleting: string
+  confirmDelete: string
+  edited: string
   errors: Record<
-    'generic' | 'login_required' | 'comment_too_long' | 'comments_locked',
+    | 'generic'
+    | 'login_required'
+    | 'comment_too_long'
+    | 'comments_locked'
+    | 'not_your_comment'
+    | 'comment_not_found',
     string
   >
 }

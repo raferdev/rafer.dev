@@ -28,6 +28,24 @@ const mockApi = ({ thread, user = null, loading, unavailable }: Mock) => {
     if (url.startsWith('/api/me')) return json({ user })
     if (loading) return new Promise<Response>(() => {})
     if (unavailable) return json({ error: 'unavailable' }, 503)
+    if (init?.method === 'DELETE') {
+      return Promise.resolve(new Response(null, { status: 204 }))
+    }
+    if (init?.method === 'PATCH') {
+      const { body } = JSON.parse(String(init.body))
+      const id = Number(url.split('/').pop())
+      return json({
+        comment: {
+          id,
+          url: `https://github.com/raferdev/rafer.dev/pull/1#issuecomment-${id}`,
+          html: `<p>${body}</p>`,
+          body,
+          createdAt: '2026-12-01T14:20:00Z',
+          updatedAt: new Date().toISOString(),
+          author: user,
+        },
+      })
+    }
     if (init?.method === 'POST') {
       const { body } = JSON.parse(String(init.body))
       return json({
@@ -62,6 +80,7 @@ const conversation = {
       id: 1,
       url: `${pr.url}#issuecomment-1`,
       html: '<p>Great write-up. The part about <code>stitchTiles</code> saved me an afternoon.</p>',
+      body: 'Great write-up. The part about `stitchTiles` saved me an afternoon.',
       createdAt: '2026-12-01T14:20:00Z',
       author: reader,
     },
@@ -99,9 +118,24 @@ export const WithComments: Story = {
   beforeEach: () => mockApi({ thread: conversation }),
 }
 
-/** Signed in with GitHub: the form posts to the pull request. */
+/** Signed in with GitHub: the form posts to the pull request, and the
+ * reader's own comments get Edit and Delete. */
 export const SignedIn: Story = {
   beforeEach: () => mockApi({ thread: conversation, user: reader }),
+}
+
+/** An edited comment is marked as such. */
+export const Edited: Story = {
+  beforeEach: () =>
+    mockApi({
+      thread: {
+        pr,
+        comments: [
+          { ...conversation.comments[0], updatedAt: '2026-12-01T15:00:00Z' },
+        ],
+      },
+      user: reader,
+    }),
 }
 
 export const Empty: Story = {
