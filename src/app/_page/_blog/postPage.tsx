@@ -49,6 +49,7 @@ const PostPage = ({ locale, slug }: PostProps) => {
         <article
           aria-labelledby="post-title"
           data-ga-section="post"
+          data-toc
           className="max-w-[70ch] text-body"
         >
           <NextLink
