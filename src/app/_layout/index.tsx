@@ -8,7 +8,6 @@ import { themeInit } from '@/config/theme'
 import { fontHand, fontMono, fontSans } from '@/lib/fonts'
 import { DevTools } from '@/components/DevTools'
 import { GraphiteFilter } from '@/components/GraphiteFilter'
-import { PaperScroll } from '@/components/PaperScroll'
 import { PencilCursor } from '@/components/PencilCursor'
 
 import { ConsentBanner } from './_components/consentBanner'
@@ -53,7 +52,6 @@ const RootLayout = ({ locale, children }: RootLayoutProps) => {
         />
         <Analytics />
         <PencilCursor />
-        <PaperScroll />
         <DevTools />
       </body>
     </html>
