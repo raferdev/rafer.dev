@@ -19,7 +19,7 @@ const work: WorkContent = {
         company: 'NTT DATA',
         context: 'Multinacional de serviços de TI · certificada Top Employer',
         summary: [
-          'Consultor sênior em sistemas corporativos com Java e React.',
+          'Engenheiro de software sênior em sistemas corporativos com Java e React.',
         ],
         stack: ['Java', 'React'],
       },

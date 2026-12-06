@@ -19,7 +19,7 @@ const work: WorkContent = {
         company: 'NTT DATA',
         context: 'Multinational IT services · Top Employer certified',
         summary: [
-          'Senior consultant on enterprise systems built with Java and React.',
+          'Senior software engineer on enterprise systems built with Java and React.',
         ],
         stack: ['Java', 'React'],
       },
