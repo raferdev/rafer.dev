@@ -6,6 +6,7 @@ import { Container } from '@/components/Container'
 import { Brand } from './brand'
 import { HeaderShell } from './headerShell'
 import { LanguageToggle } from './languageToggle'
+import { Listening } from './listening'
 import { Navigation } from './navigation'
 import { TableOfContents } from './tableOfContents'
 import { ThemeToggle } from './themeToggle'
@@ -22,8 +23,9 @@ const SiteHeader = ({ locale }: { locale: Locale }) => {
         {ui.skipToContent}
       </a>
       <Container className="flex flex-wrap items-center gap-x-2 pt-2 min-[360px]:gap-x-3 sm:gap-x-6 xl:grid xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-        <div className="flex h-14 items-center xl:h-16">
+        <div className="flex h-14 items-center gap-1 sm:gap-3 xl:h-16">
           <Brand href={paths[locale].home} label={ui.brand.label} />
+          <Listening labels={ui.listening} policyHref={paths[locale].privacy} />
         </div>
 
         <Navigation

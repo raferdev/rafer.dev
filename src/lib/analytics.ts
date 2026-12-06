@@ -13,6 +13,7 @@ type AnalyticsEvents = {
   language_change: { language: string }
   theme_change: { theme: string }
   section_view: { section: string }
+  player_open: { provider: string }
 }
 
 type AnalyticsEvent = keyof AnalyticsEvents

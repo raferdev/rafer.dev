@@ -32,7 +32,7 @@ const en: Policy = {
   title: 'Privacy policy',
   description:
     'What data rafer.dev collects, why, and what you can do about it.',
-  updated: 'Last updated: December 5, 2026',
+  updated: 'Last updated: December 6, 2026',
   path: paths.en.privacy,
   intro: [
     'This policy explains what data rafer.dev collects, why, and what you can do about it.',
@@ -83,6 +83,13 @@ const en: Policy = {
       ],
     },
     {
+      id: 'spotify',
+      title: 'Spotify player',
+      paragraphs: [
+        'The “listening” note next to the site’s name opens a Spotify player. Nothing from Spotify loads until you click it. Once you do, the player comes straight from Spotify, which may set its own cookies and receives your IP address, under Spotify’s privacy policy. This site doesn’t receive anything back from it.',
+      ],
+    },
+    {
       id: 'processors',
       title: 'Who processes the data',
       paragraphs: [
@@ -130,7 +137,7 @@ const pt: Policy = {
   title: 'Política de privacidade',
   description:
     'Quais dados o rafer.dev coleta, por quê, e o que você pode fazer a respeito.',
-  updated: 'Última atualização: 5 de dezembro de 2026',
+  updated: 'Última atualização: 6 de dezembro de 2026',
   path: paths.pt.privacy,
   intro: [
     'Esta política explica quais dados o rafer.dev coleta, por quê, e o que você pode fazer a respeito.',
@@ -178,6 +185,13 @@ const pt: Policy = {
         'Os comentários do blog são opcionais e usam a sua conta do GitHub. Ao entrar, o GitHub pede que você autorize o app “rafer.dev”, que só consegue comentar no repositório deste próprio site. Seu comentário é publicado no GitHub, na pull request que publicou o post, com a sua conta e sob a política de privacidade do GitHub. Você pode editá-lo ou apagá-lo lá a qualquer momento.',
         'Enquanto você está conectado, um cookie criptografado e HttpOnly chamado “rd_session” guarda seu usuário, nome e avatar do GitHub e o token de acesso emitido pelo GitHub. Ele dura no máximo 8 horas e é apagado quando você sai. Um cookie temporário “rd_oauth” (10 minutos) protege o próprio login. Nada sobre você fica guardado no servidor deste site: ele não tem banco de dados, e os logs nunca incluem o seu usuário.',
         'A base legal é o seu consentimento (LGPD, artigo 7º, I), dado quando você escolhe entrar. Você pode revogá-lo a qualquer momento nas configurações do GitHub, em Applications.',
+      ],
+    },
+    {
+      id: 'spotify',
+      title: 'Player do Spotify',
+      paragraphs: [
+        'A nota “ouvindo”, ao lado do nome do site, abre um player do Spotify. Nada do Spotify é carregado até você clicar nela. Depois do clique, o player vem direto do Spotify, que pode criar cookies próprios e recebe o seu endereço IP, sob a política de privacidade do Spotify. Este site não recebe nada de volta dele.',
       ],
     },
     {
