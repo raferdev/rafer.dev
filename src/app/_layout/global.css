@@ -403,3 +403,59 @@
 :root[data-theme='dark'] .shiki span {
   color: var(--shiki-dark);
 }
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-cursor],
+  :root[data-cursor] * {
+    cursor:
+      url('/cursors/pencil.svg') 3 29,
+      auto;
+  }
+
+  :root[data-cursor]
+    :is(a[href], button, summary, label, select, [role='button']),
+  :root[data-cursor] :is(a[href], button, summary, label, [role='button']) * {
+    cursor:
+      url('/cursors/pencil-link.svg') 8 24,
+      pointer;
+  }
+
+  :root[data-cursor='2']
+    :is([data-ga-event='theme_change'], [data-ga-event='language_change']),
+  :root[data-cursor='2']
+    :is([data-ga-event='theme_change'], [data-ga-event='language_change'])
+    * {
+    cursor:
+      url('/cursors/eraser.svg') 3 29,
+      pointer;
+  }
+
+  :root[data-cursor]
+    :is(
+      input:not(
+          [type='checkbox'],
+          [type='radio'],
+          [type='button'],
+          [type='submit']
+        ),
+      textarea,
+      [contenteditable='true']
+    ) {
+    cursor: text;
+  }
+
+  :root[data-cursor] :is(button:disabled, [aria-disabled='true']) {
+    cursor:
+      url('/cursors/pencil.svg') 3 29,
+      not-allowed;
+  }
+}
+
+.pencil-trail {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 100;
+}
