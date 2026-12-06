@@ -83,6 +83,7 @@ test.describe('Consent notice - Keyboard focus', () => {
     test(`Expected - ${path} to keep focus clear of the notice at 320px`, async ({
       page,
     }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.setViewportSize({ width: 320, height: 640 })
       await page.goto(path)
 

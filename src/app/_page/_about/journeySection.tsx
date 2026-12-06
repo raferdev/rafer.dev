@@ -19,7 +19,7 @@ const JourneySection = ({ locale }: { locale: Locale }) => {
       aria-labelledby="journey-title"
       data-ga-section="journey"
     >
-      <Container className="grid gap-12 pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+      <Container className="grid gap-12 pt-12 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
         <div>
           <SectionTitle
             id="journey-title"
@@ -52,11 +52,16 @@ const JourneySection = ({ locale }: { locale: Locale }) => {
                     {index === 0 && (
                       <Sketch
                         name="hours-circle"
-                        className="absolute -left-4 -top-4 h-[5.4rem] w-[9.5rem] -rotate-[4deg]"
+                        className="absolute -left-2 -top-3 h-[4.75rem] w-[8.75rem] -rotate-[4deg] sm:-left-4 sm:-top-4 sm:h-[5.4rem] sm:w-[9.5rem]"
                       />
                     )}
                   </span>{' '}
-                  <span className="mt-1 block font-sans text-meta leading-6 text-ink-subtle transition-colors group-hover:text-ink">
+                  <span
+                    className={cn(
+                      'mt-1 block font-sans text-meta leading-6 text-ink-subtle transition-colors group-hover:text-ink',
+                      index === 0 && 'mt-5 sm:mt-1'
+                    )}
+                  >
                     {fact.label}
                   </span>
                   <span className="sr-only"> {ui.newTab}</span>

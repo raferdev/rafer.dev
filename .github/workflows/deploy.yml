@@ -183,12 +183,20 @@ jobs:
       - name: Free the workspace
         run: rm -rf out
 
+  verify-stage:
+    name: Verify stage
+    needs: deploy-stage
+    uses: ./.github/workflows/smoke.yml
+    with:
+      site: stage
+      url: https://stage.rafer.dev
+
   # Waits for the approval set on the "production" environment (Settings,
   # Environments, production, Required reviewers) before it starts.
   deploy:
     name: Deploy to production
     runs-on: self-hosted
-    needs: [build, deploy-stage]
+    needs: [build, deploy-stage, verify-stage]
     if: github.ref == 'refs/heads/main'
     timeout-minutes: 15
     concurrency:
@@ -239,3 +247,11 @@ jobs:
 
       - name: Free the workspace
         run: rm -rf out storybook-static
+
+  verify-production:
+    name: Verify production
+    needs: deploy
+    uses: ./.github/workflows/smoke.yml
+    with:
+      site: production
+      url: https://rafer.dev

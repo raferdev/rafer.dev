@@ -21,6 +21,7 @@
     "test.reset": "docker compose -f docker-compose.test.yaml up --build",
     "test.playwright": "pnpm playwright test --grep-invert @drafts",
     "test.playwright.drafts": "pnpm playwright test --grep @drafts",
+    "test.smoke": "pnpm playwright test --grep @smoke",
     "test.playwright.debug": "pnpm playwright test --debug",
     "content.build": "content-collections build",
     "sync.github": "node scripts/sync-github-profile.mjs",
