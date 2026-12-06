@@ -36,7 +36,7 @@ const BlogPage = ({ locale }: { locale: Locale }) => {
             {posts.length > 0 ? (
               <PostList locale={locale} posts={posts} />
             ) : (
-              <p className="font-hand text-lead text-ink-subtle">
+              <p className="font-hand text-lead text-ink-soft">
                 {blog.labels.empty}
               </p>
             )}

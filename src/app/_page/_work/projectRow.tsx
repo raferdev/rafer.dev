@@ -24,7 +24,7 @@ const ProjectRow = ({ project, ui }: ProjectRowProps) => {
           {title}
         </h3>
         {status && (
-          <p className="font-hand text-lead leading-tight text-ink-subtle">
+          <p className="font-hand text-lead leading-tight text-ink-soft">
             {status}
           </p>
         )}
