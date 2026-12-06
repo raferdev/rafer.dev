@@ -15,7 +15,7 @@ const names: SketchName[] = [
   'note-arrow',
   'notebook-scratch',
   'pencil-dash',
-  'portrait-arrow',
+  'proof-brace',
   'rubbing-edge',
   'rubbing-margin',
   'rubbing-signoff',

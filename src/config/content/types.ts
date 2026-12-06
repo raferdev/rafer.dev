@@ -105,13 +105,19 @@ type Ui = {
   }
 }
 
+type Proof = {
+  steps: string[]
+  draft: string
+  conclusion: string
+}
+
 type Hero = {
   label: string
   lines: [string, string]
   highlight: string
   summary: string
   focus: string[]
-  aside: string[]
+  proof: Proof
   name: string
   cta: string
   portrait: string
@@ -266,6 +272,7 @@ export type {
   OpenSource,
   PageMeta,
   Project,
+  Proof,
   SiteContent,
   Stat,
   Tool,

@@ -29,10 +29,10 @@ const Brand = ({ href, label, className }: BrandProps) => (
     />
     <span className="relative inline-flex pb-3">
       <span
-        data-testid="github-name"
+        data-testid="brand-name"
         className="inline-block -rotate-2 whitespace-nowrap font-hand text-body font-bold leading-none text-ink sm:text-lead"
       >
-        {profile.name}
+        rafer.dev
       </span>
       <Sketch
         name="graphite-swash"

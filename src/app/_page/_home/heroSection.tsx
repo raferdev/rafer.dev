@@ -1,15 +1,16 @@
 import Link from 'next/link'
 
 import { getContent } from '@/config/content'
+import type { Proof } from '@/config/content/types'
 import { Locale, paths } from '@/config/i18n'
-import { Annotation } from '@/components/Annotation'
 import { Container } from '@/components/Container'
 import { SectionLabel } from '@/components/SectionLabel'
 import { Sketch } from '@/components/Sketch'
 
 import { NowLine } from './nowLine'
+import { PortraitProof } from './portraitProof'
 
-const Portrait = ({ alt, aside }: { alt: string; aside: string[] }) => (
+const Portrait = ({ alt, proof }: { alt: string; proof: Proof }) => (
   <figure className="relative mx-auto w-full max-w-[19rem] sm:max-w-[23.3rem] lg:mx-0 lg:-mt-6 lg:justify-self-end">
     <img
       src="/brand/charcoal-profile.webp"
@@ -19,12 +20,8 @@ const Portrait = ({ alt, aside }: { alt: string; aside: string[] }) => (
       fetchPriority="high"
       className="charcoal aspect-[373/382] h-auto w-full object-cover"
     />
-    <figcaption className="relative -mt-2 flex justify-center pr-10 sm:pr-16">
-      <Annotation lines={aside} className="ink-wander mt-10 -rotate-3" />
-      <Sketch
-        name="portrait-arrow"
-        className="ink-sway absolute -top-9 right-0 h-[3.6rem] w-[4.8rem] sm:h-[4.875rem] sm:w-[6.5rem]"
-      />
+    <figcaption className="mt-4 flex justify-center">
+      <PortraitProof proof={proof} className="ink-wander" />
     </figcaption>
   </figure>
 )
@@ -85,7 +82,7 @@ const HeroSection = ({ locale }: { locale: Locale }) => {
           <NowLine locale={locale} />
         </div>
 
-        <Portrait alt={hero.portrait} aside={hero.aside} />
+        <Portrait alt={hero.portrait} proof={hero.proof} />
       </Container>
     </section>
   )

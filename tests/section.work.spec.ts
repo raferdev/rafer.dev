@@ -5,8 +5,8 @@ const WORK = '/work'
 test.describe('Section - Experience', () => {
   const TITLE = 'Real products. Real problems.'
   const ROLES = [
-    'Senior Systems Engineering Consultant',
-    'Software Developer',
+    'Senior Software Engineer',
+    'Software Engineer',
     'Full-stack developer',
     'IT & automation',
   ]

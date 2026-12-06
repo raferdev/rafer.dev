@@ -15,18 +15,18 @@ const work: WorkContent = {
       {
         id: 'ntt-data',
         period: 'Oct 2026 —',
-        role: 'Senior Systems Engineering Consultant',
+        role: 'Senior Software Engineer',
         company: 'NTT DATA',
         context: 'Multinational IT services · Top Employer certified',
         summary: [
-          'Senior consultant on enterprise systems built with Java and React.',
+          'Senior software engineer on enterprise systems built with Java and React.',
         ],
         stack: ['Java', 'React'],
       },
       {
         id: 'pagaleve',
         period: '2024 — 2026',
-        role: 'Software Developer',
+        role: 'Software Engineer',
         company: 'PagaLeve',
         context: 'Fintech · production systems',
         summary: [

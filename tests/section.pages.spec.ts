@@ -39,7 +39,7 @@ test.describe('Section - Pages', () => {
       '/pt/sobre'
     )
     await expect(page.locator('#top')).toContainText(
-      'Consultor em Engenharia de Sistemas Sênior na NTT DATA'
+      'Senior Software Engineer na NTT DATA'
     )
   })
 })
