@@ -420,12 +420,12 @@
       pointer;
   }
 
-  :root[data-cursor='2']
+  :root:is([data-cursor='2'], [data-cursor='4'])
     :is(a[href], button):is(
       [data-ga-event='theme_change'],
       [data-ga-event='language_change']
     ),
-  :root[data-cursor='2']
+  :root:is([data-cursor='2'], [data-cursor='4'])
     :is(a[href], button):is(
       [data-ga-event='theme_change'],
       [data-ga-event='language_change']
@@ -527,4 +527,9 @@
         padding-box,
       hsl(var(--pen) / 0.2) padding-box;
   }
+}
+
+.pencil-drawing,
+.pencil-drawing * {
+  user-select: none;
 }

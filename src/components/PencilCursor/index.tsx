@@ -3,13 +3,16 @@
 import { useEffect } from 'react'
 
 const KEY = 'rafer.cursor'
-const MODES = ['0', '1', '2', '3'] as const
+const MODES = ['0', '1', '2', '3', '4'] as const
 const FADE = 500
+const HELD_FADE = 900
+const SOLID =
+  'a, button, input, textarea, select, label, summary, img, video, [role="button"], [contenteditable="true"]'
 const FINE = '(hover: hover) and (pointer: fine)'
 const STILL = '(prefers-reduced-motion: reduce)'
 
 type Mode = (typeof MODES)[number]
-type Point = { x: number; y: number; t: number }
+type Point = { x: number; y: number; t: number; stroke: number }
 
 const readMode = (): Mode => {
   const param = new URLSearchParams(window.location.search).get('cursor')
@@ -21,7 +24,37 @@ const readMode = (): Mode => {
   return MODES.includes(param as Mode) ? (param as Mode) : '3'
 }
 
-const startTrail = () => {
+const overText = (x: number, y: number) => {
+  const doc = document as Document & {
+    caretPositionFromPoint?: (
+      x: number,
+      y: number
+    ) => { offsetNode: Node; offset: number } | null
+  }
+  const position = doc.caretPositionFromPoint?.(x, y)
+  const node = position
+    ? position.offsetNode
+    : document.caretRangeFromPoint?.(x, y)?.startContainer
+  const offset = position
+    ? position.offset
+    : document.caretRangeFromPoint?.(x, y)?.startOffset ?? 0
+  if (!node || node.nodeType !== Node.TEXT_NODE) return false
+
+  const range = document.createRange()
+  const length = node.textContent?.length ?? 0
+  for (const start of [offset - 1, offset]) {
+    if (start < 0 || start >= length) continue
+    range.setStart(node, start)
+    range.setEnd(node, start + 1)
+    const box = range.getBoundingClientRect()
+    if (x >= box.left && x <= box.right && y >= box.top && y <= box.bottom)
+      return true
+  }
+  return false
+}
+
+const startTrail = (held: boolean) => {
+  const fade = held ? HELD_FADE : FADE
   const canvas = document.createElement('canvas')
   canvas.setAttribute('aria-hidden', 'true')
   canvas.className = 'pencil-trail'
@@ -31,6 +64,8 @@ const startTrail = () => {
   const points: Point[] = []
   let frame = 0
   let color = ''
+  let stroke = 0
+  let drawing = !held
 
   const resize = () => {
     const ratio = window.devicePixelRatio || 1
@@ -48,7 +83,7 @@ const startTrail = () => {
 
   const draw = () => {
     const now = performance.now()
-    while (points.length && now - points[0].t > FADE) points.shift()
+    while (points.length && now - points[0].t > fade) points.shift()
 
     context.clearRect(0, 0, window.innerWidth, window.innerHeight)
     context.lineCap = 'round'
@@ -58,7 +93,9 @@ const startTrail = () => {
       const previous = points[i - 1]
       const point = points[i]
       const next = points[i + 1]
-      const life = 1 - (now - point.t) / FADE
+      if (previous.stroke !== point.stroke || point.stroke !== next.stroke)
+        continue
+      const life = 1 - (now - point.t) / fade
 
       context.beginPath()
       context.moveTo((previous.x + point.x) / 2, (previous.y + point.y) / 2)
@@ -78,18 +115,43 @@ const startTrail = () => {
 
   const add = (x: number, y: number) => {
     const grain = () => (Math.random() - 0.5) * 0.6
-    points.push({ x: x + grain(), y: y + grain(), t: performance.now() })
+    points.push({
+      x: x + grain(),
+      y: y + grain(),
+      t: performance.now(),
+      stroke,
+    })
   }
 
   const onMove = (event: PointerEvent) => {
-    if (event.pointerType !== 'mouse') return
+    if (event.pointerType !== 'mouse' || !drawing) return
+    if (held && !(event.buttons & 1)) {
+      drawing = false
+      return
+    }
     const events = event.getCoalescedEvents?.() ?? [event]
     events.forEach((item) => add(item.clientX, item.clientY))
     if (!frame) frame = requestAnimationFrame(draw)
   }
 
   const onLeave = () => {
-    points.length = 0
+    if (!held) points.length = 0
+  }
+
+  const onDown = (event: PointerEvent) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return
+    if ((event.target as Element | null)?.closest(SOLID)) return
+    if (overText(event.clientX, event.clientY)) return
+    stroke += 1
+    drawing = true
+    document.documentElement.classList.add('pencil-drawing')
+    add(event.clientX, event.clientY)
+  }
+
+  const onUp = () => {
+    stroke += 1
+    drawing = false
+    document.documentElement.classList.remove('pencil-drawing')
   }
 
   const theme = new MutationObserver(readColor)
@@ -103,6 +165,12 @@ const startTrail = () => {
   window.addEventListener('resize', resize)
   window.addEventListener('pointermove', onMove, { passive: true })
   document.documentElement.addEventListener('pointerleave', onLeave)
+  if (held) {
+    window.addEventListener('pointerdown', onDown)
+    window.addEventListener('pointerup', onUp)
+    window.addEventListener('pointercancel', onUp)
+    window.addEventListener('dragstart', onUp)
+  }
 
   return () => {
     cancelAnimationFrame(frame)
@@ -110,6 +178,11 @@ const startTrail = () => {
     window.removeEventListener('resize', resize)
     window.removeEventListener('pointermove', onMove)
     document.documentElement.removeEventListener('pointerleave', onLeave)
+    window.removeEventListener('pointerdown', onDown)
+    window.removeEventListener('pointerup', onUp)
+    window.removeEventListener('pointercancel', onUp)
+    window.removeEventListener('dragstart', onUp)
+    document.documentElement.classList.remove('pencil-drawing')
     canvas.remove()
   }
 }
@@ -130,7 +203,8 @@ const PencilCursor = () => {
         return
       }
       root.setAttribute('data-cursor', mode)
-      if (mode === '3' && !still.matches) stop = startTrail()
+      if ((mode === '3' || mode === '4') && !still.matches)
+        stop = startTrail(mode === '4')
     }
 
     sync()
