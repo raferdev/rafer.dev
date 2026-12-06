@@ -97,7 +97,7 @@ test.describe('SEO - Structured data', () => {
     expect(person).toMatchObject({
       name: 'Rafael Fernandes',
       url: SITE,
-      jobTitle: 'Senior Systems Engineering Consultant',
+      jobTitle: 'Senior Software Engineer',
       worksFor: { name: 'NTT DATA' },
     })
     expect(person.sameAs).toContain('https://github.com/raferdev')
@@ -111,7 +111,7 @@ test.describe('SEO - Structured data', () => {
     const [person] = await jsonLd(page)
 
     expect(person['@type']).toBe('Person')
-    expect(person.jobTitle).toBe('Consultor em Engenharia de Sistemas Sênior')
+    expect(person.jobTitle).toBe('Senior Software Engineer')
   })
 
   test('Expected - Work to carry no person data', async ({ page }) => {
