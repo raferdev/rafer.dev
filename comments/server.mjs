@@ -482,9 +482,7 @@ const routes = {
 
   'GET /api/comments': async (req, res, url) => {
     const slug = readSlug(url.searchParams.get('slug') || '')
-    send(res, 200, await listComments(slug), {
-      'Cache-Control': 'public, max-age=30',
-    })
+    send(res, 200, await listComments(slug))
   },
 
   'POST /api/comments': async (req, res) => {
@@ -540,8 +538,8 @@ const handle = async (req, res) => {
     const code = known
       ? err.message
       : timedOut
-        ? 'github_timeout'
-        : 'internal_error'
+      ? 'github_timeout'
+      : 'internal_error'
     if (!res.headersSent) send(res, status, { error: code }, headers)
   }
 }

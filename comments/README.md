@@ -12,17 +12,17 @@ and their comment is posted on that pull request under their own account.
 
 ## Endpoints
 
-| Method | Path                 | What it does                                          |
-| ------ | -------------------- | ----------------------------------------------------- |
-| GET    | `/api/comments?slug` | Pull request of the post and its comments (cached 1m) |
-| POST   | `/api/comments`      | `{ slug, body }`, posts as the signed-in visitor      |
-| PATCH  | `/api/comments/:id`  | `{ slug, body }`, edits the visitor's own comment     |
-| DELETE | `/api/comments/:id`  | `{ slug }`, deletes the visitor's own comment         |
-| GET    | `/api/me`            | The signed-in visitor, or `null`                      |
-| GET    | `/api/auth/login`    | Starts the GitHub sign-in (PKCE), `?return=/path`     |
-| GET    | `/api/auth/callback` | GitHub redirects here                                 |
-| POST   | `/api/auth/logout`   | Clears the session                                    |
-| GET    | `/api/health`        | Liveness                                              |
+| Method | Path                 | What it does                                                                                       |
+| ------ | -------------------- | -------------------------------------------------------------------------------------------------- |
+| GET    | `/api/comments?slug` | Pull request of the post and its comments (server caches GitHub lookups, responses are `no-store`) |
+| POST   | `/api/comments`      | `{ slug, body }`, posts as the signed-in visitor                                                   |
+| PATCH  | `/api/comments/:id`  | `{ slug, body }`, edits the visitor's own comment                                                  |
+| DELETE | `/api/comments/:id`  | `{ slug }`, deletes the visitor's own comment                                                      |
+| GET    | `/api/me`            | The signed-in visitor, or `null`                                                                   |
+| GET    | `/api/auth/login`    | Starts the GitHub sign-in (PKCE), `?return=/path`                                                  |
+| GET    | `/api/auth/callback` | GitHub redirects here                                                                              |
+| POST   | `/api/auth/logout`   | Clears the session                                                                                 |
+| GET    | `/api/health`        | Liveness                                                                                           |
 
 ## Limits
 
@@ -64,6 +64,15 @@ the `comments` container next to nginx. Stage gets its own copy in
 and its own `comments-stage` container. Comments posted on stage are real: they
 land on the same pull request as the ones posted on rafer.dev. Without the secrets the deploy skips
 the service and posts show "Comments are unavailable".
+
+4. In front of the server, the CDN must pass `/api/*` straight through: no
+   caching, and the full query string, cookies and `Host` forwarded. On
+   CloudFront that is a `/api/*` cache behavior with the managed
+   `CachingDisabled` cache policy, the `AllViewer` origin request policy and all
+   HTTP methods allowed, on both the rafer.dev and stage.rafer.dev
+   distributions. With the default cache policy CloudFront drops `?slug=`
+   from the cache key and every post gets the comments of whichever post was
+   asked for first.
 
 ## Run locally
 

@@ -170,6 +170,19 @@ test.describe('Smoke', { tag: '@smoke' }, () => {
     )
 
     test(
+      'each post gets its own comments, not a cached copy of another',
+      feature('comments'),
+      async ({ request }) => {
+        const response = await request.get(
+          `/api/comments?slug=no-such-post-${Date.now()}`
+        )
+
+        expect(response.status()).toBe(404)
+        expect(response.headers()['cache-control']).toContain('no-store')
+      }
+    )
+
+    test(
       'security headers are sent',
       feature('server'),
       async ({ request }) => {
