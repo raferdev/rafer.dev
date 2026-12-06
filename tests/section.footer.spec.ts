@@ -5,8 +5,6 @@ const HOME = '/'
 test.describe('Section - Footer', () => {
   const CONTACT = [
     { name: 'contact@rafer.dev', href: /^mailto:contact@rafer\.dev/ },
-    { name: /\+55 48 99654-6409/, href: 'https://wa.me/5548996546409' },
-    { name: 'CV on request', href: /^mailto:contact@rafer\.dev\?subject=CV/ },
   ]
   const SOCIAL = [
     'GitHub',

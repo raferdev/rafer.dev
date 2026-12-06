@@ -56,7 +56,7 @@ const ContributionItem = ({ item, ui }: ContributionItemProps) => (
       <h3 className="font-sans text-lead font-bold text-ink-soft">
         {item.project}
       </h3>
-      <span className="font-hand text-lead leading-none text-ink-subtle">
+      <span className="font-hand text-lead leading-none text-ink-soft">
         {item.org}
       </span>
       <Status status={item.status} labels={ui} />
@@ -137,7 +137,7 @@ const OpenSourceSection = ({ locale }: { locale: Locale }) => {
                   <NewTab text={ui.newTab} />
                 </a>
               </h3>
-              <p className="mt-1 font-hand text-lead leading-tight text-ink-subtle">
+              <p className="mt-1 font-hand text-lead leading-tight text-ink-soft">
                 {openSource.answers.summary}
               </p>
               <ul className="mt-5 space-y-3 font-sans text-body ">

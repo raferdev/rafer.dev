@@ -2,14 +2,12 @@ import Link from 'next/link'
 import {
   ArrowUpRight,
   Clock,
-  FileText,
   Github,
   Instagram,
   Linkedin,
   LucideIcon,
   Mail,
   MapPin,
-  MessageCircle,
   MessagesSquare,
   Twitter,
   Youtube,
@@ -27,8 +25,6 @@ import { Sketch } from '@/components/Sketch'
 
 const icons: Record<string, LucideIcon> = {
   email: Mail,
-  whatsapp: MessageCircle,
-  cv: FileText,
   github: Github,
   linkedin: Linkedin,
   stackoverflow: MessagesSquare,

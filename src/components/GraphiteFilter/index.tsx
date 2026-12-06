@@ -26,7 +26,7 @@ const GraphiteFilter = () => (
       <feColorMatrix
         in="noise"
         type="matrix"
-        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.5"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2 2.3"
         result="holes"
       />
       <feComposite in="rough" in2="holes" operator="in" />

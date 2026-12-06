@@ -72,7 +72,7 @@ const JourneySection = ({ locale }: { locale: Locale }) => {
               key={period}
               className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-4 sm:grid-cols-[5.5rem_minmax(0,1fr)]"
             >
-              <span className="inline-block w-fit -rotate-3 font-hand text-lead font-bold leading-none text-ink-subtle">
+              <span className="inline-block w-fit -rotate-3 font-hand text-lead font-bold leading-none text-ink-soft">
                 {period}
               </span>
               <span className="font-sans text-body text-ink-soft">{text}</span>
