@@ -7,6 +7,7 @@ const work: WorkContent = {
     description:
       'Experiência, contribuições open source, projetos e ferramentas de Rafael Fernandes, da automação de TI a sistemas em produção.',
   },
+  index: 'Nesta página',
   experience: {
     label: 'experiência',
     title: 'Produtos reais. Problemas reais.',

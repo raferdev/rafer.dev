@@ -147,6 +147,7 @@ type OpenSource = SectionIntro & {
 
 type WorkContent = {
   meta: PageMeta
+  index: string
   experience: SectionIntro & { items: Experience[] }
   openSource: OpenSource
   projects: SectionIntro & {
