@@ -4,6 +4,7 @@ import { FormEvent, useCallback, useEffect, useState } from 'react'
 
 import type { CommentsCopy } from '@/config/content/types'
 import { Locale } from '@/config/i18n'
+import { PencilUnderline } from '@/components/PencilUnderline'
 
 // Talks to the comments service (comments/server.mjs) on the same origin.
 // Comments are the conversation of the pull request that added the post.
@@ -141,12 +142,14 @@ const CommentItem = ({
         <Avatar src={comment.author.avatar} />
         <a
           href={comment.author.url}
-          className="font-bold text-ink hover:underline"
+          className="pencil-trigger font-bold text-ink"
         >
-          {comment.author.login}
+          <PencilUnderline text={comment.author.login} />
         </a>
-        <a href={comment.url} className="hover:underline">
-          <time dateTime={comment.createdAt}>{date(comment.createdAt)}</time>
+        <a href={comment.url} className="pencil-trigger">
+          <time dateTime={comment.createdAt}>
+            <PencilUnderline text={date(comment.createdAt)} />
+          </time>
         </a>
         {edited && <span>{copy.edited}</span>}
         {mine && mode === 'view' && (

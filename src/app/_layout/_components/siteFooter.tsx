@@ -19,6 +19,7 @@ import { trackable } from '@/lib/analytics'
 import { withBlog } from '@/lib/blog'
 import { Annotation } from '@/components/Annotation'
 import { Container } from '@/components/Container'
+import { PencilUnderline } from '@/components/PencilUnderline'
 import { PrivacyChoices } from '@/components/PrivacyChoices'
 import { SectionLabel } from '@/components/SectionLabel'
 import { Sketch } from '@/components/Sketch'
@@ -66,7 +67,7 @@ const FooterLinks = ({
             href={href}
             {...(external && { target: '_blank', rel: 'noreferrer' })}
             {...tracking(column, id)}
-            className="inline-flex items-center gap-2 py-1.5 transition-colors hover:text-ink hover:underline hover:decoration-ink-subtle hover:decoration-1 hover:underline-offset-[6px] sm:py-0"
+            className="pencil-trigger inline-flex items-center gap-2 py-1.5 transition-colors hover:text-ink sm:py-0"
           >
             {Icon && (
               <Icon
@@ -76,7 +77,7 @@ const FooterLinks = ({
                 className="text-ink-subtle"
               />
             )}
-            {label}
+            <PencilUnderline text={label} />
             {external && !Icon && (
               <ArrowUpRight
                 aria-hidden="true"

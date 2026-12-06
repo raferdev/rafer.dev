@@ -2,6 +2,7 @@ import NextLink from 'next/link'
 
 import { Locale, postPath } from '@/config/i18n'
 import type { Post } from '@/lib/blog'
+import { PencilUnderline } from '@/components/PencilUnderline'
 
 import { PostMeta, PostTags } from './postMeta'
 
@@ -23,9 +24,9 @@ const PostList = ({
           <Heading className="font-hand text-title font-bold text-ink">
             <NextLink
               href={postPath(locale, post.slug)}
-              className="hover:text-pen hover:underline hover:underline-offset-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen"
+              className="pencil-trigger hover:text-pen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen"
             >
-              {post.title}
+              <PencilUnderline text={post.title} weight={2} />
             </NextLink>
           </Heading>
           <PostMeta locale={locale} post={post} />

@@ -5,6 +5,7 @@ import { Locale, paths } from '@/config/i18n'
 import { trackable } from '@/lib/analytics'
 import { withBlog } from '@/lib/blog'
 import { Container } from '@/components/Container'
+import { PencilLine } from '@/components/PencilLine'
 
 import { SectionTitle } from '../_shared/sectionHeader'
 
@@ -29,8 +30,9 @@ const PagesSection = ({ locale }: { locale: Locale }) => {
               <Link
                 href={paths[locale][id]}
                 {...trackable('nav_click', { section: id })}
-                className="group block h-full border-t-2 border-pen pt-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pen"
+                className="pencil-trigger group block h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pen"
               >
+                <PencilLine variant={position} className="mb-4" />
                 <span
                   aria-hidden="true"
                   className="font-sans text-meta font-bold leading-6 text-ink-subtle"

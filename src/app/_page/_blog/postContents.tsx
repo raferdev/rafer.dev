@@ -1,4 +1,5 @@
 import type { Heading } from '@/lib/headings'
+import { PencilUnderline } from '@/components/PencilUnderline'
 
 type Section = Heading & { children: Heading[] }
 
@@ -11,7 +12,7 @@ const nest = (headings: Heading[]) =>
   }, [])
 
 const itemLink =
-  'rounded-sm underline decoration-transparent underline-offset-4 transition-colors hover:text-ink hover:decoration-ink-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen'
+  'pencil-trigger rounded-sm transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-pen'
 
 type PostContentsProps = { label: string; headings: Heading[] }
 
@@ -36,7 +37,7 @@ const PostContents = ({ label, headings }: PostContentsProps) => {
               {index + 1}.
             </span>
             <a href={`#${section.id}`} className={itemLink}>
-              {section.title}
+              <PencilUnderline text={section.title} />
             </a>
             {section.children.length > 0 && (
               <ol className="mt-2 space-y-1.5 pl-8 text-meta">
@@ -49,7 +50,7 @@ const PostContents = ({ label, headings }: PostContentsProps) => {
                       {index + 1}.{childIndex + 1}
                     </span>
                     <a href={`#${child.id}`} className={itemLink}>
-                      {child.title}
+                      <PencilUnderline text={child.title} />
                     </a>
                   </li>
                 ))}
