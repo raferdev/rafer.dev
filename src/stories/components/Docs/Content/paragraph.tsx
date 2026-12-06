@@ -12,7 +12,7 @@ const Paragraph = ({
   return (
     <Comp
       className={cn(
-        '!ml-2 !text-justify !font-sans !text-base !font-thin  !text-neutral-800 md:!text-lg',
+        '!ml-2 !font-sans !text-body !font-normal !text-ink-soft',
         className
       )}
       {...props}

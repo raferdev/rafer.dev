@@ -12,7 +12,7 @@ const Title = ({
   return (
     <Comp
       className={cn(
-        '!font-sans !text-xl  !font-thin !italic !leading-tight !tracking-tighter !text-neutral-800 md:!text-2xl md:!leading-[1.1]',
+        '!m-0 !w-fit !-rotate-1 !border-0 !font-hand !text-display !font-bold !text-ink',
         className
       )}
       {...props}
