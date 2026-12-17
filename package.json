@@ -79,7 +79,7 @@
       "yaml@>=2.0.0 <2.8.3": "^2.8.3",
       "postcss@<8.5.23": "^8.5.23",
       "@axe-core/playwright>playwright-core": "1.63.0",
-      "webpack@>=5.108.0": "5.107.2"
+      "webpack@>=5.99.0": "5.98.0"
     }
   },
   "packageManager": "pnpm@8.14.1",
